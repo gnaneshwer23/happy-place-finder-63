@@ -46,51 +46,83 @@ const statusLabel: Record<string, string> = {
 function Home() {
   return (
     <main>
-      {/* Masthead */}
-      <section className="wrap border-b border-rule pb-14 pt-14 md:pt-20">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-          <span>{site.role}</span>
-          <span>{site.location}</span>
-          <span>{site.credentials}</span>
-        </div>
+      {/* Masthead — oversized greeting over a ghost wordmark */}
+      <section className="relative overflow-hidden border-b border-rule">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-[30%] select-none whitespace-nowrap text-center font-heading text-[19vw] font-medium leading-none tracking-[-0.06em] text-foreground/[0.045]"
+        >
+          PORTFOLIO
+        </span>
 
-        <div className="grid gap-10 pt-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-16">
-          <div>
-            <h1 className="display">{site.name}</h1>
-            <p className="mt-8 max-w-xl text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.35] tracking-[-0.02em]">
-              {site.hero}
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link
-                to="/work"
-                className="inline-flex h-11 items-center bg-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
-              >
-                See the work
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
-              >
-                Start a conversation
-              </Link>
+        <div className="wrap relative pb-16 pt-10 md:pb-24 md:pt-14">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <span>{site.role}</span>
+            <span>{site.location}</span>
+            <span>{site.credentials}</span>
+          </div>
+
+          <div className="relative mt-12 md:mt-16">
+            <span
+              className="absolute -left-2 top-16 hidden text-[11px] uppercase tracking-[0.24em] text-muted-foreground lg:block"
+              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+            >
+              {site.role}
+            </span>
+
+            <div className="lg:pl-16">
+              <p className="eyebrow">Available for select advisory &amp; product work · {site.location}</p>
+
+              <h1 className="mt-6 font-heading text-[clamp(3.5rem,14vw,11rem)] font-medium leading-[0.86] tracking-[-0.06em]">
+                <span className="sr-only">{site.name} — {site.role}. </span>
+                <span aria-hidden>Hello</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.8vw,1.4rem)] leading-[1.45] tracking-[-0.02em]">
+                — It's {site.navName}. {site.hero}
+              </p>
+
+              <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/work"
+                    className="inline-flex h-11 items-center bg-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
+                  >
+                    See the work
+                  </Link>
+                  <Link
+                    to="/book"
+                    className="inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
+                  >
+                    Book a call ↗
+                  </Link>
+                </div>
+
+                <div className="md:border-l md:border-rule md:pl-10">
+                  <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">
+                    {site.tagline}
+                  </p>
+                  <dl className="mt-8 space-y-4">
+                    {narrative.map((n) => (
+                      <div key={n.id} className="flex gap-4 border-t border-rule pt-3">
+                        <dt className="w-24 shrink-0 font-heading text-[12px] uppercase tracking-[0.14em] text-foreground">
+                          {n.label}
+                        </dt>
+                        <dd className="text-sm leading-relaxed text-muted-foreground">{n.detail}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="md:border-l md:border-rule md:pl-10">
-            <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">{site.tagline}</p>
-            <dl className="mt-8 space-y-4">
-              {narrative.map((n) => (
-                <div key={n.id} className="flex gap-4 border-t border-rule pt-3">
-                  <dt className="w-24 shrink-0 font-heading text-[12px] uppercase tracking-[0.14em] text-foreground">
-                    {n.label}
-                  </dt>
-                  <dd className="text-sm leading-relaxed text-muted-foreground">{n.detail}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="mt-14 flex items-center justify-between border-t border-rule pt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            <span>Scroll down ↓</span>
+            <span>2026</span>
           </div>
         </div>
       </section>
+
 
       {/* Proof strip */}
       <section className="border-b border-rule bg-secondary/60">
