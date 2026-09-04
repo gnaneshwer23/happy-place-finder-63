@@ -14,7 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          company: string | null
+          created_at: string
+          duration_minutes: number
+          email: string
+          id: string
+          name: string
+          notes: string | null
+          starts_at: string
+          status: string
+          topic: string
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          duration_minutes?: number
+          email: string
+          id?: string
+          name: string
+          notes?: string | null
+          starts_at: string
+          status?: string
+          topic: string
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          duration_minutes?: number
+          email?: string
+          id?: string
+          name?: string
+          notes?: string | null
+          starts_at?: string
+          status?: string
+          topic?: string
+        }
+        Relationships: []
+      }
+      chat_leads: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string | null
+          note: string | null
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          name?: string | null
+          note?: string | null
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string | null
+          note?: string | null
+          source?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          role: string
+          session_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          session_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
