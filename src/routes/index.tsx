@@ -5,6 +5,7 @@ import { flagships } from "@/data/work";
 import { thinking } from "@/data/thinking";
 import { systems } from "@/data/systems";
 import Media from "@/components/site/Media";
+import { Credentials } from "@/components/site/Page";
 import heroPortrait from "@/assets/family-cricket.webp";
 
 export const Route = createFileRoute("/")({
