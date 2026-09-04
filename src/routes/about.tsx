@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { site } from "@/data/site";
 import { resume } from "@/data/resume";
 import { timeline } from "@/data/timeline";
+import { personSchema } from "@/lib/schema";
 import { PageHeader, Section, Prose } from "@/components/site/Page";
 
 export const Route = createFileRoute("/about")({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: "/about" },
     ],
     links: [{ rel: "canonical", href: "/about" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(personSchema) }],
   }),
   component: About,
 });
