@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
+import { site } from "@/data/site";
 import { sendChatMessage, captureChatLead } from "@/lib/chat.functions";
 
 type Msg = { role: "user" | "assistant"; content: string };
