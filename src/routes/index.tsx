@@ -50,7 +50,7 @@ function Home() {
       <section className="relative overflow-hidden border-b border-rule">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-[38%] select-none whitespace-nowrap text-center font-heading text-[26vw] font-medium leading-none tracking-[-0.06em] text-foreground/[0.045]"
+          className="pointer-events-none absolute inset-x-0 top-[30%] select-none whitespace-nowrap text-center font-heading text-[19vw] font-medium leading-none tracking-[-0.06em] text-foreground/[0.045]"
         >
           PORTFOLIO
         </span>
@@ -71,20 +71,9 @@ function Home() {
             </span>
 
             <div className="lg:pl-16">
-              <div className="flex flex-wrap items-end gap-x-14 gap-y-6">
-                {proofStrip.slice(0, 2).map((item) => (
-                  <div key={item.label}>
-                    <p className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.05em]">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 max-w-[14rem] text-[12px] leading-snug text-muted-foreground">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              <p className="eyebrow">Available for select advisory &amp; product work · {site.location}</p>
 
-              <h1 className="mt-8 font-heading text-[clamp(3.5rem,14vw,11rem)] font-medium leading-[0.86] tracking-[-0.06em]">
+              <h1 className="mt-6 font-heading text-[clamp(3.5rem,14vw,11rem)] font-medium leading-[0.86] tracking-[-0.06em]">
                 <span className="sr-only">{site.name} — {site.role}. </span>
                 <span aria-hidden>Hello</span>
               </h1>
