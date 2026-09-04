@@ -85,7 +85,8 @@ function Home() {
               </div>
 
               <h1 className="mt-8 font-heading text-[clamp(3.5rem,14vw,11rem)] font-medium leading-[0.86] tracking-[-0.06em]">
-                Hello
+                <span className="sr-only">{site.name} — {site.role}. </span>
+                <span aria-hidden>Hello</span>
               </h1>
               <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.8vw,1.4rem)] leading-[1.45] tracking-[-0.02em]">
                 — It's {site.navName}. {site.hero}
