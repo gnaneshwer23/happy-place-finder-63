@@ -51,12 +51,14 @@ export function PageHeader({
   lead,
   aside,
   ghost,
+  credentials,
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   aside?: ReactNode;
   ghost?: string;
+  credentials?: string;
 }) {
   return (
     <header className="relative overflow-hidden border-b border-rule">
