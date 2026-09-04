@@ -79,9 +79,7 @@ function Home() {
                   <span className="sr-only">{site.name} — {site.role}. </span>
                   <span aria-hidden>Hello</span>
                 </h1>
-                <p className="mt-3 text-[13px] uppercase tracking-[0.14em] text-muted-foreground">
-                  {site.credentials}
-                </p>
+                <Credentials items={site.credentials} />
                 <p className="mt-6 max-w-xl t-lead">
                   — It's {site.navName}. {site.hero}
                 </p>
