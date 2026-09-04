@@ -39,6 +39,7 @@ function About() {
         eyebrow="About"
         title="A scientist who learned to ship."
         lead={`${site.role}. ${site.hero} Based in ${site.location}.`}
+        credentials={site.credentials}
       />
 
       <Section>

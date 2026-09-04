@@ -25,7 +25,7 @@ export const Route = createFileRoute("/cv")({
 function Cv() {
   return (
     <main>
-      <PageHeader eyebrow="Web CV" title={site.name} lead={resume.headline} />
+      <PageHeader eyebrow="Web CV" title={site.name} lead={resume.headline} credentials={site.credentials} />
 
       <Section title="Current">
         <div className="grid gap-4 border-t border-rule py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-16">
