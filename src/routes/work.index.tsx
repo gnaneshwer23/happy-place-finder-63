@@ -124,7 +124,6 @@ function WorkIndex() {
                   />
                 </span>
               ) : null}
-              </span>
             </Link>
           </Reveal>
         ))}
