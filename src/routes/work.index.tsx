@@ -70,11 +70,11 @@ function WorkIndex() {
                 {item.number}
               </span>
               <span>
-                <span className="block font-heading text-[clamp(1.4rem,2.6vw,2rem)] font-medium tracking-[-0.04em] underline-offset-[6px] group-hover:underline">
+                <span className="block font-heading text-[clamp(1.4rem,2.6vw,2rem)] font-medium tracking-[-0.04em] underline-offset-[6px]">
                   {item.title}
                 </span>
                 <span className="mt-2 block text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
-                  {item.category} · {item.domain} · {statusLabel[item.status]}
+                  {item.category} · {statusLabel[item.status]}
                 </span>
               </span>
               <span className="text-[15px] leading-[1.7] text-muted-foreground">{item.summary}</span>

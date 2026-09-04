@@ -129,7 +129,7 @@ function Home() {
                     {item.title}
                   </h3>
                   <p className="mt-2 text-[13px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {item.category} · {item.domain}
+                    {item.category}
                   </p>
                 </div>
                 <div>
