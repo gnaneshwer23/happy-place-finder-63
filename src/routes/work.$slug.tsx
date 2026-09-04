@@ -14,7 +14,11 @@ export const Route = createFileRoute("/work/$slug")({
       return { meta: [{ title: "Case study not found" }, { name: "robots", content: "noindex" }] };
     }
     const { item } = loaderData;
-    const title = `${item.title} — ${item.category} case study`;
+    const title = `${item.title} — ${item.category} case study | Gnaneshwer Jadav`;
+    const url = `/work/${params.slug}`;
+    const cover = item.cover;
+    const absoluteCover = cover?.src.startsWith("https://") ? cover.src : null;
+
     return {
       meta: [
         { title },
@@ -22,9 +26,52 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: item.summary },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `/work/${params.slug}` },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: item.summary },
+        ...(absoluteCover
+          ? [
+              { property: "og:image", content: absoluteCover },
+              { property: "og:image:alt", content: cover!.alt },
+              { name: "twitter:image", content: absoluteCover },
+            ]
+          : []),
       ],
-      links: [{ rel: "canonical", href: `/work/${params.slug}` }],
+      links: [
+        { rel: "canonical", href: url },
+        ...(cover ? [{ rel: "preload", as: "image", href: cover.src, fetchpriority: "high" }] : []),
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: item.title,
+            headline: item.title,
+            description: item.summary,
+            about: item.category,
+            url,
+            creator: {
+              "@type": "Person",
+              name: "Dr Gnaneshwer Jadav",
+              jobTitle: "AI Product & Programme Leader",
+            },
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Work", item: "/work" },
+              { "@type": "ListItem", position: 2, name: item.title, item: url },
+            ],
+          }),
+        },
+      ],
     };
   },
   component: WorkCase,
@@ -91,6 +138,16 @@ function WorkCase() {
             ) : null}
           </dl>
         </div>
+        {item.cover ? (
+          <div className="row-media mt-10">
+            <Media
+              media={item.cover}
+              ratio="16 / 9"
+              sizes="(max-width: 767px) 100vw, (max-width: 1279px) 90vw, 1100px"
+              priority
+            />
+          </div>
+        ) : null}
         {item.badges.length ? (
           <ul className="mt-8 flex flex-wrap gap-2">
             {item.badges.map((b) => (

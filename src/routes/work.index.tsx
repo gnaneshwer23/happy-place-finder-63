@@ -18,8 +18,30 @@ export const Route = createFileRoute("/work/")({
       { property: "og:description", content: "HealthTech, EdTech, delivery and regulatory AI case studies." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/work" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Work — case studies in regulated AI product" },
+      {
+        name: "twitter:description",
+        content: "HealthTech, EdTech, delivery and regulatory AI case studies, each with problem, approach, system and outcome.",
+      },
     ],
     links: [{ rel: "canonical", href: "/work" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Case studies",
+          itemListElement: work.map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: item.title,
+            url: `/work/${item.slug}`,
+          })),
+        }),
+      },
+    ],
   }),
   component: WorkIndex,
 });
