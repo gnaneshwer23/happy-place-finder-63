@@ -61,7 +61,6 @@ function Home() {
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             <span>{site.role}</span>
             <span>{site.location}</span>
-            <span>{site.credentials}</span>
           </div>
 
           <div className="relative mt-12 md:mt-16">
