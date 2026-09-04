@@ -10,33 +10,271 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CvRouteImport } from './routes/cv'
+import { Route as EducationRouteImport } from './routes/education'
+import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as FrameworksRouteImport } from './routes/frameworks'
+import { Route as HowIBuildRouteImport } from './routes/how-i-build'
+import { Route as LabRouteImport } from './routes/lab'
+import { Route as NowRouteImport } from './routes/now'
+import { Route as PatentRouteImport } from './routes/patent'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as SystemsRouteImport } from './routes/systems'
+import { Route as ThinkIndexRouteImport } from './routes/think.index'
+import { Route as ThinkSlugRouteImport } from './routes/think.$slug'
+import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvRoute = CvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducationRoute = EducationRouteImport.update({
+  id: '/education',
+  path: '/education',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrameworksRoute = FrameworksRouteImport.update({
+  id: '/frameworks',
+  path: '/frameworks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowIBuildRoute = HowIBuildRouteImport.update({
+  id: '/how-i-build',
+  path: '/how-i-build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NowRoute = NowRouteImport.update({
+  id: '/now',
+  path: '/now',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatentRoute = PatentRouteImport.update({
+  id: '/patent',
+  path: '/patent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResearchRoute = ResearchRouteImport.update({
+  id: '/research',
+  path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsRoute = SkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemsRoute = SystemsRouteImport.update({
+  id: '/systems',
+  path: '/systems',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThinkIndexRoute = ThinkIndexRouteImport.update({
+  id: '/think/',
+  path: '/think/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThinkSlugRoute = ThinkSlugRouteImport.update({
+  id: '/think/$slug',
+  path: '/think/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/frameworks': typeof FrameworksRoute
+  '/how-i-build': typeof HowIBuildRoute
+  '/lab': typeof LabRoute
+  '/now': typeof NowRoute
+  '/patent': typeof PatentRoute
+  '/projects': typeof ProjectsRoute
+  '/research': typeof ResearchRoute
+  '/skills': typeof SkillsRoute
+  '/systems': typeof SystemsRoute
+  '/think/$slug': typeof ThinkSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/think/': typeof ThinkIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/frameworks': typeof FrameworksRoute
+  '/how-i-build': typeof HowIBuildRoute
+  '/lab': typeof LabRoute
+  '/now': typeof NowRoute
+  '/patent': typeof PatentRoute
+  '/projects': typeof ProjectsRoute
+  '/research': typeof ResearchRoute
+  '/skills': typeof SkillsRoute
+  '/systems': typeof SystemsRoute
+  '/think/$slug': typeof ThinkSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/think': typeof ThinkIndexRoute
+  '/work': typeof WorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
+  '/education': typeof EducationRoute
+  '/experience': typeof ExperienceRoute
+  '/frameworks': typeof FrameworksRoute
+  '/how-i-build': typeof HowIBuildRoute
+  '/lab': typeof LabRoute
+  '/now': typeof NowRoute
+  '/patent': typeof PatentRoute
+  '/projects': typeof ProjectsRoute
+  '/research': typeof ResearchRoute
+  '/skills': typeof SkillsRoute
+  '/systems': typeof SystemsRoute
+  '/think/$slug': typeof ThinkSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/think/': typeof ThinkIndexRoute
+  '/work/': typeof WorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cv'
+    | '/education'
+    | '/experience'
+    | '/frameworks'
+    | '/how-i-build'
+    | '/lab'
+    | '/now'
+    | '/patent'
+    | '/projects'
+    | '/research'
+    | '/skills'
+    | '/systems'
+    | '/think/$slug'
+    | '/work/$slug'
+    | '/think/'
+    | '/work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cv'
+    | '/education'
+    | '/experience'
+    | '/frameworks'
+    | '/how-i-build'
+    | '/lab'
+    | '/now'
+    | '/patent'
+    | '/projects'
+    | '/research'
+    | '/skills'
+    | '/systems'
+    | '/think/$slug'
+    | '/work/$slug'
+    | '/think'
+    | '/work'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cv'
+    | '/education'
+    | '/experience'
+    | '/frameworks'
+    | '/how-i-build'
+    | '/lab'
+    | '/now'
+    | '/patent'
+    | '/projects'
+    | '/research'
+    | '/skills'
+    | '/systems'
+    | '/think/$slug'
+    | '/work/$slug'
+    | '/think/'
+    | '/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  CvRoute: typeof CvRoute
+  EducationRoute: typeof EducationRoute
+  ExperienceRoute: typeof ExperienceRoute
+  FrameworksRoute: typeof FrameworksRoute
+  HowIBuildRoute: typeof HowIBuildRoute
+  LabRoute: typeof LabRoute
+  NowRoute: typeof NowRoute
+  PatentRoute: typeof PatentRoute
+  ProjectsRoute: typeof ProjectsRoute
+  ResearchRoute: typeof ResearchRoute
+  SkillsRoute: typeof SkillsRoute
+  SystemsRoute: typeof SystemsRoute
+  ThinkSlugRoute: typeof ThinkSlugRoute
+  WorkSlugRoute: typeof WorkSlugRoute
+  ThinkIndexRoute: typeof ThinkIndexRoute
+  WorkIndexRoute: typeof WorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +286,155 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv': {
+      id: '/cv'
+      path: '/cv'
+      fullPath: '/cv'
+      preLoaderRoute: typeof CvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/education': {
+      id: '/education'
+      path: '/education'
+      fullPath: '/education'
+      preLoaderRoute: typeof EducationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frameworks': {
+      id: '/frameworks'
+      path: '/frameworks'
+      fullPath: '/frameworks'
+      preLoaderRoute: typeof FrameworksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-i-build': {
+      id: '/how-i-build'
+      path: '/how-i-build'
+      fullPath: '/how-i-build'
+      preLoaderRoute: typeof HowIBuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/now': {
+      id: '/now'
+      path: '/now'
+      fullPath: '/now'
+      preLoaderRoute: typeof NowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patent': {
+      id: '/patent'
+      path: '/patent'
+      fullPath: '/patent'
+      preLoaderRoute: typeof PatentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/research': {
+      id: '/research'
+      path: '/research'
+      fullPath: '/research'
+      preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills': {
+      id: '/skills'
+      path: '/skills'
+      fullPath: '/skills'
+      preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/systems': {
+      id: '/systems'
+      path: '/systems'
+      fullPath: '/systems'
+      preLoaderRoute: typeof SystemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/think/': {
+      id: '/think/'
+      path: '/think'
+      fullPath: '/think/'
+      preLoaderRoute: typeof ThinkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/think/$slug': {
+      id: '/think/$slug'
+      path: '/think/$slug'
+      fullPath: '/think/$slug'
+      preLoaderRoute: typeof ThinkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  CvRoute: CvRoute,
+  EducationRoute: EducationRoute,
+  ExperienceRoute: ExperienceRoute,
+  FrameworksRoute: FrameworksRoute,
+  HowIBuildRoute: HowIBuildRoute,
+  LabRoute: LabRoute,
+  NowRoute: NowRoute,
+  PatentRoute: PatentRoute,
+  ProjectsRoute: ProjectsRoute,
+  ResearchRoute: ResearchRoute,
+  SkillsRoute: SkillsRoute,
+  SystemsRoute: SystemsRoute,
+  ThinkSlugRoute: ThinkSlugRoute,
+  WorkSlugRoute: WorkSlugRoute,
+  ThinkIndexRoute: ThinkIndexRoute,
+  WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
