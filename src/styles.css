@@ -388,8 +388,13 @@
   .row-hover .row-title,
   .row-hover .row-arrow,
   .row-hover .row-media img,
+  .media-img,
+  .media-skeleton,
   .media-blur {
     transition: none !important;
+  }
+  .media-skeleton::after {
+    animation: none !important;
   }
   .row-hover:hover .row-title,
   .row-hover:focus-within .row-title,
