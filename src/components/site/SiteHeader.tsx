@@ -10,7 +10,7 @@ const primary = [
   { to: "/cv", label: "CV" },
 ] as const;
 
-const mobileNav = [...primary, { to: "/book", label: "Book a call" }, { to: "/contact", label: "Contact" }] as const;
+const mobileNav = [...primary, { to: "/contact", label: "Contact" }] as const;
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -46,13 +46,14 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link
-            to="/book"
+          <a
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noreferrer"
             className="text-[13px] tracking-[-0.01em] underline decoration-rule underline-offset-[6px] transition-colors hover:decoration-foreground"
-            activeProps={{ className: "decoration-foreground" }}
           >
             Book a call ↗
-          </Link>
+          </a>
           <Link
             to="/contact"
             className="inline-flex h-9 shrink-0 items-center border border-foreground px-4 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
@@ -93,6 +94,17 @@ export default function SiteHeader() {
                   </Link>
                 </li>
               ))}
+              <li className="border-b border-rule">
+                <a
+                  href={site.bookingUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="block animate-fade-in py-4 t-h3"
+                >
+                  Book a call ↗
+                </a>
+              </li>
             </ul>
 
             <div className="mt-10 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
