@@ -10,6 +10,7 @@ export const site = {
   location: "London",
   email: "gnaneshwer.jadav@gmail.com",
   url: "https://gnaneshwerjadav.com",
+  bookingUrl: "https://calendar.app.google/8YXHYKCohjWcWTHw7",
   github: "https://github.com/gnaneshwer23",
   linkedin: "https://www.linkedin.com/in/gnaneshwer-jadav/",
   credentials: "PhD · MBA · Patent holder",

@@ -89,12 +89,14 @@ function Home() {
                     >
                       See the work
                     </Link>
-                    <Link
-                      to="/book"
+                    <a
+                      href={site.bookingUrl}
+                      target="_blank"
+                      rel="noreferrer"
                       className="inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
                     >
                       Book a call ↗
-                    </Link>
+                    </a>
                   </div>
 
                   <div className="md:border-l md:border-rule md:pl-10">

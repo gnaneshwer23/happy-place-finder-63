@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
+import { site } from "@/data/site";
 import { sendChatMessage, captureChatLead } from "@/lib/chat.functions";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -136,18 +137,18 @@ export default function ChatDock() {
                 {leadSent ? (
                   <p className="text-[13px] text-muted-foreground">
                     Thanks — he'll be in touch. You can also{" "}
-                    <Link to="/book" className="underline underline-offset-4 text-foreground">
+                    <a href={site.bookingUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4 text-foreground">
                       book a 30-minute consult
-                    </Link>
+                    </a>
                     .
                   </p>
                 ) : (
                   <form onSubmit={submitLead} className="space-y-2">
                     <p className="text-[13px] text-muted-foreground">
                       Leave your details and he'll follow up — or{" "}
-                      <Link to="/book" className="underline underline-offset-4 text-foreground">
+                      <a href={site.bookingUrl} target="_blank" rel="noreferrer" className="underline underline-offset-4 text-foreground">
                         book a slot
-                      </Link>
+                      </a>
                       .
                     </p>
                     <input
