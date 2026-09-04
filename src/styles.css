@@ -194,3 +194,118 @@
   line-height: 0.98;
   font-size: clamp(2.6rem, 7vw, 5.6rem);
 }
+
+/* ---------- Typographic scale (portfolio hierarchy) ---------- */
+
+@utility t-display {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+  font-size: clamp(3.25rem, 12vw, 9rem);
+}
+
+@utility t-h1 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.0;
+  font-size: clamp(2.35rem, 6.4vw, 4.75rem);
+}
+
+@utility t-h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  font-size: clamp(1.7rem, 3.4vw, 2.75rem);
+}
+
+@utility t-h3 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+}
+
+@utility t-lead {
+  font-size: clamp(1.075rem, 1.7vw, 1.4rem);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+@utility t-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+@utility t-caption {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility ghost-word {
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+}
+
+/* ---------- Motion ---------- */
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@utility row-hover {
+  transition:
+    background-color 0.35s ease,
+    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
+  }
+  & .row-title {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  &:hover .row-title {
+    transform: translateX(10px);
+  }
+  & .row-arrow {
+    opacity: 0;
+    transition:
+      opacity 0.35s ease,
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(-8px);
+  }
+  &:hover .row-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
