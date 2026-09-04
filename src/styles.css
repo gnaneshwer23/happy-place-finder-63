@@ -249,6 +249,22 @@
   color: var(--muted-foreground);
 }
 
+/* Post-nominal credentials under a title. Fluid size with a stable line box so
+   the hero never shifts when the string wraps or fonts scale. */
+@utility t-credentials {
+  font-family: var(--font-heading);
+  font-size: clamp(0.6875rem, 0.62rem + 0.35vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+
+
+
 @utility ghost-word {
   pointer-events: none;
   user-select: none;
