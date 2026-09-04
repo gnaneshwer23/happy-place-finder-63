@@ -14,6 +14,34 @@ export function Lead({ children }: { children: ReactNode }) {
 }
 
 /**
+ * Post-nominal credentials shown under a title. Rendered as a definition list
+ * so screen readers announce it as "Credentials: PhD, MBA, Patent holder"
+ * rather than reading the "·" separators.
+ */
+export function Credentials({ items }: { items: string }) {
+  const parts = items
+    .split("·")
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  return (
+    <dl className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[12px] uppercase leading-snug tracking-[0.14em] text-muted-foreground sm:text-[13px]">
+      <dt className="sr-only">Credentials</dt>
+      {parts.map((part, i) => (
+        <dd key={part} className="flex items-baseline gap-2">
+          {i > 0 ? (
+            <span aria-hidden className="text-muted-foreground/60">
+              ·
+            </span>
+          ) : null}
+          <span>{part}</span>
+        </dd>
+      ))}
+    </dl>
+  );
+}
+
+/**
  * Page masthead in the portfolio-hero idiom: rotated section label, oversized
  * heading over a faint ghost word, lead column, and a scroll/year footing rule.
  */
@@ -23,12 +51,14 @@ export function PageHeader({
   lead,
   aside,
   ghost,
+  credentials,
 }: {
   eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   aside?: ReactNode;
   ghost?: string;
+  credentials?: string;
 }) {
   return (
     <header className="relative overflow-hidden border-b border-rule">
@@ -54,6 +84,7 @@ export function PageHeader({
             <div>
               <Eyebrow>{eyebrow}</Eyebrow>
               <PageTitle>{title}</PageTitle>
+              {credentials ? <Credentials items={credentials} /> : null}
             </div>
             <div className="md:pt-14">
               {lead ? <Lead>{lead}</Lead> : null}
