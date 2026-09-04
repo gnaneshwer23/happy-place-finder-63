@@ -6,6 +6,7 @@ import { thinking } from "@/data/thinking";
 import { systems } from "@/data/systems";
 import Media from "@/components/site/Media";
 import { Credentials } from "@/components/site/Page";
+import { personSchema, organizationSchema } from "@/lib/schema";
 import heroPortrait from "@/assets/family-cricket.webp";
 
 export const Route = createFileRoute("/")({
@@ -23,16 +24,11 @@ export const Route = createFileRoute("/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: site.name,
-          jobTitle: site.role,
-          email: `mailto:${site.email}`,
-          url: site.url,
-          address: { "@type": "PostalAddress", addressLocality: site.location },
-          sameAs: [site.linkedin, site.github],
-        }),
+        children: JSON.stringify(personSchema),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(organizationSchema),
       },
     ],
   }),

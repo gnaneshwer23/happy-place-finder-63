@@ -25,7 +25,7 @@ export function Credentials({ items }: { items: string }) {
     .filter(Boolean);
 
   return (
-    <dl className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[12px] uppercase leading-snug tracking-[0.14em] text-muted-foreground sm:text-[13px]">
+    <dl className="mt-3 flex min-h-[1.45em] flex-wrap items-baseline gap-x-2 gap-y-1 t-credentials">
       <dt className="sr-only">Credentials</dt>
       {parts.map((part, i) => (
         <dd key={part} className="flex items-baseline gap-2">
