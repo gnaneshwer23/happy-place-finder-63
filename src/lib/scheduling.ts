@@ -19,19 +19,19 @@ function londonOffsetMinutes(utcMs: number): number {
     dtf.formatToParts(new Date(utcMs)).map((p) => [p.type, p.value]),
   ) as Record<string, string>;
   const asUtc = Date.UTC(
-    Number(parts.year),
-    Number(parts.month) - 1,
-    Number(parts.day),
-    Number(parts.hour === "24" ? "0" : parts.hour),
-    Number(parts.minute),
-    Number(parts.second),
+    Number(parts['year']),
+    Number(parts['month']) - 1,
+    Number(parts['day']),
+    Number(parts['hour'] === "24" ? "0" : parts['hour']),
+    Number(parts['minute']),
+    Number(parts['second']),
   );
   return (asUtc - utcMs) / 60000;
 }
 
 /** Convert a London wall-clock time on `isoDate` (YYYY-MM-DD) to a UTC Date. */
 export function londonWallClockToUtc(isoDate: string, hour: number, minute: number): Date {
-  const [y, m, d] = isoDate.split("-").map(Number);
+  const [y = 1970, m = 1, d = 1] = isoDate.split("-").map(Number);
   const guess = Date.UTC(y, m - 1, d, hour, minute);
   const offset = londonOffsetMinutes(guess);
   return new Date(guess - offset * 60000);
@@ -70,7 +70,7 @@ export function londonDateKey(date: Date): string {
       .formatToParts(date)
       .map((p) => [p.type, p.value]),
   ) as Record<string, string>;
-  return `${parts.year}-${parts.month}-${parts.day}`;
+  return `${parts['year']}-${parts['month']}-${parts['day']}`;
 }
 
 export function isWeekend(isoDate: string): boolean {
