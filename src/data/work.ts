@@ -1,4 +1,23 @@
 import type { EvidenceKind } from "./evidence";
+import vigilModiCover from "@/assets/covers/vigil-modi.jpg";
+import akshHealthCover from "@/assets/covers/aksh-health.jpg";
+import akenoHealthCover from "@/assets/covers/akeno-health.jpg";
+import elevareCover from "@/assets/covers/elevare.jpg";
+import nexusCover from "@/assets/covers/nexus.jpg";
+import woundxCover from "@/assets/covers/woundx.jpg";
+import prismCover from "@/assets/covers/prism.jpg";
+import cliniceaseCover from "@/assets/covers/clinicease.jpg";
+import skillBridgeCover from "@/assets/covers/skill-bridge.jpg";
+import vitalisCover from "@/assets/covers/vitalis.jpg";
+import methodiqCover from "@/assets/covers/methodiq.jpg";
+import fluentInstituteCover from "@/assets/covers/fluent-institute.jpg";
+import deliverxCover from "@/assets/covers/deliverx.jpg";
+import deliveryIntelligenceCover from "@/assets/covers/delivery-intelligence.jpg";
+
+/** Hand-drawn pencil-sketch cover art, 1280×800. */
+function cover(src: string, alt: string): WorkMedia {
+  return { src, alt, width: 1280, height: 800 };
+}
 
 export type WorkStatus = "SHIPPED" | "PILOT" | "IN_DEVELOPMENT" | "LIBRARY";
 
