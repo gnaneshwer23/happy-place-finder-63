@@ -9,6 +9,17 @@ export type EvidenceBadge = {
   label: string;
 };
 
+export type WorkMedia = {
+  src: string;
+  /** Optional pre-generated width descriptors, e.g. "a-640.jpg 640w, a-1280.jpg 1280w". */
+  srcSet?: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Tiny inline data URI (or small file) used as a blur-up placeholder. */
+  blur?: string;
+};
+
 export type CaseBlock = {
   heading: string;
   body: string;
@@ -33,6 +44,8 @@ export type WorkItem = {
   github?: string;
   badges: EvidenceBadge[];
   sections?: CaseBlock[];
+  /** Thumbnail / case cover. Optional — the archive layout works without art. */
+  cover?: WorkMedia;
 };
 
 export const work: WorkItem[] = [

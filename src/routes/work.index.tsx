@@ -3,6 +3,7 @@ import { useState } from "react";
 import { work, workDomains, type WorkDomain } from "@/data/work";
 import { PageHeader } from "@/components/site/Page";
 import Reveal from "@/components/site/Reveal";
+import Media from "@/components/site/Media";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -17,8 +18,30 @@ export const Route = createFileRoute("/work/")({
       { property: "og:description", content: "HealthTech, EdTech, delivery and regulatory AI case studies." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/work" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Work — case studies in regulated AI product" },
+      {
+        name: "twitter:description",
+        content: "HealthTech, EdTech, delivery and regulatory AI case studies, each with problem, approach, system and outcome.",
+      },
     ],
     links: [{ rel: "canonical", href: "/work" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Case studies",
+          itemListElement: work.map((item, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: item.title,
+            url: `/work/${item.slug}`,
+          })),
+        }),
+      },
+    ],
   }),
   component: WorkIndex,
 });
@@ -62,7 +85,7 @@ function WorkIndex() {
 
       <ol className="wrap pb-10">
         {items.map((item, i) => (
-          <Reveal as="li" key={item.slug} delay={i * 45} className="border-t border-rule row-hover">
+          <Reveal as="li" key={item.slug} index={i} className="border-t border-rule row-hover">
             <Link
               to="/work/$slug"
               params={{ slug: item.slug }}
@@ -78,6 +101,16 @@ function WorkIndex() {
                 </span>
               </span>
               <span className="text-[15px] leading-[1.7] text-muted-foreground">
+                {item.cover ? (
+                  <span className="row-media mb-4 block md:hidden">
+                    <Media
+                      media={item.cover}
+                      ratio="16 / 9"
+                      sizes="(max-width: 767px) 100vw, 40vw"
+                      priority={i === 0}
+                    />
+                  </span>
+                ) : null}
                 {item.summary}
                 <span className="row-arrow mt-3 block t-caption text-foreground">Read the case ↗</span>
               </span>

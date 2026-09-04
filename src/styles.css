@@ -262,50 +262,110 @@
 
 /* ---------- Motion ---------- */
 
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-reveal: 0.72s;
+  --dur-hover: 0.4s;
+  --stagger-step: 55ms;
+}
+
 @utility reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(20px);
+  will-change: opacity, transform;
   transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity var(--dur-reveal) var(--ease-out-expo),
+    transform var(--dur-reveal) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 @utility reveal-in {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 @utility row-hover {
   transition:
-    background-color 0.35s ease,
-    padding 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft);
   &:hover {
     background-color: color-mix(in oklab, var(--foreground) 3%, transparent);
   }
   & .row-title {
     display: inline-block;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform var(--dur-hover) var(--ease-out-expo);
   }
-  &:hover .row-title {
+  &:hover .row-title,
+  &:focus-within .row-title {
     transform: translateX(10px);
   }
   & .row-arrow {
     opacity: 0;
-    transition:
-      opacity 0.35s ease,
-      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     transform: translateX(-8px);
+    transition:
+      opacity 0.3s var(--ease-out-soft),
+      transform var(--dur-hover) var(--ease-out-expo);
   }
-  &:hover .row-arrow {
+  &:hover .row-arrow,
+  &:focus-within .row-arrow {
     opacity: 1;
     transform: none;
+  }
+  & .row-media img {
+    transition: transform 0.8s var(--ease-out-expo);
+  }
+  &:hover .row-media img {
+    transform: scale(1.035);
   }
 }
 
+/* ---------- Media ---------- */
+
+@utility media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+@utility media-blur {
+  background-size: cover;
+  background-position: center;
+  filter: blur(18px);
+  transform: scale(1.08);
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s var(--ease-out-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .row-hover,
+  .row-hover .row-title,
+  .row-hover .row-arrow,
+  .row-hover .row-media img,
+  .media-blur {
+    transition: none !important;
+  }
+  .row-hover:hover .row-title,
+  .row-hover:focus-within .row-title,
+  .row-hover:hover .row-media img {
+    transform: none !important;
+  }
+  .row-hover .row-arrow {
     opacity: 1;
     transform: none;
-    transition: none;
   }
 }
