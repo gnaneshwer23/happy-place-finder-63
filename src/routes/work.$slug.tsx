@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { work } from "@/data/work";
 import Reveal from "@/components/site/Reveal";
+import Media from "@/components/site/Media";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -112,7 +113,7 @@ function WorkCase() {
       <div className="wrap py-14">
         <ol className="space-y-12">
           {spine.map((block, i) => (
-            <Reveal as="li" key={block.label} delay={i * 60} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
+            <Reveal as="li" key={block.label} index={i} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
               <p className="eyebrow">
                 {String(i + 1).padStart(2, "0")} · {block.label}
               </p>
@@ -123,8 +124,8 @@ function WorkCase() {
 
         {item.sections?.length ? (
           <div className="mt-16 space-y-12">
-            {item.sections.map((s) => (
-              <Reveal as="section" key={s.heading} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
+            {item.sections.map((s, i) => (
+              <Reveal as="section" key={s.heading} index={i} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
                 <h2 className="eyebrow">{s.heading}</h2>
                 <p className="max-w-[62ch] t-body text-muted-foreground">{s.body}</p>
               </Reveal>

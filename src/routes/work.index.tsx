@@ -3,6 +3,7 @@ import { useState } from "react";
 import { work, workDomains, type WorkDomain } from "@/data/work";
 import { PageHeader } from "@/components/site/Page";
 import Reveal from "@/components/site/Reveal";
+import Media from "@/components/site/Media";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -62,7 +63,7 @@ function WorkIndex() {
 
       <ol className="wrap pb-10">
         {items.map((item, i) => (
-          <Reveal as="li" key={item.slug} delay={i * 45} className="border-t border-rule row-hover">
+          <Reveal as="li" key={item.slug} index={i} className="border-t border-rule row-hover">
             <Link
               to="/work/$slug"
               params={{ slug: item.slug }}
@@ -78,6 +79,16 @@ function WorkIndex() {
                 </span>
               </span>
               <span className="text-[15px] leading-[1.7] text-muted-foreground">
+                {item.cover ? (
+                  <span className="row-media mb-4 block md:hidden">
+                    <Media
+                      media={item.cover}
+                      ratio="16 / 9"
+                      sizes="(max-width: 767px) 100vw, 40vw"
+                      priority={i === 0}
+                    />
+                  </span>
+                ) : null}
                 {item.summary}
                 <span className="row-arrow mt-3 block t-caption text-foreground">Read the case ↗</span>
               </span>
