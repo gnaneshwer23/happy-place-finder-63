@@ -89,7 +89,7 @@ function WorkIndex() {
             <Link
               to="/work/$slug"
               params={{ slug: item.slug }}
-              className="grid gap-5 px-2 py-10 md:grid-cols-[5rem_minmax(0,1.1fr)_minmax(0,1.2fr)] md:gap-10"
+              className="grid gap-5 px-2 py-10 md:grid-cols-[5rem_minmax(0,1.1fr)_minmax(0,1.2fr)_11rem] md:gap-10"
             >
               <span className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">
                 {item.number}
@@ -114,6 +114,16 @@ function WorkIndex() {
                 {item.summary}
                 <span className="row-arrow mt-3 block t-caption text-foreground">Read the case ↗</span>
               </span>
+              {item.cover ? (
+                <span className="row-media hidden self-start md:block">
+                  <Media
+                    media={item.cover}
+                    ratio="16 / 10"
+                    sizes="11rem"
+                    priority={i === 0}
+                  />
+                </span>
+              ) : null}
             </Link>
           </Reveal>
         ))}

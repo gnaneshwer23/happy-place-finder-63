@@ -1,4 +1,23 @@
 import type { EvidenceKind } from "./evidence";
+import vigilModiCover from "@/assets/covers/vigil-modi.jpg";
+import akshHealthCover from "@/assets/covers/aksh-health.jpg";
+import akenoHealthCover from "@/assets/covers/akeno-health.jpg";
+import elevareCover from "@/assets/covers/elevare.jpg";
+import nexusCover from "@/assets/covers/nexus.jpg";
+import woundxCover from "@/assets/covers/woundx.jpg";
+import prismCover from "@/assets/covers/prism.jpg";
+import cliniceaseCover from "@/assets/covers/clinicease.jpg";
+import skillBridgeCover from "@/assets/covers/skill-bridge.jpg";
+import vitalisCover from "@/assets/covers/vitalis.jpg";
+import methodiqCover from "@/assets/covers/methodiq.jpg";
+import fluentInstituteCover from "@/assets/covers/fluent-institute.jpg";
+import deliverxCover from "@/assets/covers/deliverx.jpg";
+import deliveryIntelligenceCover from "@/assets/covers/delivery-intelligence.jpg";
+
+/** Hand-drawn pencil-sketch cover art, 1280×800. */
+function cover(src: string, alt: string): WorkMedia {
+  return { src, alt, width: 1280, height: 800 };
+}
 
 export type WorkStatus = "SHIPPED" | "PILOT" | "IN_DEVELOPMENT" | "LIBRARY";
 
@@ -53,6 +72,7 @@ export const work: WorkItem[] = [
     number: "01",
     slug: "vigil-modi",
     title: "Vigil-MODI",
+    cover: cover(vigilModiCover, "Pencil-sketch illustration of a regulatory desk with a gavel, official documents, and a laptop showing a document-review checklist."),
     domain: "Regulatory",
     category: "Regulatory AI · Digital health",
     flagship: false,
@@ -81,6 +101,7 @@ export const work: WorkItem[] = [
     number: "02",
     slug: "aksh-health",
     title: "Aksh Health",
+    cover: cover(akshHealthCover, "Pencil-sketch illustration of a clinician at a hospital workstation with on-premise equipment and a UK–India pinboard."),
     domain: "HealthTech",
     category: "HealthTech · Clinical workflow",
     flagship: true,
@@ -109,6 +130,7 @@ export const work: WorkItem[] = [
     number: "03",
     slug: "akeno-health",
     title: "Akeno Health",
+    cover: cover(akenoHealthCover, "Pencil-sketch illustration of a diabetes sensor and a clinician reviewing a patient health timeline on a tablet."),
     domain: "HealthTech",
     category: "HealthTech · Chronic care",
     flagship: false,
@@ -137,6 +159,7 @@ export const work: WorkItem[] = [
     number: "04",
     slug: "elevare",
     title: "Elevare",
+    cover: cover(elevareCover, "Pencil-sketch illustration of a learner running a timed career simulation on a laptop, with a career ladder on the wall."),
     domain: "EdTech",
     category: "EdTech · Career readiness",
     flagship: false,
@@ -164,6 +187,7 @@ export const work: WorkItem[] = [
     number: "05",
     slug: "nexus",
     title: "Nexus",
+    cover: cover(nexusCover, "Pencil-sketch illustration of two hospital computer systems linked by an integration engine and flowing data cables."),
     domain: "HealthTech",
     category: "HealthTech · Interoperability",
     flagship: false,
@@ -189,6 +213,7 @@ export const work: WorkItem[] = [
     number: "06",
     slug: "woundx",
     title: "WoundX",
+    cover: cover(woundxCover, "Pencil-sketch illustration of a nurse handing a referral bundle to a care-home worker beneath a wound-progress chart."),
     domain: "HealthTech",
     category: "HealthTech · Transitions of care",
     flagship: false,
@@ -214,6 +239,7 @@ export const work: WorkItem[] = [
     number: "07",
     slug: "prism",
     title: "PRISM",
+    cover: cover(prismCover, "Pencil-sketch illustration of trial protocol documents with a magnifying glass over a structured eligibility checklist."),
     domain: "HealthTech",
     category: "HealthTech · Trial ops",
     flagship: false,
@@ -240,6 +266,7 @@ export const work: WorkItem[] = [
     number: "08",
     slug: "clinicease",
     title: "ClinicEase",
+    cover: cover(cliniceaseCover, "Pencil-sketch illustration of a clinic desk encounter with a laptop, a one-page summary, and a phone chat."),
     domain: "HealthTech",
     category: "HealthTech · Clinical workflow",
     flagship: false,
@@ -264,6 +291,7 @@ export const work: WorkItem[] = [
     number: "09",
     slug: "skill-bridge",
     title: "Skill-Bridge",
+    cover: cover(skillBridgeCover, "Pencil-sketch illustration of a mentor guiding learners at laptops in a study room with bookshelves."),
     domain: "EdTech",
     category: "EdTech · Learning platform",
     flagship: false,
@@ -290,6 +318,7 @@ export const work: WorkItem[] = [
     number: "10",
     slug: "vitalis",
     title: "Vitalis",
+    cover: cover(vitalisCover, "Pencil-sketch illustration of a resting patient with a wearable sensor beside a digital-twin vital-signs display."),
     domain: "HealthTech",
     category: "HealthTech · Remote monitoring",
     flagship: false,
@@ -315,6 +344,7 @@ export const work: WorkItem[] = [
     number: "11",
     slug: "methodiq",
     title: "MethodIQ",
+    cover: cover(methodiqCover, "Pencil-sketch illustration of a research desk with feasibility charts, a corkboard of method cards, and a laptop workspace."),
     domain: "HealthTech",
     category: "HealthTech · Research ops",
     flagship: false,
@@ -341,6 +371,7 @@ export const work: WorkItem[] = [
     number: "12",
     slug: "fluent-institute",
     title: "Fluent Institute",
+    cover: cover(fluentInstituteCover, "Pencil-sketch illustration of a simulation classroom with students, a facilitator, and a practice-loop diagram."),
     domain: "EdTech",
     category: "EdTech · Learning",
     flagship: true,
@@ -367,6 +398,7 @@ export const work: WorkItem[] = [
     number: "13",
     slug: "deliverx",
     title: "DeliverX",
+    cover: cover(deliverxCover, "Pencil-sketch illustration of a delivery board mapping connected task cards, with a lead pointing and a delivery brief on a laptop."),
     domain: "Delivery",
     category: "Product · Operations",
     flagship: true,
@@ -392,6 +424,7 @@ export const work: WorkItem[] = [
     number: "14",
     slug: "delivery-intelligence",
     title: "Delivery Intelligence",
+    cover: cover(deliveryIntelligenceCover, "Pencil-sketch illustration of an operations analyst at a status-and-risk dashboard with a small AI assistant figure."),
     domain: "Delivery",
     category: "Ops · AI",
     flagship: false,
