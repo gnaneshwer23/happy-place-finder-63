@@ -40,7 +40,7 @@ export const Route = createFileRoute("/work/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        ...(cover ? [{ rel: "preload", as: "image", href: cover.src, fetchPriority: "high" }] : []),
+        ...(cover ? [{ rel: "preload", as: "image", href: cover.src, fetchPriority: "high" as const }] : []),
       ],
       scripts: [
         {
