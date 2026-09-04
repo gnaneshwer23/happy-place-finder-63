@@ -37,6 +37,13 @@ export default function SiteHeader() {
             </Link>
           ))}
           <Link
+            to="/book"
+            className="text-[13px] tracking-[-0.01em] text-muted-foreground transition-colors hover:text-foreground"
+            activeProps={{ className: "text-foreground" }}
+          >
+            Book
+          </Link>
+          <Link
             to="/contact"
             className="inline-flex h-9 items-center border border-foreground px-4 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
           >
@@ -58,7 +65,7 @@ export default function SiteHeader() {
       {open ? (
         <nav className="border-t border-rule md:hidden">
           <div className="wrap grid gap-1 py-4">
-            {[...primary, { to: "/contact", label: "Contact" } as const].map((item) => (
+            {[...primary, { to: "/book", label: "Book" } as const, { to: "/contact", label: "Contact" } as const].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}

@@ -1,0 +1,206 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+
+import { sendChatMessage, captureChatLead } from "@/lib/chat.functions";
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+const OPENERS = [
+  "What does he actually build?",
+  "Show me the HealthTech work",
+  "Is he available for advisory?",
+];
+
+export default function ChatDock() {
+  const [open, setOpen] = useState(false);
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [messages, setMessages] = useState<Msg[]>([
+    {
+      role: "assistant",
+      content:
+        "Ask me anything about Gnaneshwer's work — products, method, research, or how to work with him.",
+    },
+  ]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [showLead, setShowLead] = useState(false);
+  const [leadName, setLeadName] = useState("");
+  const [leadEmail, setLeadEmail] = useState("");
+  const [leadSent, setLeadSent] = useState(false);
+  const [leadError, setLeadError] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const chat = useServerFn(sendChatMessage);
+  const capture = useServerFn(captureChatLead);
+
+  useEffect(() => {
+    setSessionId(crypto.randomUUID());
+  }, []);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, open, showLead]);
+
+  async function ask(text: string) {
+    const trimmed = text.trim();
+    if (!trimmed || busy || !sessionId) return;
+    const next = [...messages, { role: "user" as const, content: trimmed }];
+    setMessages(next);
+    setInput("");
+    setBusy(true);
+    try {
+      const res = await chat({
+        data: { sessionId, messages: next.filter((m) => m.content).slice(-12) },
+      });
+      setMessages((prev) => [...prev, { role: "assistant", content: res.reply }]);
+      if (/\/book|consult|advisory|hire|hiring|work with/i.test(trimmed + res.reply)) {
+        setShowLead(true);
+      }
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "Something went wrong on my end. Try again, or email gnaneshwer.jadav@gmail.com.",
+        },
+      ]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitLead(e: React.FormEvent) {
+    e.preventDefault();
+    setLeadError(null);
+    try {
+      await capture({ data: { name: leadName, email: leadEmail, note: messages.at(-2)?.content ?? "" } });
+      setLeadSent(true);
+    } catch {
+      setLeadError("That didn't save — check the email address.");
+    }
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="fixed bottom-5 right-5 z-50 inline-flex h-11 items-center border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_hsl(var(--foreground)/0.12)] transition-colors hover:bg-foreground hover:text-background"
+      >
+        {open ? "Close" : "Ask about the work"}
+      </button>
+
+      {open ? (
+        <div className="fixed bottom-20 right-5 z-50 flex max-h-[70vh] w-[min(24rem,calc(100vw-2.5rem))] flex-col border border-rule bg-background shadow-xl">
+          <div className="border-b border-rule px-4 py-3">
+            <p className="eyebrow">Site assistant</p>
+            <p className="mt-1 text-[13px] text-muted-foreground">
+              Grounded in this site. Not Gnaneshwer himself.
+            </p>
+          </div>
+
+          <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+            {messages.map((m, i) => (
+              <div
+                key={i}
+                className={
+                  m.role === "user"
+                    ? "ml-auto max-w-[85%] border border-foreground px-3 py-2 text-[14px] leading-[1.6]"
+                    : "max-w-[92%] text-[14px] leading-[1.65] text-muted-foreground"
+                }
+              >
+                {m.content}
+              </div>
+            ))}
+            {busy ? <p className="text-[13px] text-muted-foreground">Thinking…</p> : null}
+
+            {messages.length === 1 ? (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {OPENERS.map((o) => (
+                  <button
+                    key={o}
+                    type="button"
+                    onClick={() => ask(o)}
+                    className="border border-rule px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                  >
+                    {o}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+
+            {showLead ? (
+              <div className="border-t border-rule pt-4">
+                {leadSent ? (
+                  <p className="text-[13px] text-muted-foreground">
+                    Thanks — he'll be in touch. You can also{" "}
+                    <Link to="/book" className="underline underline-offset-4 text-foreground">
+                      book a 30-minute consult
+                    </Link>
+                    .
+                  </p>
+                ) : (
+                  <form onSubmit={submitLead} className="space-y-2">
+                    <p className="text-[13px] text-muted-foreground">
+                      Leave your details and he'll follow up — or{" "}
+                      <Link to="/book" className="underline underline-offset-4 text-foreground">
+                        book a slot
+                      </Link>
+                      .
+                    </p>
+                    <input
+                      value={leadName}
+                      onChange={(e) => setLeadName(e.target.value)}
+                      placeholder="Name"
+                      className="w-full border border-rule bg-transparent px-3 py-2 text-[14px] outline-none focus:border-foreground"
+                    />
+                    <input
+                      value={leadEmail}
+                      onChange={(e) => setLeadEmail(e.target.value)}
+                      type="email"
+                      required
+                      placeholder="Email"
+                      className="w-full border border-rule bg-transparent px-3 py-2 text-[14px] outline-none focus:border-foreground"
+                    />
+                    {leadError ? <p className="text-[12px] text-destructive">{leadError}</p> : null}
+                    <button
+                      type="submit"
+                      className="h-9 w-full bg-foreground text-[12px] font-medium uppercase tracking-[0.12em] text-background"
+                    >
+                      Send details
+                    </button>
+                  </form>
+                )}
+              </div>
+            ) : null}
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void ask(input);
+            }}
+            className="flex items-center gap-2 border-t border-rule px-3 py-3"
+          >
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask a question…"
+              aria-label="Ask a question"
+              className="flex-1 bg-transparent text-[14px] outline-none"
+            />
+            <button
+              type="submit"
+              disabled={busy || !input.trim()}
+              className="text-[12px] font-medium uppercase tracking-[0.12em] disabled:opacity-40"
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      ) : null}
+    </>
+  );
+}

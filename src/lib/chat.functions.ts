@@ -1,0 +1,95 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const messageSchema = z.object({
+  role: z.enum(["user", "assistant"]),
+  content: z.string().min(1).max(4000),
+});
+
+const chatSchema = z.object({
+  sessionId: z.string().uuid(),
+  messages: z.array(messageSchema).min(1).max(24),
+});
+
+const MODEL = "google/gemini-3.7-flash";
+
+export const sendChatMessage = createServerFn({ method: "POST" })
+  .inputValidator((data) => chatSchema.parse(data))
+  .handler(async ({ data }) => {
+    const apiKey = process.env["LOVABLE_API_KEY"];
+    if (!apiKey) throw new Error("LOVABLE_API_KEY is not configured");
+
+    const { buildSiteContext } = await import("./site-context.server");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const systemPrompt = [
+      "You are the site assistant for Dr Gnaneshwer Jadav's personal site. You speak as a helpful guide to his work — never as him in the first person.",
+      "Answer ONLY from the reference below. If something is not covered, say you don't have that on the site and suggest booking a consult or emailing him.",
+      "Be concise: 2-4 short sentences, no bullet spam, no markdown headings. Plain, precise, British English.",
+      "Link relevant pages by path (e.g. /work/slug) when useful.",
+      "When the visitor shows hiring, collaboration, advisory or project intent, warmly suggest booking a 30-minute consult at /book and offer to take their name and email so he can follow up.",
+      "Never invent metrics, clients, dates or claims.",
+      "",
+      "REFERENCE:",
+      buildSiteContext(),
+    ].join("\n");
+
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: [{ role: "system", content: systemPrompt }, ...data.messages],
+      }),
+    });
+
+    if (!res.ok) {
+      const body = await res.text();
+      console.error(`AI gateway failed [${res.status}]: ${body}`);
+      if (res.status === 429) {
+        return { reply: "I'm getting a lot of questions right now — try again in a moment." };
+      }
+      return {
+        reply: "I couldn't reach the assistant just now. Email gnaneshwer.jadav@gmail.com and he'll reply directly.",
+      };
+    }
+
+    const payload = (await res.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    const reply =
+      payload.choices?.[0]?.message?.content?.trim() ??
+      "I didn't catch that — could you rephrase?";
+
+    const lastUser = [...data.messages].reverse().find((m) => m.role === "user");
+    await supabaseAdmin.from("chat_messages").insert(
+      [
+        lastUser ? { session_id: data.sessionId, role: "user", content: lastUser.content } : null,
+        { session_id: data.sessionId, role: "assistant", content: reply },
+      ].filter(Boolean) as { session_id: string; role: string; content: string }[],
+    );
+
+    return { reply };
+  });
+
+const leadSchema = z.object({
+  name: z.string().trim().max(120).optional().or(z.literal("")),
+  email: z.string().trim().email().max(200),
+  note: z.string().trim().max(1000).optional().or(z.literal("")),
+});
+
+export const captureChatLead = createServerFn({ method: "POST" })
+  .inputValidator((data) => leadSchema.parse(data))
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("chat_leads").insert({
+      name: data.name || null,
+      email: data.email,
+      note: data.note || null,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true as const };
+  });
