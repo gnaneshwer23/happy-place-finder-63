@@ -1,24 +1,254 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { site, audiences, narrative, focusAreas } from "@/data/site";
+import { proofStrip } from "@/data/evidence";
+import { flagships } from "@/data/work";
+import { thinking } from "@/data/thinking";
+import { systems } from "@/data/systems";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: site.defaultTitle },
+      { name: "description", content: site.defaultDescription },
+      { property: "og:title", content: site.defaultTitle },
+      { property: "og:description", content: site.defaultDescription },
+      { property: "og:type", content: "profile" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: site.name,
+          jobTitle: site.role,
+          email: `mailto:${site.email}`,
+          url: site.url,
+          address: { "@type": "PostalAddress", addressLocality: site.location },
+          sameAs: [site.linkedin, site.github],
+        }),
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const statusLabel: Record<string, string> = {
+  SHIPPED: "Live",
+  PILOT: "Pilot",
+  IN_DEVELOPMENT: "In development",
+  LIBRARY: "Library",
+};
+
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      {/* Masthead */}
+      <section className="wrap border-b border-rule pb-14 pt-14 md:pt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          <span>{site.role}</span>
+          <span>{site.location}</span>
+          <span>{site.credentials}</span>
+        </div>
+
+        <div className="grid gap-10 pt-10 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-16">
+          <div>
+            <h1 className="display">{site.name}</h1>
+            <p className="mt-8 max-w-xl text-[clamp(1.25rem,2.2vw,1.75rem)] leading-[1.35] tracking-[-0.02em]">
+              {site.hero}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                to="/work"
+                className="inline-flex h-11 items-center bg-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
+              >
+                See the work
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
+              >
+                Start a conversation
+              </Link>
+            </div>
+          </div>
+
+          <div className="md:border-l md:border-rule md:pl-10">
+            <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">{site.tagline}</p>
+            <dl className="mt-8 space-y-4">
+              {narrative.map((n) => (
+                <div key={n.id} className="flex gap-4 border-t border-rule pt-3">
+                  <dt className="w-24 shrink-0 font-heading text-[12px] uppercase tracking-[0.14em] text-foreground">
+                    {n.label}
+                  </dt>
+                  <dd className="text-sm leading-relaxed text-muted-foreground">{n.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof strip */}
+      <section className="border-b border-rule bg-secondary/60">
+        <div className="wrap grid gap-px py-10 sm:grid-cols-2 lg:grid-cols-5">
+          {proofStrip.map((item) => (
+            <div key={item.label} className="px-1 py-3">
+              <p className="font-heading text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium tracking-[-0.04em]">
+                {item.value}
+              </p>
+              <p className="mt-2 text-[13px] leading-snug text-muted-foreground">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Flagship work */}
+      <section className="wrap py-16 md:py-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.04em]">
+            Three live products
+          </h2>
+          <Link to="/work" className="eyebrow underline-offset-4 hover:underline">
+            All case studies
+          </Link>
+        </div>
+
+        <ol>
+          {flagships.map((item, i) => (
+            <li key={item.slug} className="border-b border-rule py-10 md:py-12">
+              <div className="grid gap-6 md:grid-cols-[5rem_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
+                <p className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")} / {statusLabel[item.status]}
+                </p>
+                <div>
+                  <h3 className="font-heading text-[clamp(1.6rem,3.4vw,2.6rem)] font-medium tracking-[-0.045em]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-[13px] uppercase tracking-[0.14em] text-muted-foreground">
+                    {item.category}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[15px] leading-[1.7] text-muted-foreground">{item.summary}</p>
+                  <div className="mt-5 flex flex-wrap gap-4 text-[13px]">
+                    <Link
+                      to="/work/$slug"
+                      params={{ slug: item.slug }}
+                      className="font-medium underline underline-offset-4"
+                    >
+                      Read the case
+                    </Link>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-muted-foreground underline-offset-4 hover:underline"
+                      >
+                        Visit live site
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Systems */}
+      <section className="wrap pb-16 md:pb-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.04em]">
+            How the work is built
+          </h2>
+          <Link to="/systems" className="eyebrow underline-offset-4 hover:underline">
+            All systems
+          </Link>
+        </div>
+        <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
+          {systems.slice(0, 3).map((s) => (
+            <article key={s.number} className="border-b border-rule py-8 pr-8">
+              <p className="eyebrow">{s.number} · {s.dek}</p>
+              <h3 className="mt-3 font-heading text-xl font-medium tracking-[-0.03em]">{s.title}</h3>
+              <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">{s.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Focus + audiences */}
+      <section className="wrap grid gap-14 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:pb-24">
+        <div>
+          <h2 className="border-b border-rule pb-4 font-heading text-xl font-medium tracking-[-0.03em]">
+            Focus areas
+          </h2>
+          <div className="mt-6 space-y-8">
+            {focusAreas.map((area) => (
+              <div key={area.title}>
+                <p className="font-heading text-[13px] uppercase tracking-[0.14em]">{area.title}</p>
+                <ul className="mt-2 space-y-1 text-[15px] leading-[1.7] text-muted-foreground">
+                  {area.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h2 className="border-b border-rule pb-4 font-heading text-xl font-medium tracking-[-0.03em]">
+            If you are…
+          </h2>
+          <dl className="mt-6 space-y-6">
+            {audiences.map((a) => (
+              <div key={a.id} className="border-t border-rule pt-4 first:border-t-0 first:pt-0">
+                <dt className="font-heading text-[13px] uppercase tracking-[0.14em]">{a.label}</dt>
+                <dd className="mt-2 text-[15px] leading-[1.7] text-muted-foreground">{a.line}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Writing */}
+      <section className="wrap pb-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
+          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.04em]">
+            Writing
+          </h2>
+          <Link to="/think" className="eyebrow underline-offset-4 hover:underline">
+            All notes
+          </Link>
+        </div>
+        <ul>
+          {thinking.slice(0, 3).map((piece) => (
+            <li key={piece.slug} className="border-b border-rule py-6">
+              <Link
+                to="/think/$slug"
+                params={{ slug: piece.slug }}
+                className="grid gap-3 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-10"
+              >
+                <span className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">
+                  {piece.date}
+                </span>
+                <span>
+                  <span className="block font-heading text-lg font-medium tracking-[-0.03em] underline-offset-4 hover:underline">
+                    {piece.title}
+                  </span>
+                  <span className="mt-1 block text-[15px] leading-[1.7] text-muted-foreground">
+                    {piece.dek}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }
