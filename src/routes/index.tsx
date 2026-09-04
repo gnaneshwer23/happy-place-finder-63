@@ -4,6 +4,8 @@ import { proofStrip } from "@/data/evidence";
 import { flagships } from "@/data/work";
 import { thinking } from "@/data/thinking";
 import { systems } from "@/data/systems";
+import Media from "@/components/site/Media";
+import heroPortrait from "@/assets/family-cricket.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,49 +72,70 @@ function Home() {
               {site.role}
             </span>
 
-            <div className="lg:pl-16">
-              <p className="eyebrow">Available for select advisory &amp; product work · {site.location}</p>
+            <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16 lg:pl-16">
+              <div>
+                <p className="eyebrow">Available for select advisory &amp; product work · {site.location}</p>
 
-              <h1 className="mt-6 t-display">
-                <span className="sr-only">{site.name} — {site.role}. </span>
-                <span aria-hidden>Hello</span>
-              </h1>
-              <p className="mt-6 max-w-xl t-lead">
-                — It's {site.navName}. {site.hero}
-              </p>
+                <h1 className="mt-6 t-display">
+                  <span className="sr-only">{site.name} — {site.role}. </span>
+                  <span aria-hidden>Hello</span>
+                </h1>
+                <p className="mt-6 max-w-xl t-lead">
+                  — It's {site.navName}. {site.hero}
+                </p>
 
-              <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    to="/work"
-                    className="inline-flex h-11 items-center bg-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
-                  >
-                    See the work
-                  </Link>
-                  <Link
-                    to="/book"
-                    className="inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
-                  >
-                    Book a call ↗
-                  </Link>
-                </div>
+                <div className="mt-10 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
+                  <div className="flex flex-wrap content-start gap-3">
+                    <Link
+                      to="/work"
+                      className="inline-flex h-11 items-center bg-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
+                    >
+                      See the work
+                    </Link>
+                    <Link
+                      to="/book"
+                      className="inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
+                    >
+                      Book a call ↗
+                    </Link>
+                  </div>
 
-                <div className="md:border-l md:border-rule md:pl-10">
-                  <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">
-                    {site.tagline}
-                  </p>
-                  <dl className="mt-8 space-y-4">
-                    {narrative.map((n) => (
-                      <div key={n.id} className="flex gap-4 border-t border-rule pt-3">
-                        <dt className="w-24 shrink-0 font-heading text-[12px] uppercase tracking-[0.14em] text-foreground">
-                          {n.label}
-                        </dt>
-                        <dd className="text-sm leading-relaxed text-muted-foreground">{n.detail}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                  <div className="md:border-l md:border-rule md:pl-10">
+                    <p className="text-[1.0625rem] leading-[1.7] text-muted-foreground">
+                      {site.tagline}
+                    </p>
+                    <dl className="mt-8 space-y-4">
+                      {narrative.map((n) => (
+                        <div key={n.id} className="flex gap-4 border-t border-rule pt-3">
+                          <dt className="w-24 shrink-0 font-heading text-[12px] uppercase tracking-[0.14em] text-foreground">
+                            {n.label}
+                          </dt>
+                          <dd className="text-sm leading-relaxed text-muted-foreground">{n.detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
                 </div>
               </div>
+
+              <figure className="relative self-start">
+                <Media
+                  media={{
+                    src: heroPortrait,
+                    alt: "Coloured-pencil illustration of Gnaneshwer kneeling beside his child, who is holding a cricket bat, with family photos and toys behind them",
+                    width: 1086,
+                    height: 1448,
+                  }}
+                  ratio="3 / 4"
+                  sizes="(max-width: 1023px) 100vw, 24rem"
+                  priority
+                  className="border border-rule"
+                />
+                <figcaption className="mt-3 flex items-baseline justify-between text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                  <span>Off duty — family &amp; cricket</span>
+                  <span>LDN</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
 
