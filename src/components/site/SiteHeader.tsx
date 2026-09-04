@@ -76,7 +76,7 @@ export default function SiteHeader() {
       {open ? (
         <nav
           id="mobile-nav"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 animate-fade-in overflow-y-auto border-t border-rule bg-background md:hidden"
+          className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] animate-fade-in overflow-y-auto border-t border-rule bg-background md:hidden"
         >
           <div className="wrap flex min-h-full flex-col justify-between py-8">
             <ul>
