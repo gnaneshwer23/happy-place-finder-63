@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { work, workDomains, type WorkDomain } from "@/data/work";
 import { PageHeader } from "@/components/site/Page";
+import Reveal from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/work/")({
   head: () => ({
@@ -39,6 +40,7 @@ function WorkIndex() {
         eyebrow="Work"
         title="Products that had to survive contact with regulation."
         lead="Every entry follows the same spine — problem, approach, system, outcome. Measured claims are sourced; targets stay labelled as targets."
+        ghost="WORK"
       />
 
       <div className="wrap flex flex-wrap gap-2 py-8">
@@ -59,27 +61,28 @@ function WorkIndex() {
       </div>
 
       <ol className="wrap pb-10">
-        {items.map((item) => (
-          <li key={item.slug} className="border-t border-rule py-10">
+        {items.map((item, i) => (
+          <Reveal as="li" key={item.slug} delay={i * 45} className="border-t border-rule row-hover">
             <Link
               to="/work/$slug"
               params={{ slug: item.slug }}
-              className="grid gap-5 md:grid-cols-[5rem_minmax(0,1.1fr)_minmax(0,1.2fr)] md:gap-10"
+              className="grid gap-5 px-2 py-10 md:grid-cols-[5rem_minmax(0,1.1fr)_minmax(0,1.2fr)] md:gap-10"
             >
               <span className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">
                 {item.number}
               </span>
               <span>
-                <span className="block font-heading text-[clamp(1.4rem,2.6vw,2rem)] font-medium tracking-[-0.04em] underline-offset-[6px]">
-                  {item.title}
-                </span>
-                <span className="mt-2 block text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="row-title block t-h2">{item.title}</span>
+                <span className="mt-2 block t-caption">
                   {item.category} · {statusLabel[item.status]}
                 </span>
               </span>
-              <span className="text-[15px] leading-[1.7] text-muted-foreground">{item.summary}</span>
+              <span className="text-[15px] leading-[1.7] text-muted-foreground">
+                {item.summary}
+                <span className="row-arrow mt-3 block t-caption text-foreground">Read the case ↗</span>
+              </span>
             </Link>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </main>
