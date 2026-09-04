@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { work } from "@/data/work";
+import Reveal from "@/components/site/Reveal";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
@@ -47,17 +48,17 @@ function WorkCase() {
 
   return (
     <main>
-      <header className="wrap border-b border-rule pb-12 pt-16 md:pt-24">
+      <header className="relative overflow-hidden border-b border-rule">
+        <span aria-hidden className="ghost-word absolute inset-x-0 top-[46%] text-center text-[19vw]">
+          CASE
+        </span>
+        <div className="wrap relative pb-12 pt-14 md:pt-20">
         <p className="eyebrow">
           {item.number} · {item.category} · {statusLabel[item.status]}
         </p>
-        <h1 className="mt-5 font-heading text-[clamp(2.2rem,6vw,4.5rem)] font-medium leading-[1.02] tracking-[-0.045em]">
-          {item.title}
-        </h1>
+        <h1 className="mt-5 t-h1">{item.title}</h1>
         <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-16">
-          <p className="text-[clamp(1.05rem,1.6vw,1.3rem)] leading-[1.6] text-muted-foreground">
-            {item.summary}
-          </p>
+          <p className="t-lead text-muted-foreground">{item.summary}</p>
           <dl className="space-y-3 text-sm">
             <div className="flex gap-4 border-t border-rule pt-3">
               <dt className="w-20 shrink-0 eyebrow">Role</dt>
@@ -101,27 +102,32 @@ function WorkCase() {
             ))}
           </ul>
         ) : null}
+        <div className="mt-10 flex items-center justify-between border-t border-rule pt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          <span>Scroll down ↓</span>
+          <span>{item.domain}</span>
+        </div>
+        </div>
       </header>
 
       <div className="wrap py-14">
         <ol className="space-y-12">
           {spine.map((block, i) => (
-            <li key={block.label} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
+            <Reveal as="li" key={block.label} delay={i * 60} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
               <p className="eyebrow">
                 {String(i + 1).padStart(2, "0")} · {block.label}
               </p>
-              <p className="max-w-[62ch] text-[1.0625rem] leading-[1.75] text-muted-foreground">{block.body}</p>
-            </li>
+              <p className="max-w-[62ch] t-body text-muted-foreground">{block.body}</p>
+            </Reveal>
           ))}
         </ol>
 
         {item.sections?.length ? (
           <div className="mt-16 space-y-12">
             {item.sections.map((s) => (
-              <section key={s.heading} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
+              <Reveal as="section" key={s.heading} className="grid gap-4 border-t border-rule pt-6 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12">
                 <h2 className="eyebrow">{s.heading}</h2>
-                <p className="max-w-[62ch] text-[1.0625rem] leading-[1.75] text-muted-foreground">{s.body}</p>
-              </section>
+                <p className="max-w-[62ch] t-body text-muted-foreground">{s.body}</p>
+              </Reveal>
             ))}
           </div>
         ) : null}

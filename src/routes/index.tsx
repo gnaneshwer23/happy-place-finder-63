@@ -50,7 +50,7 @@ function Home() {
       <section className="relative overflow-hidden border-b border-rule">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-[30%] select-none whitespace-nowrap text-center font-heading text-[19vw] font-medium leading-none tracking-[-0.06em] text-foreground/[0.045]"
+          className="ghost-word absolute inset-x-0 top-[30%] text-center text-[19vw]"
         >
           PORTFOLIO
         </span>
@@ -73,11 +73,11 @@ function Home() {
             <div className="lg:pl-16">
               <p className="eyebrow">Available for select advisory &amp; product work · {site.location}</p>
 
-              <h1 className="mt-6 font-heading text-[clamp(3.5rem,14vw,11rem)] font-medium leading-[0.86] tracking-[-0.06em]">
+              <h1 className="mt-6 t-display">
                 <span className="sr-only">{site.name} — {site.role}. </span>
                 <span aria-hidden>Hello</span>
               </h1>
-              <p className="mt-6 max-w-xl text-[clamp(1.05rem,1.8vw,1.4rem)] leading-[1.45] tracking-[-0.02em]">
+              <p className="mt-6 max-w-xl t-lead">
                 — It's {site.navName}. {site.hero}
               </p>
 
@@ -141,7 +141,7 @@ function Home() {
       {/* Flagship work */}
       <section className="wrap py-16 md:py-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
-          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.04em]">
+          <h2 className="t-h2">
             Three live products
           </h2>
           <Link to="/work" className="eyebrow underline-offset-4 hover:underline">
@@ -151,13 +151,13 @@ function Home() {
 
         <ol>
           {flagships.map((item, i) => (
-            <li key={item.slug} className="border-b border-rule py-10 md:py-12">
+            <li key={item.slug} className="row-hover border-b border-rule px-2 py-10 md:py-12">
               <div className="grid gap-6 md:grid-cols-[5rem_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-10">
                 <p className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">
                   {String(i + 1).padStart(2, "0")} / {statusLabel[item.status]}
                 </p>
                 <div>
-                  <h3 className="font-heading text-[clamp(1.6rem,3.4vw,2.6rem)] font-medium tracking-[-0.045em]">
+                  <h3 className="row-title block t-h2">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-[13px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -195,7 +195,7 @@ function Home() {
       {/* Systems */}
       <section className="wrap pb-16 md:pb-24">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
-          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.04em]">
+          <h2 className="t-h2">
             How the work is built
           </h2>
           <Link to="/systems" className="eyebrow underline-offset-4 hover:underline">
@@ -206,7 +206,7 @@ function Home() {
           {systems.slice(0, 3).map((s) => (
             <article key={s.number} className="border-b border-rule py-8 pr-8">
               <p className="eyebrow">{s.number} · {s.dek}</p>
-              <h3 className="mt-3 font-heading text-xl font-medium tracking-[-0.03em]">{s.title}</h3>
+              <h3 className="mt-3 t-h3">{s.title}</h3>
               <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">{s.body}</p>
             </article>
           ))}
@@ -250,7 +250,7 @@ function Home() {
       {/* Writing */}
       <section className="wrap pb-20">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-4">
-          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.4rem)] font-medium tracking-[-0.04em]">
+          <h2 className="t-h2">
             Writing
           </h2>
           <Link to="/think" className="eyebrow underline-offset-4 hover:underline">
@@ -259,7 +259,7 @@ function Home() {
         </div>
         <ul>
           {thinking.slice(0, 3).map((piece) => (
-            <li key={piece.slug} className="border-b border-rule py-6">
+            <li key={piece.slug} className="row-hover border-b border-rule px-2 py-6">
               <Link
                 to="/think/$slug"
                 params={{ slug: piece.slug }}
@@ -269,9 +269,7 @@ function Home() {
                   {piece.date}
                 </span>
                 <span>
-                  <span className="block font-heading text-lg font-medium tracking-[-0.03em] underline-offset-4 hover:underline">
-                    {piece.title}
-                  </span>
+                  <span className="row-title block t-h3">{piece.title}</span>
                   <span className="mt-1 block text-[15px] leading-[1.7] text-muted-foreground">
                     {piece.dek}
                   </span>
