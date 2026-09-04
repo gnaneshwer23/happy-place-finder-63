@@ -84,6 +84,7 @@ export function PageHeader({
             <div>
               <Eyebrow>{eyebrow}</Eyebrow>
               <PageTitle>{title}</PageTitle>
+              {credentials ? <Credentials items={credentials} /> : null}
             </div>
             <div className="md:pt-14">
               {lead ? <Lead>{lead}</Lead> : null}
