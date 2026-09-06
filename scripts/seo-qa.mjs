@@ -155,35 +155,41 @@ function validate(pages, mode) {
   for (const page of pages) {
     if (page.status && page.status !== 200) continue
     const isDynamicStatic = mode === 'static' && page.dynamic
+    // In static mode the source is only pattern-matched, so a value we cannot
+    // read is a warning; a route with no head() at all is still a failure.
+    const soft = mode === 'static'
+    const flag = (msg) => (soft ? warn(page, `${msg} (verify with a live run)`) : page.issues.push(msg))
+    if (soft && !page.hasHead) page.issues.push('route has no head() metadata')
 
     // Title
-    if (!page.title) page.issues.push('missing title')
+    if (!page.title) flag('missing title')
     else {
       if (/lovable/i.test(page.title)) page.issues.push(`placeholder title "${page.title}"`)
       if (page.title.length < MIN_TITLE || page.title.length > MAX_TITLE)
         warn(page, `title is ${page.title.length} chars (aim ${MIN_TITLE}-${MAX_TITLE})`)
       if (!isDynamicStatic) {
         const dup = seenTitle.get(page.title)
-        if (dup) page.issues.push(`duplicate title, same as ${dup}`)
+        if (dup) flag(`duplicate title, same as ${dup}`)
         else seenTitle.set(page.title, page.path)
       }
     }
 
     // Description
-    if (!page.description) page.issues.push('missing description')
+    if (!page.description) flag('missing description')
     else {
       if (page.description.length < MIN_DESC || page.description.length > MAX_DESC)
         warn(page, `description is ${page.description.length} chars (aim ${MIN_DESC}-${MAX_DESC})`)
       if (!isDynamicStatic) {
         const dup = seenDesc.get(page.description)
-        if (dup) page.issues.push(`duplicate description, same as ${dup}`)
+        if (dup) flag(`duplicate description, same as ${dup}`)
         else seenDesc.set(page.description, page.path)
       }
     }
 
     // Share image
-    if (!page.ogImage) page.issues.push('missing share image (og:image)')
+    if (!page.ogImage) flag('missing share image (og:image)')
     else if (mode === 'live') {
+
       if (!/^https:\/\//i.test(page.ogImage))
         page.issues.push(`share image must be an absolute https URL: ${page.ogImage}`)
       const local = join(ROOT, 'public', pathOf(page.ogImage))
