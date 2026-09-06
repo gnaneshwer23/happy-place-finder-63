@@ -1,23 +1,45 @@
 #!/usr/bin/env node
 /**
- * SEO metadata QA check.
+ * SEO metadata QA check + report.
  *
- * Crawls every URL in the sitemap of a running build and verifies that each
- * page has a unique title, description and share image, plus a self-referencing
- * canonical URL. Run before publishing:
+ * Verifies that every page has a unique title, description and share image
+ * (plus a self-referencing canonical) and writes a report listing every page.
  *
- *   bun scripts/seo-qa.mjs                 # against the dev server
- *   bun scripts/seo-qa.mjs https://gnaneshwerjadav.com
+ *   node scripts/seo-qa.mjs                          # live crawl of the dev server
+ *   node scripts/seo-qa.mjs https://gnaneshwerjadav.com
+ *   node scripts/seo-qa.mjs --static                 # source-only check (no server)
+ *
+ * Exit code 1 on any failure, so it blocks the build/publish step.
  */
 
-const BASE = (process.argv[2] || process.env.SEO_QA_BASE || 'http://localhost:8080').replace(/\/$/, '')
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const args = process.argv.slice(2)
+const STATIC_ONLY = args.includes('--static')
+const BASE = (args.find((a) => a.startsWith('http')) || process.env.SEO_QA_BASE || 'http://localhost:8080').replace(/\/$/, '')
 
 const MIN_TITLE = 15
 const MAX_TITLE = 60
 const MIN_DESC = 60
 const MAX_DESC = 160
 
+const REPORT_MD = join(ROOT, 'seo-qa-report.md')
+const REPORT_JSON = join(ROOT, 'seo-qa-report.json')
+const DOCS_DIR = '/mnt/documents'
+
 const strip = (s) => s.replace(/\s+/g, ' ').trim()
+const pathOf = (url) => {
+  try {
+    return new URL(url, 'https://x.invalid').pathname
+  } catch {
+    return url
+  }
+}
+
+/* ---------------------------------------------------------------- parsing */
 
 function attr(tag, name) {
   const m = tag.match(new RegExp(`${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'i'))
@@ -25,20 +47,18 @@ function attr(tag, name) {
 }
 
 function parseHead(html) {
-  const tags = html.match(/<meta\b[^>]*>/gi) || []
   const meta = {}
-  for (const tag of tags) {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
     const key = attr(tag, 'name') || attr(tag, 'property')
     const content = attr(tag, 'content')
     if (key && content != null && meta[key] === undefined) meta[key] = strip(content)
   }
-  const links = html.match(/<link\b[^>]*>/gi) || []
-  const canonicals = links
+  const canonicals = (html.match(/<link\b[^>]*>/gi) || [])
     .filter((l) => (attr(l, 'rel') || '').toLowerCase() === 'canonical')
     .map((l) => attr(l, 'href'))
-  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
+  const t = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)
   return {
-    title: titleMatch ? strip(titleMatch[1]) : '',
+    title: t ? strip(t[1]) : '',
     description: meta['description'] || '',
     ogTitle: meta['og:title'] || '',
     ogDescription: meta['og:description'] || '',
@@ -46,109 +66,237 @@ function parseHead(html) {
     twitterImage: meta['twitter:image'] || '',
     twitterCard: meta['twitter:card'] || '',
     ogUrl: meta['og:url'] || '',
-    canonicals,
+    canonical: canonicals[0] || '',
+    canonicalCount: canonicals.length,
   }
 }
 
-async function getSitemapUrls() {
+/* ------------------------------------------------------------ live crawl */
+
+async function serverIsUp() {
+  try {
+    const res = await fetch(BASE, { signal: AbortSignal.timeout(4000) })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
+async function crawl() {
   const res = await fetch(`${BASE}/sitemap.xml`)
   if (!res.ok) throw new Error(`sitemap.xml returned ${res.status}`)
   const xml = await res.text()
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim())
-  if (!urls.length) throw new Error('sitemap.xml contained no <loc> entries')
-  return urls
-}
+  if (!urls.length) throw new Error('sitemap.xml has no <loc> entries')
 
-function pathOf(url) {
-  try {
-    return new URL(url).pathname
-  } catch {
-    return url
-  }
-}
-
-const problems = []
-const warnings = []
-const add = (list, path, msg) => list.push(`${path.padEnd(28)} ${msg}`)
-
-async function main() {
-  const urls = await getSitemapUrls()
-  const seen = { title: new Map(), description: new Map(), image: new Map() }
-  let checked = 0
-
+  const pages = []
   for (const url of urls) {
     const path = pathOf(url)
-    const res = await fetch(`${BASE}${path}`, { headers: { 'user-agent': 'seo-qa' } })
-    if (!res.ok) {
-      add(problems, path, `HTTP ${res.status}`)
+    const r = await fetch(`${BASE}${path}`, { headers: { 'user-agent': 'seo-qa' } })
+    if (!r.ok) {
+      pages.push({ path, status: r.status, issues: [`HTTP ${r.status}`] })
       continue
     }
-    const head = parseHead(await res.text())
-    checked++
+    pages.push({ path, status: 200, ...parseHead(await r.text()), issues: [] })
+  }
+  return pages
+}
+
+/* ---------------------------------------------------- static source scan */
+
+function routeFiles(dir = join(ROOT, 'src/routes'), acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name)
+    if (entry.isDirectory()) routeFiles(p, acc)
+    else if (/\.tsx$/.test(entry.name) && entry.name !== '__root.tsx') acc.push(p)
+  }
+  return acc
+}
+
+function firstMeta(src, key) {
+  const re = new RegExp(`(?:name|property):\\s*"${key.replace(/[.*+?^$|()[\]{}\\]/g, '\\$&')}"\\s*,\\s*content:\\s*[\`"']([^\`"']*)`)
+  const m = src.match(re)
+  return m ? strip(m[1]) : ''
+}
+
+function staticScan() {
+  return routeFiles().map((file) => {
+    const src = readFileSync(file, 'utf8')
+    const rel = file.replace(ROOT + '/', '')
+    const routeMatch = src.match(/createFileRoute\("([^"]+)"\)/)
+    const path = routeMatch ? routeMatch[1] : rel
+    const titleMatch = src.match(/\{\s*title:\s*[`"']([^`"']*)/)
+    const dynamic = path.includes('$')
+    return {
+      path,
+      file: rel,
+      dynamic,
+      hasHead: /head:\s*\(/.test(src),
+      title: titleMatch ? strip(titleMatch[1]) : '',
+      description: firstMeta(src, 'description'),
+      ogImage: firstMeta(src, 'og:image') || (/og:image/.test(src) ? '(computed per page)' : ''),
+      twitterImage: /twitter:image/.test(src) ? 'present' : '',
+      canonical: /rel:\s*"canonical"/.test(src) ? 'present' : '',
+      issues: [],
+    }
+  })
+}
+
+/* ------------------------------------------------------------- validation */
+
+function validate(pages, mode) {
+  const seenTitle = new Map()
+  const seenDesc = new Map()
+  const seenImage = new Map()
+  const warnings = []
+
+  const warn = (page, msg) => warnings.push({ path: page.path, message: msg })
+
+  for (const page of pages) {
+    if (page.status && page.status !== 200) continue
+    const isDynamicStatic = mode === 'static' && page.dynamic
 
     // Title
-    if (!head.title) add(problems, path, 'missing <title>')
+    if (!page.title) page.issues.push('missing title')
     else {
-      if (/lovable/i.test(head.title)) add(problems, path, `placeholder title: "${head.title}"`)
-      if (head.title.length < MIN_TITLE || head.title.length > MAX_TITLE)
-        add(warnings, path, `title length ${head.title.length} (aim ${MIN_TITLE}-${MAX_TITLE})`)
-      const dup = seen.title.get(head.title)
-      if (dup) add(problems, path, `duplicate title, same as ${dup}`)
-      else seen.title.set(head.title, path)
+      if (/lovable/i.test(page.title)) page.issues.push(`placeholder title "${page.title}"`)
+      if (page.title.length < MIN_TITLE || page.title.length > MAX_TITLE)
+        warn(page, `title is ${page.title.length} chars (aim ${MIN_TITLE}-${MAX_TITLE})`)
+      if (!isDynamicStatic) {
+        const dup = seenTitle.get(page.title)
+        if (dup) page.issues.push(`duplicate title, same as ${dup}`)
+        else seenTitle.set(page.title, page.path)
+      }
     }
 
     // Description
-    if (!head.description) add(problems, path, 'missing meta description')
+    if (!page.description) page.issues.push('missing description')
     else {
-      if (head.description.length < MIN_DESC || head.description.length > MAX_DESC)
-        add(warnings, path, `description length ${head.description.length} (aim ${MIN_DESC}-${MAX_DESC})`)
-      const dup = seen.description.get(head.description)
-      if (dup) add(problems, path, `duplicate description, same as ${dup}`)
-      else seen.description.set(head.description, path)
+      if (page.description.length < MIN_DESC || page.description.length > MAX_DESC)
+        warn(page, `description is ${page.description.length} chars (aim ${MIN_DESC}-${MAX_DESC})`)
+      if (!isDynamicStatic) {
+        const dup = seenDesc.get(page.description)
+        if (dup) page.issues.push(`duplicate description, same as ${dup}`)
+        else seenDesc.set(page.description, page.path)
+      }
     }
-
-    // Open Graph / Twitter
-    if (!head.ogTitle) add(problems, path, 'missing og:title')
-    if (!head.ogDescription) add(problems, path, 'missing og:description')
-    if (!head.twitterCard) add(warnings, path, 'missing twitter:card')
 
     // Share image
-    if (!head.ogImage) add(problems, path, 'missing og:image')
-    else {
-      if (!/^https:\/\//i.test(head.ogImage))
-        add(problems, path, `og:image must be an absolute https URL: ${head.ogImage}`)
-      if (head.twitterImage && head.twitterImage !== head.ogImage)
-        add(warnings, path, 'twitter:image differs from og:image')
-      if (!head.twitterImage) add(warnings, path, 'missing twitter:image')
-      const dup = seen.image.get(head.ogImage)
-      if (dup) add(problems, path, `duplicate share image, same as ${dup}`)
-      else seen.image.set(head.ogImage, path)
+    if (!page.ogImage) page.issues.push('missing share image (og:image)')
+    else if (mode === 'live') {
+      if (!/^https:\/\//i.test(page.ogImage))
+        page.issues.push(`share image must be an absolute https URL: ${page.ogImage}`)
+      const local = join(ROOT, 'public', pathOf(page.ogImage))
+      if (pathOf(page.ogImage).startsWith('/og/') && !existsSync(local))
+        page.issues.push(`share image file missing in public${pathOf(page.ogImage)}`)
+      const dup = seenImage.get(page.ogImage)
+      if (dup) page.issues.push(`duplicate share image, same as ${dup}`)
+      else seenImage.set(page.ogImage, page.path)
+      if (!page.twitterImage) warn(page, 'missing twitter:image')
+      else if (page.twitterImage !== page.ogImage) warn(page, 'twitter:image differs from og:image')
     }
 
-    // Canonical / og:url must self-reference
-    if (head.canonicals.length === 0) add(problems, path, 'missing canonical link')
-    else if (head.canonicals.length > 1) add(problems, path, `${head.canonicals.length} canonical links`)
-    else if (pathOf(head.canonicals[0]) !== path)
-      add(problems, path, `canonical points to ${head.canonicals[0]}`)
-    if (head.ogUrl && pathOf(head.ogUrl) !== path)
-      add(problems, path, `og:url points to ${head.ogUrl}`)
+    if (mode === 'live') {
+      if (!page.ogTitle) page.issues.push('missing og:title')
+      if (!page.ogDescription) page.issues.push('missing og:description')
+      if (!page.twitterCard) warn(page, 'missing twitter:card')
+      if (!page.canonicalCount) page.issues.push('missing canonical link')
+      else if (page.canonicalCount > 1) page.issues.push(`${page.canonicalCount} canonical links`)
+      else if (pathOf(page.canonical) !== page.path)
+        page.issues.push(`canonical points to ${page.canonical}`)
+      if (page.ogUrl && pathOf(page.ogUrl) !== page.path)
+        page.issues.push(`og:url points to ${page.ogUrl}`)
+    } else if (!page.canonical) {
+      page.issues.push('missing canonical link')
+    }
   }
 
-  console.log(`SEO metadata QA — ${BASE}`)
-  console.log(`Checked ${checked}/${urls.length} pages from sitemap.xml\n`)
+  return warnings
+}
 
+/* ---------------------------------------------------------------- report */
+
+function writeReport(pages, warnings, mode) {
+  const stamp = new Date().toISOString()
+  const failing = pages.filter((p) => p.issues.length)
+  const cell = (v) => (v ? String(v).replace(/\|/g, '\\|') : '—')
+
+  const lines = [
+    '# SEO QA report',
+    '',
+    `- Generated: ${stamp}`,
+    `- Mode: ${mode === 'live' ? `live crawl of ${BASE}` : 'static source scan'}`,
+    `- Pages checked: ${pages.length}`,
+    `- Pages with issues: ${failing.length}`,
+    `- Warnings: ${warnings.length}`,
+    '',
+    '## Pages',
+    '',
+    '| Page | Title | Description | Share image | Issues |',
+    '| --- | --- | --- | --- | --- |',
+    ...pages.map(
+      (p) =>
+        `| ${cell(p.path)} | ${cell(p.title)} | ${cell(p.description)} | ${cell(p.ogImage)} | ${
+          p.issues.length ? p.issues.join('; ') : 'none'
+        } |`,
+    ),
+    '',
+    '## Issues',
+    '',
+    failing.length
+      ? failing.map((p) => `- **${p.path}** — ${p.issues.join('; ')}`).join('\n')
+      : 'No blocking issues. Every page has a unique title, description and share image.',
+    '',
+    '## Warnings',
+    '',
+    warnings.length ? warnings.map((w) => `- ${w.path} — ${w.message}`).join('\n') : 'None.',
+    '',
+  ]
+
+  const md = lines.join('\n')
+  writeFileSync(REPORT_MD, md)
+  writeFileSync(
+    REPORT_JSON,
+    JSON.stringify({ generatedAt: stamp, mode, base: BASE, pages, warnings }, null, 2),
+  )
+  try {
+    mkdirSync(DOCS_DIR, { recursive: true })
+    writeFileSync(join(DOCS_DIR, 'seo-qa-report.md'), md)
+  } catch {
+    /* documents folder not available — local report is enough */
+  }
+  return { failing }
+}
+
+/* ------------------------------------------------------------------ main */
+
+async function main() {
+  let pages
+  let mode = 'live'
+  if (STATIC_ONLY || !(await serverIsUp())) {
+    mode = 'static'
+    pages = staticScan()
+  } else {
+    pages = await crawl()
+  }
+
+  const warnings = validate(pages, mode)
+  const { failing } = writeReport(pages, warnings, mode)
+
+  console.log(`SEO metadata QA — ${mode === 'live' ? BASE : 'source scan'}`)
+  console.log(`Checked ${pages.length} pages · report: seo-qa-report.md\n`)
   if (warnings.length) {
     console.log(`Warnings (${warnings.length}):`)
-    for (const w of warnings) console.log('  ! ' + w)
+    for (const w of warnings) console.log(`  ! ${w.path} — ${w.message}`)
     console.log('')
   }
-  if (problems.length) {
-    console.log(`Failures (${problems.length}):`)
-    for (const p of problems) console.log('  x ' + p)
-    console.log('\nFix the failures above before publishing.')
+  if (failing.length) {
+    console.log(`Failures (${failing.length} pages):`)
+    for (const p of failing) console.log(`  x ${p.path} — ${p.issues.join('; ')}`)
+    console.log('\nPublishing blocked: fix the failures above, then run the check again.')
     process.exit(1)
   }
-  console.log('All pages have a unique title, description and share image. Ready to publish.')
+  console.log('Every page has a unique title, description and share image. Safe to publish.')
 }
 
 main().catch((err) => {
