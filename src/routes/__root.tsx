@@ -87,6 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "AI Product & Programme Leader building regulated, human-governed AI products across HealthTech and EdTech. London.",
       },
       { name: "author", content: "Dr Gnaneshwer Jadav" },
+      { name: "google-site-verification", content: "sUs1MkJHX-QCnuSez_h7Jxu9K4TI7308Sb7hB9tQi2M" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:site_name", content: "Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
