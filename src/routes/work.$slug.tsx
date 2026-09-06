@@ -15,9 +15,9 @@ export const Route = createFileRoute("/work/$slug")({
     }
     const { item } = loaderData;
     const title = `${item.title} — ${item.category} case study | Gnaneshwer Jadav`;
-    const url = `/work/${params.slug}`;
+    const url = `https://gnaneshwerjadav.com/work/${params.slug}`;
     const cover = item.cover;
-    const absoluteCover = cover?.src.startsWith("https://") ? cover.src : null;
+    const absoluteCover = `https://gnaneshwerjadav.com/og/work-${params.slug}.jpg`;
 
     return {
       meta: [
@@ -30,13 +30,12 @@ export const Route = createFileRoute("/work/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: item.summary },
-        ...(absoluteCover
-          ? [
-              { property: "og:image", content: absoluteCover },
-              { property: "og:image:alt", content: cover!.alt },
-              { name: "twitter:image", content: absoluteCover },
-            ]
-          : []),
+        { property: "og:image", content: absoluteCover },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: cover?.alt ?? title },
+        { name: "twitter:image", content: absoluteCover },
+        { name: "twitter:image:alt", content: cover?.alt ?? title },
       ],
       links: [
         { rel: "canonical", href: url },

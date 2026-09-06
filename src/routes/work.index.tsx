@@ -16,8 +16,16 @@ export const Route = createFileRoute("/work/")({
       },
       { property: "og:title", content: "Work — case studies in regulated AI product" },
       { property: "og:description", content: "HealthTech, EdTech, delivery and regulatory AI case studies." },
+      { name: "twitter:title", content: "Work — case studies in regulated AI product" },
+      { name: "twitter:description", content: "HealthTech, EdTech, delivery and regulatory AI case studies." },
+      { property: "og:image", content: "https://gnaneshwerjadav.com/og/work.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Case studies in regulated AI product work" },
+      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/work.jpg" },
+      { name: "twitter:image:alt", content: "Case studies in regulated AI product work" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/work" },
+      { property: "og:url", content: "https://gnaneshwerjadav.com/work" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Work — case studies in regulated AI product" },
       {
@@ -25,7 +33,7 @@ export const Route = createFileRoute("/work/")({
         content: "HealthTech, EdTech, delivery and regulatory AI case studies, each with problem, approach, system and outcome.",
       },
     ],
-    links: [{ rel: "canonical", href: "/work" }],
+    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/work" }],
     scripts: [
       {
         type: "application/ld+json",
