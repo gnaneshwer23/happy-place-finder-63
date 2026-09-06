@@ -30,9 +30,6 @@ export default function SiteHeader() {
           <span className="truncate font-heading text-[15px] font-medium tracking-[-0.03em]">
             {site.navName}
           </span>
-          <span className="hidden truncate text-[11px] uppercase tracking-[0.18em] text-muted-foreground lg:inline">
-            {site.credentials}
-          </span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex lg:gap-8">
