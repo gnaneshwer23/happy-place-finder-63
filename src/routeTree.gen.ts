@@ -23,6 +23,7 @@ import { Route as NowRouteImport } from './routes/now'
 import { Route as PatentRouteImport } from './routes/patent'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as SystemsRouteImport } from './routes/systems'
 import { Route as ThinkIndexRouteImport } from './routes/think.index'
@@ -100,6 +101,11 @@ const ResearchRoute = ResearchRouteImport.update({
   path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkillsRoute = SkillsRouteImport.update({
   id: '/skills',
   path: '/skills',
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skills': typeof SkillsRoute
   '/systems': typeof SystemsRoute
   '/think/$slug': typeof ThinkSlugRoute
@@ -168,6 +175,7 @@ export interface FileRoutesByTo {
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skills': typeof SkillsRoute
   '/systems': typeof SystemsRoute
   '/think/$slug': typeof ThinkSlugRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skills': typeof SkillsRoute
   '/systems': typeof SystemsRoute
   '/think/$slug': typeof ThinkSlugRoute
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/patent'
     | '/projects'
     | '/research'
+    | '/sitemap.xml'
     | '/skills'
     | '/systems'
     | '/think/$slug'
@@ -237,6 +247,7 @@ export interface FileRouteTypes {
     | '/patent'
     | '/projects'
     | '/research'
+    | '/sitemap.xml'
     | '/skills'
     | '/systems'
     | '/think/$slug'
@@ -259,6 +270,7 @@ export interface FileRouteTypes {
     | '/patent'
     | '/projects'
     | '/research'
+    | '/sitemap.xml'
     | '/skills'
     | '/systems'
     | '/think/$slug'
@@ -282,6 +294,7 @@ export interface RootRouteChildren {
   PatentRoute: typeof PatentRoute
   ProjectsRoute: typeof ProjectsRoute
   ResearchRoute: typeof ResearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkillsRoute: typeof SkillsRoute
   SystemsRoute: typeof SystemsRoute
   ThinkSlugRoute: typeof ThinkSlugRoute
@@ -390,6 +403,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skills': {
       id: '/skills'
       path: '/skills'
@@ -450,6 +470,7 @@ const rootRouteChildren: RootRouteChildren = {
   PatentRoute: PatentRoute,
   ProjectsRoute: ProjectsRoute,
   ResearchRoute: ResearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkillsRoute: SkillsRoute,
   SystemsRoute: SystemsRoute,
   ThinkSlugRoute: ThinkSlugRoute,
