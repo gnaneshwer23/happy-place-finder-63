@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-09-06T17:21:59.700Z",
+  "mode": "static",
+  "base": "http://localhost:8080",
+  "pages": [
+    {
+      "path": "/about",
+      "file": "src/routes/about.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "About Dr Gnaneshwer Jadav — scientist turned product leader",
+      "description": "Pharmacy, medical biotechnology, an immunology PhD and a healthcare MBA — then 0→1 AI product work in London.",
+      "ogImage": "https://gnaneshwerjadav.com/og/about.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/book",
+      "file": "src/routes/book.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "",
+      "description": "",
+      "ogImage": "https://gnaneshwerjadav.com/og/book.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": [
+        "missing title",
+        "missing description"
+      ]
+    },
+    {
+      "path": "/contact",
+      "file": "src/routes/contact.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Contact — start a conversation about a regulated AI build",
+      "description": "Email or LinkedIn. Best fit: HealthTech and EdTech teams shipping AI into regulated, human-governed workflows. Based in London.",
+      "ogImage": "https://gnaneshwerjadav.com/og/contact.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/cv",
+      "file": "src/routes/cv.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Web CV — Dr Gnaneshwer Jadav, AI product & programme leader",
+      "description": "A sourced web CV: headline, current focus, roles, education, focus areas and selected work, with provenance notes.",
+      "ogImage": "https://gnaneshwerjadav.com/og/cv.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/education",
+      "file": "src/routes/education.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Education — PhD immunology, healthcare MBA, postdoctoral research",
+      "description": "Pharmacy, medical biotechnology, an immunology PhD in Verona, postdoctoral research in Sweden and a healthcare MBA at Kent.",
+      "ogImage": "https://gnaneshwerjadav.com/og/education.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/experience",
+      "file": "src/routes/experience.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Experience — roles, ventures and the products beneath them",
+      "description": "Reverse-chronological roles across HealthTech ventures, consulting and teaching, with the products that sat under each one.",
+      "ogImage": "https://gnaneshwerjadav.com/og/experience.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/frameworks",
+      "file": "src/routes/frameworks.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Frameworks — Decide Then Build, as an operating artefact",
+      "description": "The Decide Then Build sequence: name the decision, name the constraint, build the smallest loop that changes the answer.",
+      "ogImage": "https://gnaneshwerjadav.com/og/frameworks.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/how-i-build",
+      "file": "src/routes/how-i-build.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "How I build — constraint first, human on the hook",
+      "description": "Four working rules: start in the constraint, decide then make one artefact, keep a human accountable, measure only what you can defend.",
+      "ogImage": "https://gnaneshwerjadav.com/og/how-i-build.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/",
+      "file": "src/routes/index.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "",
+      "description": "",
+      "ogImage": "https://gnaneshwerjadav.com/og/home.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": [
+        "missing title",
+        "missing description"
+      ]
+    },
+    {
+      "path": "/lab",
+      "file": "src/routes/lab.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Lab — experiments, prototypes and learning in public",
+      "description": "How AI gets used day to day: synthesis, PRDs, prototypes and agent patterns — with humans in the loop and repos labelled honestly.",
+      "ogImage": "https://gnaneshwerjadav.com/og/lab.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/now",
+      "file": "src/routes/now.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Now — what is being built, shipped and deliberately not done",
+      "description": "A current snapshot: what is in development, what is shipping, what is being written, and what is out of scope.",
+      "ogImage": "https://gnaneshwerjadav.com/og/now.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/patent",
+      "file": "src/routes/patent.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Patent — AI-based healthcare management system (UK/EU)",
+      "description": "A granted UK/EU patent for a federated, privacy-preserving architecture for healthcare data and clinical decision support.",
+      "ogImage": "https://gnaneshwerjadav.com/og/patent.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/projects",
+      "file": "src/routes/projects.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Projects — three live products, one quiet library",
+      "description": "Fluent Institute, DeliverX and Aksh Health are the live products. Everything else sits in a labelled library.",
+      "ogImage": "https://gnaneshwerjadav.com/og/projects.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/research",
+      "file": "src/routes/research.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Research — immunology publications and conference work",
+      "description": "Peer-reviewed immunology and haematology work, listed conservatively: only titles that are independently checkable.",
+      "ogImage": "https://gnaneshwerjadav.com/og/research.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/skills",
+      "file": "src/routes/skills.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Skills — capabilities and practised techniques",
+      "description": "Product, programme, AI and clinical capabilities, plus the techniques actually practised in build work. Listed, never scored.",
+      "ogImage": "https://gnaneshwerjadav.com/og/skills.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/systems",
+      "file": "src/routes/systems.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Systems — the operating patterns behind the work",
+      "description": "Decide Then Build, MODI, on-prem clinical AI, delivery intelligence and simulation-first learning — the reusable patterns.",
+      "ogImage": "https://gnaneshwerjadav.com/og/systems.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/think/$slug",
+      "file": "src/routes/think.$slug.tsx",
+      "dynamic": true,
+      "hasHead": true,
+      "title": "Note not found",
+      "description": "",
+      "ogImage": "(computed per page)",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": [
+        "missing description"
+      ]
+    },
+    {
+      "path": "/think/",
+      "file": "src/routes/think.index.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Writing — notes on deciding, then building | Gnaneshwer Jadav",
+      "description": "Short notes on AI product decisions, regulated delivery, and human-governed systems. Written, not scraped.",
+      "ogImage": "https://gnaneshwerjadav.com/og/think.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    },
+    {
+      "path": "/work/$slug",
+      "file": "src/routes/work.$slug.tsx",
+      "dynamic": true,
+      "hasHead": true,
+      "title": "Case study not found",
+      "description": "",
+      "ogImage": "(computed per page)",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": [
+        "missing description"
+      ]
+    },
+    {
+      "path": "/work/",
+      "file": "src/routes/work.index.tsx",
+      "dynamic": false,
+      "hasHead": true,
+      "title": "Work — case studies in regulated AI product | Gnaneshwer Jadav",
+      "description": "Case studies across HealthTech, EdTech, delivery and regulatory AI: problem, approach, system, outcome — with claims labelled.",
+      "ogImage": "https://gnaneshwerjadav.com/og/work.jpg",
+      "twitterImage": "present",
+      "canonical": "present",
+      "issues": []
+    }
+  ],
+  "warnings": [
+    {
+      "path": "/education",
+      "message": "title is 65 chars (aim 15-60)"
+    },
+    {
+      "path": "/think/$slug",
+      "message": "title is 14 chars (aim 15-60)"
+    },
+    {
+      "path": "/think/",
+      "message": "title is 61 chars (aim 15-60)"
+    },
+    {
+      "path": "/work/",
+      "message": "title is 62 chars (aim 15-60)"
+    }
+  ]
+}
