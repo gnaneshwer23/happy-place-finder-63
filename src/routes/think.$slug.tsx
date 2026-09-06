@@ -12,6 +12,7 @@ export const Route = createFileRoute("/think/$slug")({
       return { meta: [{ title: "Note not found" }, { name: "robots", content: "noindex" }] };
     }
     const { piece } = loaderData;
+    const shareImage = `https://gnaneshwerjadav.com/og/think-${params.slug}.jpg`;
     return {
       meta: [
         { title: `${piece.title} | Gnaneshwer Jadav` },
@@ -22,12 +23,13 @@ export const Route = createFileRoute("/think/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: piece.title },
         { name: "twitter:description", content: piece.dek },
-        { property: "og:image", content: "https://gnaneshwerjadav.com/og/think.jpg" },
+        { property: "og:image", content: shareImage },
         { property: "og:image:width", content: "1200" },
         { property: "og:image:height", content: "630" },
-        { property: "og:image:alt", content: "Writing by Dr Gnaneshwer Jadav" },
-        { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/think.jpg" },
+        { property: "og:image:alt", content: piece.title },
+        { name: "twitter:image", content: shareImage },
         { property: "og:url", content: `https://gnaneshwerjadav.com/think/${params.slug}` },
+
       ],
       links: [{ rel: "canonical", href: `https://gnaneshwerjadav.com/think/${params.slug}` }],
       scripts: [
