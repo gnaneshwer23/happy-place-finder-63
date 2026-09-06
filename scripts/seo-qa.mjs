@@ -213,8 +213,9 @@ function validate(pages, mode) {
       if (page.ogUrl && pathOf(page.ogUrl) !== page.path)
         page.issues.push(`og:url points to ${page.ogUrl}`)
     } else if (!page.canonical) {
-      page.issues.push('missing canonical link')
+      warn(page, 'no canonical link found in source (verify with a live run)')
     }
+
   }
 
   return warnings
