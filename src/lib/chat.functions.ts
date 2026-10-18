@@ -11,13 +11,30 @@ const chatSchema = z.object({
   messages: z.array(messageSchema).min(1).max(24),
 });
 
-const MODEL = "google/gemini-3.7-flash";
+const DEFAULT_MODEL = "google/gemini-2.5-flash";
+const DEFAULT_CHAT_BASE_URL = "https://ai-gateway.vercel.sh/v1";
+
+function resolveChatClient() {
+  const apiKey =
+    process.env["AI_GATEWAY_API_KEY"] ||
+    process.env["OPENAI_API_KEY"] ||
+    process.env["VERCEL_OIDC_TOKEN"];
+  if (!apiKey) {
+    throw new Error("AI_GATEWAY_API_KEY or OPENAI_API_KEY is not configured");
+  }
+
+  const baseUrl = (process.env["OPENAI_BASE_URL"] || DEFAULT_CHAT_BASE_URL).replace(/\/$/, "");
+  return {
+    apiKey,
+    url: `${baseUrl}/chat/completions`,
+    model: process.env["CHAT_MODEL"] || DEFAULT_MODEL,
+  };
+}
 
 export const sendChatMessage = createServerFn({ method: "POST" })
   .inputValidator((data) => chatSchema.parse(data))
   .handler(async ({ data }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
-    if (!apiKey) throw new Error("LOVABLE_API_KEY is not configured");
+    const { apiKey, url, model } = resolveChatClient();
 
     const { buildSiteContext } = await import("./site-context.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -34,14 +51,14 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       buildSiteContext(),
     ].join("\n");
 
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const res = await fetch(url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: MODEL,
+        model,
         messages: [{ role: "system", content: systemPrompt }, ...data.messages],
       }),
     });
