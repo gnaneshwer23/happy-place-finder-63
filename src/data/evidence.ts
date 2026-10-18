@@ -23,7 +23,10 @@ export type ProofItem = {
   source: string;
 };
 
-/** Home proof strip — defensible only. */
+/**
+ * Quiet credentials — not a homepage metric dashboard.
+ * Akeno encounter counts stay on the Akeno case page, labelled self-reported CV.
+ */
 export const proofStrip: ProofItem[] = [
   {
     value: "PhD",
@@ -42,12 +45,6 @@ export const proofStrip: ProofItem[] = [
     label: "UK/EU healthcare management system",
     status: "MEASURED",
     source: "resume.html (2022, UK/EU); Oct 2025 CV (granted)",
-  },
-  {
-    value: "600+",
-    label: "Clinical encounters · Akeno pilot clinics",
-    status: "MEASURED",
-    source: "Oct 2025 CV; prior personal site",
   },
   {
     value: "London",

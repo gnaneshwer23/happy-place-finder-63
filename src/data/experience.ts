@@ -3,7 +3,8 @@
  * LinkedIn public page (loginwalled here) lists AMDARI, teaching schools,
  * and Akeno Health. Dates/titles filled from resume.html, dated CV, and the
  * last public LinkedIn scrape. Products nest under roles; they do not compete
- * with Fluent Institute, DeliverX, or Aksh Health (those live in Work).
+ * with Fluent Institute, Immune Super Intelligence, DeliverX, or Aksh Health
+ * (those live on /projects and, where a case exists, in Work).
  */
 
 export type ExperienceProduct = {
@@ -43,7 +44,7 @@ export const experience: ExperienceRole[] = [
       { slug: "methodiq", title: "MethodIQ" },
       { slug: "delivery-intelligence", title: "Delivery Intelligence" },
     ],
-    note: "Fluent Institute, DeliverX, and Aksh Health are the featured live products — see Work.",
+    note: "Fluent Institute, Immune Super Intelligence, Aksh Health, and DeliverX are live — see Live projects (/projects).",
   },
   {
     organisation: "AMDARI",

@@ -88,15 +88,15 @@ export default function ChatDock() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="fixed bottom-5 right-5 z-50 inline-flex h-11 items-center border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_hsl(var(--foreground)/0.12)] transition-colors hover:bg-foreground hover:text-background"
+        className="fixed bottom-5 right-5 z-30 inline-flex h-11 items-center border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_hsl(var(--foreground)/0.12)] transition-colors hover:bg-foreground hover:text-background"
       >
-        {open ? "Close" : "Ask about the work"}
+        {open ? "Close" : "Ask Gnaneshwer"}
       </button>
 
       {open ? (
-        <div className="fixed bottom-20 right-5 z-50 flex max-h-[70vh] w-[min(24rem,calc(100vw-2.5rem))] flex-col border border-rule bg-background shadow-xl">
+        <div className="fixed bottom-20 right-5 z-30 flex max-h-[70vh] w-[min(24rem,calc(100vw-2.5rem))] flex-col border border-rule bg-background shadow-xl">
           <div className="border-b border-rule px-4 py-3">
-            <p className="eyebrow">Site assistant</p>
+            <p className="eyebrow">Ask Gnaneshwer</p>
             <p className="mt-1 text-[13px] text-muted-foreground">
               Grounded in this site. Not Gnaneshwer himself.
             </p>

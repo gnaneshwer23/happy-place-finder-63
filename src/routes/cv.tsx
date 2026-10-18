@@ -97,6 +97,9 @@ function Cv() {
           <Link to="/work" className="underline underline-offset-4">
             Full case studies
           </Link>
+          <Link to="/projects" className="text-muted-foreground underline-offset-4 hover:underline">
+            Live projects
+          </Link>
           <Link to="/skills" className="text-muted-foreground underline-offset-4 hover:underline">
             Skills
           </Link>

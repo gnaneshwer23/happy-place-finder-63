@@ -1,0 +1,46 @@
+/**
+ * Public live sites. Canonical full list lives on /projects only.
+ * Kickers and blurbs from the live site or existing work copy. Do not invent metrics.
+ */
+export const liveProjects = [
+  {
+    title: "Fluent Institute",
+    href: "https://fluent.institute/",
+    kicker: "EdTech · Learning",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb: "Simulation-based learning. Practice the job; skip the certificate theatre.",
+    slug: "fluent-institute",
+  },
+  {
+    title: "Immune Super Intelligence",
+    href: "https://www.immune-super-intelligence.co.uk/",
+    kicker: "Where Immunology Meets Advanced AI",
+    status: "SHIPPED" as const,
+    statusLabel: "Educational beta",
+    blurb:
+      "Understand the immune system as a connected, investigable system. Curated knowledge graph — not clinical decision support.",
+    slug: undefined,
+  },
+  {
+    title: "Aksh Health",
+    href: "https://www.akshhealth.com/",
+    kicker: "HealthTech · Clinical workflow",
+    status: "IN_DEVELOPMENT" as const,
+    statusLabel: "In development",
+    blurb:
+      "On-premise AI between hospital data systems and clinicians. Special-category health data stays on site.",
+    slug: "aksh-health",
+  },
+  {
+    title: "DeliverX",
+    href: "https://deliverx.dev/",
+    kicker: "Product · Operations",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb: "Delivery intelligence so status is not theatre. Maps, roles, next actions.",
+    slug: "deliverx",
+  },
+] as const;
+
+export type LiveProject = (typeof liveProjects)[number];

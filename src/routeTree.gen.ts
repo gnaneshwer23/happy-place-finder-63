@@ -12,13 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BookRouteImport } from './routes/book'
+import { Route as BooksRouteImport } from './routes/books'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CourseRouteImport } from './routes/course'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FrameworksRouteImport } from './routes/frameworks'
 import { Route as HowIBuildRouteImport } from './routes/how-i-build'
 import { Route as LabRouteImport } from './routes/lab'
+import { Route as LearnRouteImport } from './routes/learn'
 import { Route as NowRouteImport } from './routes/now'
 import { Route as PatentRouteImport } from './routes/patent'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -46,9 +49,19 @@ const BookRoute = BookRouteImport.update({
   path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BooksRoute = BooksRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CourseRoute = CourseRouteImport.update({
+  id: '/course',
+  path: '/course',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CvRoute = CvRouteImport.update({
@@ -79,6 +92,11 @@ const HowIBuildRoute = HowIBuildRouteImport.update({
 const LabRoute = LabRouteImport.update({
   id: '/lab',
   path: '/lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NowRoute = NowRouteImport.update({
@@ -141,13 +159,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/books': typeof BooksRoute
   '/contact': typeof ContactRoute
+  '/course': typeof CourseRoute
   '/cv': typeof CvRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/frameworks': typeof FrameworksRoute
   '/how-i-build': typeof HowIBuildRoute
   '/lab': typeof LabRoute
+  '/learn': typeof LearnRoute
   '/now': typeof NowRoute
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
@@ -164,13 +185,16 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/books': typeof BooksRoute
   '/contact': typeof ContactRoute
+  '/course': typeof CourseRoute
   '/cv': typeof CvRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/frameworks': typeof FrameworksRoute
   '/how-i-build': typeof HowIBuildRoute
   '/lab': typeof LabRoute
+  '/learn': typeof LearnRoute
   '/now': typeof NowRoute
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
@@ -188,13 +212,16 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/book': typeof BookRoute
+  '/books': typeof BooksRoute
   '/contact': typeof ContactRoute
+  '/course': typeof CourseRoute
   '/cv': typeof CvRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
   '/frameworks': typeof FrameworksRoute
   '/how-i-build': typeof HowIBuildRoute
   '/lab': typeof LabRoute
+  '/learn': typeof LearnRoute
   '/now': typeof NowRoute
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
@@ -213,13 +240,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book'
+    | '/books'
     | '/contact'
+    | '/course'
     | '/cv'
     | '/education'
     | '/experience'
     | '/frameworks'
     | '/how-i-build'
     | '/lab'
+    | '/learn'
     | '/now'
     | '/patent'
     | '/projects'
@@ -236,13 +266,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book'
+    | '/books'
     | '/contact'
+    | '/course'
     | '/cv'
     | '/education'
     | '/experience'
     | '/frameworks'
     | '/how-i-build'
     | '/lab'
+    | '/learn'
     | '/now'
     | '/patent'
     | '/projects'
@@ -259,13 +292,16 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/book'
+    | '/books'
     | '/contact'
+    | '/course'
     | '/cv'
     | '/education'
     | '/experience'
     | '/frameworks'
     | '/how-i-build'
     | '/lab'
+    | '/learn'
     | '/now'
     | '/patent'
     | '/projects'
@@ -283,13 +319,16 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BookRoute: typeof BookRoute
+  BooksRoute: typeof BooksRoute
   ContactRoute: typeof ContactRoute
+  CourseRoute: typeof CourseRoute
   CvRoute: typeof CvRoute
   EducationRoute: typeof EducationRoute
   ExperienceRoute: typeof ExperienceRoute
   FrameworksRoute: typeof FrameworksRoute
   HowIBuildRoute: typeof HowIBuildRoute
   LabRoute: typeof LabRoute
+  LearnRoute: typeof LearnRoute
   NowRoute: typeof NowRoute
   PatentRoute: typeof PatentRoute
   ProjectsRoute: typeof ProjectsRoute
@@ -326,11 +365,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/books': {
+      id: '/books'
+      path: '/books'
+      fullPath: '/books'
+      preLoaderRoute: typeof BooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/course': {
+      id: '/course'
+      path: '/course'
+      fullPath: '/course'
+      preLoaderRoute: typeof CourseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cv': {
@@ -373,6 +426,13 @@ declare module '@tanstack/react-router' {
       path: '/lab'
       fullPath: '/lab'
       preLoaderRoute: typeof LabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/now': {
@@ -459,13 +519,16 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BookRoute: BookRoute,
+  BooksRoute: BooksRoute,
   ContactRoute: ContactRoute,
+  CourseRoute: CourseRoute,
   CvRoute: CvRoute,
   EducationRoute: EducationRoute,
   ExperienceRoute: ExperienceRoute,
   FrameworksRoute: FrameworksRoute,
   HowIBuildRoute: HowIBuildRoute,
   LabRoute: LabRoute,
+  LearnRoute: LearnRoute,
   NowRoute: NowRoute,
   PatentRoute: PatentRoute,
   ProjectsRoute: ProjectsRoute,

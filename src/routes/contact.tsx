@@ -1,21 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site, audiences } from "@/data/site";
+import { site, contactPathways } from "@/data/site";
 import { PageHeader, Section } from "@/components/site/Page";
+import Cta from "@/components/site/Cta";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — start a conversation about a regulated AI build" },
+      { title: "Contact — start with the decision, not the brief" },
       {
         name: "description",
         content:
-          "Email or LinkedIn. Best fit: HealthTech and EdTech teams shipping AI into regulated, human-governed workflows. Based in London.",
+          "Email, LinkedIn, or a 30-minute consult. Best fit: HealthTech and EdTech teams shipping AI into regulated, human-governed workflows.",
       },
       { property: "og:title", content: "Contact Dr Gnaneshwer Jadav" },
-      { property: "og:description", content: "Email or LinkedIn — London, HealthTech, EdTech and regulated AI." },
+      { property: "og:description", content: "Email, LinkedIn, or a 30-minute consult — London." },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contact Dr Gnaneshwer Jadav" },
-      { name: "twitter:description", content: "Email or LinkedIn — London, HealthTech, EdTech and regulated AI." },
+      { name: "twitter:description", content: "Email, LinkedIn, or a 30-minute consult — London." },
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/contact.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -41,12 +42,7 @@ function Contact() {
       <Section>
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-20">
           <div className="space-y-6">
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex h-12 items-center bg-foreground px-7 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
-            >
-              {site.email}
-            </a>
+            <Cta href={`mailto:${site.email}`}>{site.email}</Cta>
             <ul className="space-y-2 text-[15px]">
               <li>
                 <a href={site.linkedin} target="_blank" rel="noreferrer" className="underline underline-offset-4">
@@ -61,23 +57,29 @@ function Contact() {
               <li className="text-muted-foreground">{site.location}, UK</li>
             </ul>
             <p className="max-w-[52ch] text-[15px] leading-[1.75] text-muted-foreground">
-              Not a clinic: nothing here is medical advice. For product, delivery or regulated AI questions, the door is open.
+              Not a clinic: nothing here is medical advice. For product, delivery, or regulated AI questions, the door
+              is open.
             </p>
+            <Cta to="/book" variant="gold">
+              Let’s Build
+            </Cta>
           </div>
 
           <div>
-            <p className="eyebrow">Usually a good fit</p>
+            <p className="eyebrow">How to start</p>
             <dl className="mt-5 space-y-5">
-              {audiences.map((a) => (
-                <div key={a.id} className="border-t border-rule pt-4">
+              {contactPathways.map((a) => (
+                <div key={a.label} className="border-t border-rule pt-4">
                   <dt className="font-heading text-[13px] uppercase tracking-[0.14em]">{a.label}</dt>
                   <dd className="mt-2 text-[15px] leading-[1.7] text-muted-foreground">{a.line}</dd>
+                  <dd className="mt-2">
+                    <Link to={a.to} className="text-sm underline underline-offset-4">
+                      {a.hrefLabel} →
+                    </Link>
+                  </dd>
                 </div>
               ))}
             </dl>
-            <Link to="/work" className="mt-8 inline-block text-sm underline underline-offset-4">
-              See the work first
-            </Link>
           </div>
         </div>
       </Section>

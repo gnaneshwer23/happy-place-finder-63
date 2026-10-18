@@ -3,10 +3,11 @@ export const site = {
   navName: "Gnaneshwer Jadav",
   brand: "DrJadav",
   shortName: "GJ",
-  role: "AI Product & Programme Leader",
-  hero: "I build intelligent products for complex problems.",
+  role: "Scientist · Builder · Product leader",
+  hero: "I build, teach, and write at the intersection of Science, Healthcare, AI, Product & Entrepreneurship.",
+  supporting: "I build intelligent products for complex problems.",
   tagline:
-    "From immunology labs to regulated digital platforms — HealthTech, EdTech, and AI systems that have to work in the real world.",
+    "From immunology labs to regulated digital platforms — HealthTech, EdTech, and AI systems that have to work in the real world, with a human still on the hook.",
   location: "London",
   email: "gnaneshwer.jadav@gmail.com",
   url: "https://gnaneshwerjadav.com",
@@ -14,17 +15,41 @@ export const site = {
   github: "https://github.com/gnaneshwer23",
   linkedin: "https://www.linkedin.com/in/gnaneshwer-jadav/",
   credentials: "PhD · MBA · Patent holder",
-  defaultTitle: "Gnaneshwer Jadav — AI Product & Programme Leader",
+  defaultTitle: "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
   defaultDescription:
-    "AI Product & Programme Leader. I build intelligent products for complex problems across HealthTech, EdTech, and regulated systems. PhD immunology. Based in London.",
+    "Scientist-operator in London. I build, teach, and write at the intersection of Science, Healthcare, AI, Product and Entrepreneurship. PhD immunology. Human-governed systems.",
 } as const;
 
-export const audiences = [
+/** Career arc shown in brief on Home. Full dated timeline lives on About. */
+export const journey = [
   {
-    id: "recruiters",
-    label: "Recruiters",
-    line: "Scientist-operator who ships: PhD immunology, MBA healthcare, patented product work.",
+    id: "scientist",
+    label: "Scientist",
+    detail: "Pharmacy, Siena biotech, Verona immunology.",
   },
+  {
+    id: "builder",
+    label: "Builder",
+    detail: "0→1 products that leave the notebook.",
+  },
+  {
+    id: "product",
+    label: "Product leader",
+    detail: "Regulated HealthTech and EdTech.",
+  },
+  {
+    id: "entrepreneur",
+    label: "Entrepreneur",
+    detail: "Ventures with live URLs, not slideware.",
+  },
+  {
+    id: "educator",
+    label: "Educator",
+    detail: "Science teaching, plus a course that is not live yet.",
+  },
+] as const;
+
+export const audiences = [
   {
     id: "healthtech",
     label: "HealthTech & pharma",
@@ -32,7 +57,7 @@ export const audiences = [
   },
   {
     id: "founders",
-    label: "Founders & investors",
+    label: "Founders & operators",
     line: "0→1 platforms with programme discipline — discovery through delivery.",
   },
   {
@@ -40,14 +65,11 @@ export const audiences = [
     label: "Product & tech leaders",
     line: "Decide, then build. AI as an accelerator. Humans stay in the loop.",
   },
-] as const;
-
-export const narrative = [
-  { id: "science", label: "Science", detail: "Pharmacy, medical biotechnology, immunology PhD." },
-  { id: "product", label: "Product", detail: "0→1 HealthTech and EdTech platforms." },
-  { id: "ai", label: "AI", detail: "Human-governed agents in regulated workflows." },
-  { id: "delivery", label: "Delivery", detail: "Programme leadership from roadmap to rollout." },
-  { id: "impact", label: "Impact", detail: "Pilots, patents, and products that leave the lab." },
+  {
+    id: "learners",
+    label: "Serious learners",
+    line: "A course is coming. Until then: writing, frameworks, and a waitlist — no fake academy.",
+  },
 ] as const;
 
 export const focusAreas = [
@@ -75,5 +97,27 @@ export const focusAreas = [
       "Career-readiness systems",
       "LLM-assisted, human-in-the-loop workflows",
     ],
+  },
+] as const;
+
+/** Contact owns this — how to start, not a second “what I do”. */
+export const contactPathways = [
+  {
+    label: "Product / programme",
+    line: "Bring the decision and the constraint. 30 minutes on the calendar, or email first.",
+    to: "/book" as const,
+    hrefLabel: "Let’s Build",
+  },
+  {
+    label: "Learn",
+    line: "A course is not live. Join the waitlist rather than asking for a syllabus that does not exist yet.",
+    to: "/learn" as const,
+    hrefLabel: "Waitlist",
+  },
+  {
+    label: "Writing",
+    line: "Books stay coming soon until a storefront URL is published. Notes are already on Think.",
+    to: "/books" as const,
+    hrefLabel: "Books",
   },
 ] as const;

@@ -1,4 +1,5 @@
 import { flagships } from "./work";
+import { liveProjects } from "./live-projects";
 import { skillMatrix } from "./skills";
 
 /**
@@ -130,6 +131,7 @@ export function resumeKnowledge(): string {
   const ventures = resume.selectedWork
     .map((item) => `- ${item.title} (${item.category}): ${item.summary}`)
     .join("\n");
+  const live = liveProjects.map((item) => `- ${item.title}: ${item.href}`).join("\n");
   const skills = resume.skills.map((item) => `- ${item}`).join("\n");
   const notes = resume.notes.map((note) => `- ${note}`).join("\n");
 
@@ -151,6 +153,9 @@ ${education}
 
 Skills:
 ${skills}
+
+Live projects (public URLs, including Fluent Institute):
+${live}
 
 Selected public work:
 ${ventures}

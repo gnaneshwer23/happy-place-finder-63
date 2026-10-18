@@ -117,7 +117,7 @@ export const work: WorkItem[] = [
       "HL7 ingestion, FHIR as system of record for trial/status artefacts, on-prem summarisation, clinician-facing output. Budget, headcount, and uptime figures published elsewhere are targets, not results.",
     outcome:
       "Active build. Public site: akshhealth.com. No independently measured clinical outcome is claimed on this page.",
-    href: "https://akshhealth.com",
+    href: "https://www.akshhealth.com/",
     github: "https://github.com/gnaneshwer23/aksh-health",
     badges: [
       { kind: "ROLE", label: "Product & programme leader" },
@@ -387,7 +387,7 @@ export const work: WorkItem[] = [
       "Practice loops, assessment, and readiness pathways.",
     outcome:
       "Public institute site. No independently audited learner-outcome study is cited here.",
-    href: "https://fluent.institute",
+    href: "https://fluent.institute/",
     github: "https://github.com/gnaneshwer23/fluent-institute",
     badges: [
       { kind: "ROLE", label: "Product" },
@@ -414,7 +414,7 @@ export const work: WorkItem[] = [
       "Work mapping, role views, and AI-assisted delivery briefs with humans deciding.",
     outcome:
       "Public product site. No independently verified throughput metric is claimed.",
-    href: "https://www.deliverx.dev",
+    href: "https://deliverx.dev/",
     badges: [
       { kind: "ROLE", label: "Product" },
       { kind: "EVIDENCE", label: "Live site + local docs" },

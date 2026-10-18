@@ -1,14 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader, Section } from "@/components/site/Page";
+import WaitlistNote from "@/components/site/WaitlistNote";
+import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/frameworks")({
   head: () => ({
     meta: [
-      { title: "Frameworks — Decide Then Build, as an operating artefact" },
+      { title: "Frameworks — Decide Then Build" },
       {
         name: "description",
         content:
-          "The Decide Then Build sequence: name the decision, name the constraint, build the smallest loop that changes the answer.",
+          "The Decide Then Build sequence: name the decision, name the constraint, build the smallest loop that changes the answer. Coming soon as a SKU.",
       },
       { property: "og:title", content: "Frameworks — Decide Then Build" },
       { property: "og:description", content: "Operating artefacts you can run in a real team, not slide theatre." },
@@ -36,7 +38,7 @@ const beats = [
   },
   {
     label: "Name the constraint",
-    text: "Clinical, regulatory, ethical, or a hiring manager's bar. The constraint is the brief — not a backlog of features.",
+    text: "Clinical, regulatory, ethical, or a hiring manager’s bar. The constraint is the brief — not a backlog of features.",
   },
   {
     label: "Build the smallest loop",
@@ -51,12 +53,17 @@ function Frameworks() {
         eyebrow="Frameworks"
         title="Operating artefacts, not slide theatre."
         lead="Decide Then Build is the sequence used on the HealthTech and EdTech work. Three moves, in order, before a line of product code."
+        aside={
+          <Badge variant="outline" className="mt-6 rounded-none border-gold/60 uppercase tracking-[0.14em]">
+            Coming soon as a SKU
+          </Badge>
+        }
       />
       <Section>
         <ol>
           {beats.map((beat, i) => (
             <li key={beat.label} className="grid gap-4 border-t border-rule py-10 md:grid-cols-[6rem_minmax(0,1fr)] md:gap-12">
-              <span className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">
+              <span className="font-heading text-[13px] tracking-[0.14em] text-gold">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>
@@ -71,12 +78,23 @@ function Frameworks() {
           ))}
         </ol>
         <p className="mt-10 max-w-[62ch] text-[15px] leading-[1.75] text-muted-foreground">
-          The same sequence runs through the case studies — see{" "}
+          Architectural patterns that come out of this loop live on{" "}
           <Link to="/systems" className="text-foreground underline underline-offset-4">
             Systems
-          </Link>{" "}
-          for the architectural patterns it produces.
+          </Link>
+          . Cases that used it live on{" "}
+          <Link to="/work" className="text-foreground underline underline-offset-4">
+            Work
+          </Link>
+          .
         </p>
+      </Section>
+
+      <Section title="Not for sale yet">
+        <WaitlistNote subject="Decide Then Build — tell me when the SKU exists">
+          No Gumroad, no price, no PDF drip. When an artefact is actually published, it will have a URL. Until then,
+          this page is the sequence.
+        </WaitlistNote>
       </Section>
     </main>
   );

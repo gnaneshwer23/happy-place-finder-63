@@ -1,5 +1,8 @@
-import { site, audiences, focusAreas, narrative } from "@/data/site";
+import { site, audiences, focusAreas, journey } from "@/data/site";
+import { learn } from "@/data/learn";
+import { books } from "@/data/books";
 import { flagships, work } from "@/data/work";
+import { liveProjects } from "@/data/live-projects";
 import { thinking } from "@/data/thinking";
 import { systems } from "@/data/systems";
 import { experience } from "@/data/experience";
@@ -20,6 +23,10 @@ export function buildSiteContext(): string {
 
   const flagshipLines = flagships
     .map((w: Record<string, unknown>) => `- ${safe(w["title"])}: ${safe(w["summary"])}`)
+    .join("\n");
+
+  const liveProjectLines = liveProjects
+    .map((p) => `- ${p.title} (${p.kicker}): ${p.href}${p.slug ? ` — case study /work/${p.slug}` : ""}`)
     .join("\n");
 
   const systemLines = systems
@@ -49,11 +56,11 @@ export function buildSiteContext(): string {
 
   return [
     `NAME: ${site.name} (${site.role}), based in ${site.location}. ${site.credentials}.`,
-    `POSITIONING: ${site.hero} ${site.tagline}`,
+    `POSITIONING: ${site.hero} Supporting line (FACT, prior headline): ${site.supporting} ${site.tagline}`,
     `CONTACT: ${site.email} · LinkedIn ${site.linkedin} · GitHub ${site.github}`,
     "",
-    "NARRATIVE ARC:",
-    narrative.map((n) => `- ${n.label}: ${n.detail}`).join("\n"),
+    "CAREER ARC (Scientist → Builder → Product leader → Entrepreneur → Educator):",
+    journey.map((n) => `- ${n.label}: ${n.detail}`).join("\n"),
     "",
     "FOCUS AREAS:",
     focusAreas.map((f) => `- ${f.title}: ${f.items.join(", ")}`).join("\n"),
@@ -61,7 +68,12 @@ export function buildSiteContext(): string {
     "AUDIENCES:",
     audiences.map((a) => `- ${a.label}: ${a.line}`).join("\n"),
     "",
-    "FLAGSHIP PRODUCTS:",
+    "LIVE PROJECTS (canonical full list on /projects only):",
+    "Fluent Institute, Immune Super Intelligence, Aksh Health (IN DEVELOPMENT), DeliverX.",
+    "Immune Super Intelligence is educational immunology + AI knowledge graph — NOT clinical decision support. Live kicker: Where Immunology Meets Advanced AI. Educational beta.",
+    liveProjectLines,
+    "",
+    "FLAGSHIP CASE STUDIES:",
     flagshipLines,
     "",
     "ALL WORK:",
@@ -79,6 +91,12 @@ export function buildSiteContext(): string {
     "EDUCATION:",
     educationLines,
     "",
-    "SITE MAP: / (home), /work, /work/$slug, /think, /think/$slug, /systems, /how-i-build, /lab, /about, /experience, /education, /skills, /research, /patent, /now, /frameworks, /cv, /contact, /book (consult booking).",
+    "LEARN (/learn) — FUTURE, waitlist only, no price or syllabus:",
+    learn.lead,
+    "",
+    "BOOKS (/books) — coming soon, no Amazon/Gumroad:",
+    `${books.hero.title}: ${books.hero.dek} ${books.hero.note}`,
+    "",
+    "SITE MAP: / (home — positioning + journey in brief), /work (case studies), /work/$slug, /projects (ONLY full live URL list), /think, /think/$slug, /learn (waitlist), /books (coming soon), /systems, /how-i-build, /lab, /about (dated arc), /experience, /education, /skills, /research, /patent, /now, /frameworks, /cv, /contact, /book (Let’s Build consult).",
   ].join("\n");
 }

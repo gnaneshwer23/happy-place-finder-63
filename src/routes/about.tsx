@@ -8,17 +8,17 @@ import { PageHeader, Section, Prose } from "@/components/site/Page";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Dr Gnaneshwer Jadav — scientist turned product leader" },
+      { title: "About Dr Gnaneshwer Jadav — scientist to educator" },
       {
         name: "description",
         content:
-          "Pharmacy, medical biotechnology, an immunology PhD and a healthcare MBA — then 0→1 AI product work in London.",
+          "The dated arc: pharmacy and immunology, then 0→1 product, teaching, and independent programme work in London.",
       },
       { property: "og:title", content: "About Dr Gnaneshwer Jadav" },
-      { property: "og:description", content: "From immunology labs to regulated digital platforms." },
+      { property: "og:description", content: "Scientist → builder → product leader → entrepreneur → educator." },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About Dr Gnaneshwer Jadav" },
-      { name: "twitter:description", content: "From immunology labs to regulated digital platforms." },
+      { name: "twitter:description", content: "Scientist → builder → product leader → entrepreneur → educator." },
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/about.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
@@ -35,12 +35,12 @@ export const Route = createFileRoute("/about")({
 });
 
 const jump = [
+  { to: "/cv", label: "Web CV" },
   { to: "/experience", label: "Experience" },
   { to: "/education", label: "Education" },
-  { to: "/skills", label: "Skills" },
   { to: "/research", label: "Research" },
   { to: "/patent", label: "Patent" },
-  { to: "/cv", label: "Web CV" },
+  { to: "/skills", label: "Skills" },
 ] as const;
 
 function About() {
@@ -48,8 +48,8 @@ function About() {
     <main>
       <PageHeader
         eyebrow="About"
-        title="A scientist who learned to ship."
-        lead={`${site.role}. ${site.hero} Based in ${site.location}.`}
+        title="The dated arc, not the homepage pitch."
+        lead="Roles, years, and places live here. Positioning stays on Home. The sourced CV is a quiet route, not the first thing on the site."
         credentials={site.credentials}
       />
 
@@ -58,11 +58,10 @@ function About() {
           <Prose>
             <p>{resume.about}</p>
             <p>
-              Pharmacy, medical biotechnology, immunology, then a healthcare MBA — and then 0→1 product work.
-              The through-line is not a job title. It is a habit: name the decision, name the constraint, and
-              build the smallest thing that would change the answer.
+              Pharmacy, medical biotechnology, immunology, then a healthcare MBA — and then 0→1 product work and
+              science teaching. The through-line is a habit: name the decision, name the constraint, and build the
+              smallest thing that would change the answer.
             </p>
-            <p>{site.tagline}</p>
           </Prose>
           <div>
             <p className="eyebrow">Elsewhere</p>
@@ -87,11 +86,14 @@ function About() {
         </div>
       </Section>
 
-      <Section title="The arc" kicker="Science → product">
-        <ol className="grid gap-px">
+      <Section title="The arc" kicker="Scientist → educator">
+        <ol>
           {timeline.map((entry) => (
-            <li key={entry.year + entry.title} className="grid gap-3 border-t border-rule py-7 md:grid-cols-[8rem_10rem_minmax(0,1fr)] md:gap-10">
-              <span className="font-heading text-[13px] tracking-[0.14em] text-muted-foreground">{entry.year}</span>
+            <li
+              key={entry.year + entry.title}
+              className="grid gap-3 border-t border-rule py-7 md:grid-cols-[8rem_10rem_minmax(0,1fr)] md:gap-10"
+            >
+              <span className="font-heading text-[13px] tracking-[0.14em] text-gold">{entry.year}</span>
               <span>
                 <span className="block font-heading text-base font-medium tracking-[-0.03em]">{entry.title}</span>
                 <span className="mt-1 block text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -107,13 +109,13 @@ function About() {
         </ol>
       </Section>
 
-      <Section title="Go deeper">
+      <Section title="Record">
         <div className="grid gap-px sm:grid-cols-2 lg:grid-cols-3">
           {jump.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="border-t border-rule py-6 font-heading text-lg tracking-[-0.03em] transition-colors hover:text-accent"
+              className="border-t border-rule py-6 font-heading text-lg tracking-[-0.03em] transition-colors hover:text-gold"
             >
               {item.label} →
             </Link>

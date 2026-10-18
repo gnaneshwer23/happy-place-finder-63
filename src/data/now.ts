@@ -9,8 +9,8 @@ export const now = [
   {
     label: "Shipping",
     items: [
-      "50-minute strategy consult — £50. Calendar, then Stripe. Path: /book.",
-      "DrJadav dock on this site — questions about work, books, and booking.",
+      "30-minute consult via Google Calendar. Path: /book. No invented retainers or packages.",
+      "Ask Gnaneshwer dock on this site — questions about work, books, and booking.",
     ],
   },
   {

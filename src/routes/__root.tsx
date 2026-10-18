@@ -133,9 +133,15 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col bg-background text-foreground">
+      <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background pb-20 text-foreground">
+        <a
+          href="#main"
+          className="absolute left-4 top-4 z-50 -translate-y-[200%] bg-gold px-4 py-2 text-sm text-navy focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        <div className="flex-1">
+        <div id="main" className="flex-1">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </div>

@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { site } from "@/data/site";
 import { PageHeader, Section } from "@/components/site/Page";
+import Cta from "@/components/site/Cta";
 
-const title = `Book a consult — ${site.name}`;
+const title = `Let’s Build — 30 minutes with ${site.name}`;
 const description =
   "Book a 30-minute consult with Dr Gnaneshwer Jadav. Weekdays, 09:00–17:00 London. Pick a slot via Google Calendar.";
 
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/book")({
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/book.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Book a consult with Dr Gnaneshwer Jadav" },
+      { property: "og:image:alt", content: "Let’s Build — consult with Dr Gnaneshwer Jadav" },
       { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/book.jpg" },
-      { name: "twitter:image:alt", content: "Book a consult with Dr Gnaneshwer Jadav" },
+      { name: "twitter:image:alt", content: "Let’s Build — consult with Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://gnaneshwerjadav.com/book" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,9 +36,9 @@ function BookPage() {
   return (
     <main>
       <PageHeader
-        eyebrow="Consult"
-        title="Book 30 minutes"
-        lead="Weekdays, 09:00–17:00 London. Use the calendar below to pick a time that works for you — you'll get a Google Meet link automatically."
+        eyebrow="Let’s Build"
+        title="Thirty minutes. One decision on the table."
+        lead="Weekdays, 09:00–17:00 London. Use the calendar to pick a time — you’ll get a Google Meet link automatically. This is not a course enrolment and not a clinic."
       />
 
       <Section>
@@ -48,22 +49,22 @@ function BookPage() {
             </h2>
             <ul className="space-y-4 text-[15px] leading-[1.7] text-muted-foreground">
               <li className="flex gap-3">
-                <span className="text-foreground">1.</span>
+                <span className="text-gold">1.</span>
                 <span>Choose a 30-minute weekday slot in London time.</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-foreground">2.</span>
-                <span>Add your name, email, and a short note on what you'd like to cover.</span>
+                <span className="text-gold">2.</span>
+                <span>Add your name, email, and the decision or constraint you want to work through.</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-foreground">3.</span>
-                <span>You'll receive a calendar invite with a Google Meet link straight away.</span>
+                <span className="text-gold">3.</span>
+                <span>You’ll receive a calendar invite with a Google Meet link straight away.</span>
               </li>
             </ul>
 
             <p className="text-[15px] leading-[1.7] text-muted-foreground">
-              Rather email first? Reach out at{" "}
-              <a href={`mailto:${site.email}`} className="underline underline-offset-4 text-foreground">
+              Rather email first?{" "}
+              <a href={`mailto:${site.email}`} className="text-foreground underline underline-offset-4">
                 {site.email}
               </a>
               .
@@ -74,22 +75,27 @@ function BookPage() {
             <p className="eyebrow">Google Calendar</p>
             <h3 className="mt-3 t-h3">Pick your slot</h3>
             <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">
-              Opens in a new tab. If no slots show, email {site.email} and we'll find a time.
+              Opens in a new tab. If no slots show, email {site.email} and we’ll find a time.
             </p>
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex h-11 items-center bg-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] text-background transition-opacity hover:opacity-90"
-            >
-              Open calendar ↗
-            </a>
-            <Link
-              to="/work"
-              className="mt-4 inline-flex h-11 items-center border border-foreground px-6 text-[13px] font-medium uppercase tracking-[0.12em] transition-colors hover:bg-foreground hover:text-background"
-            >
-              Browse the work
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Cta href={site.bookingUrl} variant="gold">
+                Open calendar ↗
+              </Cta>
+              <Cta to="/work" variant="outline">
+                Browse the work
+              </Cta>
+            </div>
+            <p className="mt-6 text-[13px] text-muted-foreground">
+              Writing and courses have their own pages —{" "}
+              <Link to="/books" className="underline underline-offset-4">
+                books
+              </Link>{" "}
+              and{" "}
+              <Link to="/learn" className="underline underline-offset-4">
+                learn
+              </Link>
+              — and stay waitlist until they exist.
+            </p>
           </div>
         </div>
       </Section>
