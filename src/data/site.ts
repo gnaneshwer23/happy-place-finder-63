@@ -116,7 +116,7 @@ export const contactPathways = [
   },
   {
     label: "Writing",
-    line: "Books stay coming soon until a storefront URL is published. Notes are already on Think.",
+    line: "Build Before You Scale is on Amazon UK. The other nine wait for a storefront URL. Notes are already on Think.",
     to: "/books" as const,
     hrefLabel: "Books",
   },

@@ -49,7 +49,7 @@ const pointers = [
   {
     to: "/books" as const,
     label: "Books",
-    line: "Ten titles on the shelf. Buy links when a storefront URL exists.",
+    line: "Build Before You Scale is on Amazon UK. Nine further titles wait for a storefront.",
   },
 ];
 

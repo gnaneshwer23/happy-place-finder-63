@@ -52,6 +52,8 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       "Fluent Institute is a live project (https://fluent.institute/), listed with the other live URLs on /projects.",
       "Immune Super Intelligence is a live educational immunology + AI knowledge graph (https://www.immune-super-intelligence.co.uk/), listed on /projects. Educational beta, not clinical decision support. It is not a Work case study.",
       "SimulateCareer is a live project (https://simulator-career.lovable.app/), listed with the other live URLs on /projects. No case study.",
+      "Learn (/learn) points to DeliverX and SimulateCareer as live learning products. The forthcoming course is waitlist only.",
+      "Build Before You Scale is on Amazon UK (ASIN B0HGG9NRTD, https://www.amazon.co.uk/dp/B0HGG9NRTD). Other titles on /books have no storefront yet. /book is the Let’s Build consult, not a shop.",
       "Rana Manor B&B is a live project (https://rana-manor.base44.app/), listed with the other live URLs on /projects. No case study.",
       "Cricket Intelligence is a live project (https://cricket-intelligence-psi.vercel.app/), listed with the other live URLs on /projects. No case study.",
       "Vigil-MODI is a live project (https://modi-pharmacovigilance.vercel.app/), listed with the other live URLs on /projects.",

@@ -1,5 +1,5 @@
 /**
- * Writing catalogue. Manuscripts exist; storefronts do not.
+ * Writing catalogue. Only paste a buyHref when a real storefront URL exists.
  * Do not invent Amazon, Gumroad, ISBN, or prices.
  * Titles 1–10 from the 2026 shelf. Book 10 stays untitled on purpose.
  */
@@ -9,7 +9,12 @@ export type BookEntry = {
   subtitle: string;
   dek: string;
   forthcoming: boolean;
+  buyHref?: string;
+  buyLabel?: string;
 };
+
+/** Canonical Amazon UK product URL (ASIN B0HGG9NRTD). User-supplied; tracking stripped. */
+export const featuredBuyHref = "https://www.amazon.co.uk/dp/B0HGG9NRTD";
 
 export const catalogue: readonly BookEntry[] = [
   {
@@ -18,6 +23,8 @@ export const catalogue: readonly BookEntry[] = [
     subtitle: "The AI-native early-stage startup playbook",
     dek: "The AI-native early-stage playbook, walked through real ventures — not hypotheticals.",
     forthcoming: false,
+    buyHref: featuredBuyHref,
+    buyLabel: "Buy on Amazon",
   },
   {
     slug: "decide-then-build",
@@ -90,14 +97,15 @@ export const shelf: BookEntry[] = catalogue.slice(1);
 export const books = {
   status: "COMING_SOON" as const,
   statusLabel: "Coming soon",
-  headline: "Ten titles. The shop opens when a URL is published.",
+  publishedLabel: "Amazon UK",
+  headline: "Ten titles. Build Before You Scale is on Amazon UK.",
   lead:
-    "Product Book 2026 manuscripts and two forthcoming slots. Buy links stay empty until a real storefront is pasted in — never invented.",
+    "Product Book 2026 manuscripts and two forthcoming slots. Build Before You Scale has a published Amazon UK listing. The other nine stay without buy links until a URL is pasted in — never invented.",
   waitlistSubject: "Book waitlist",
   hero: {
     title: featuredBook.title,
     dek: featuredBook.dek,
-    note: "Working title from the 2026 catalogue. Copyright 2026. No Amazon or Gumroad URL yet.",
+    note: "Copyright 2026. Amazon UK listing, ASIN B0HGG9NRTD.",
   },
   buyLabel: "Buy links when published",
 } as const;

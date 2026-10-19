@@ -79,6 +79,28 @@ function Learn() {
         </ol>
       </Section>
 
+      <Section title={learn.practice.heading} kicker={learn.practice.kicker}>
+        <p className="max-w-[62ch] text-[15px] leading-[1.7] text-muted-foreground">{learn.practice.line}</p>
+        <ol className="mt-10 grid gap-px sm:grid-cols-2">
+          {learn.practice.items.map((item, i) => (
+            <li key={item.href} className="border-t border-rule py-8 md:pr-8">
+              <p className="eyebrow">
+                {String(i + 1).padStart(2, "0")} · {item.title}
+              </p>
+              <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">{item.kicker}</p>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-block break-all text-[15px] underline underline-offset-4"
+              >
+                {item.href}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
       <Section>
         <WaitlistNote subject={learn.waitlistSubject}>
           Email to be told when a cohort actually opens. Until then, the operating sequence is on{" "}

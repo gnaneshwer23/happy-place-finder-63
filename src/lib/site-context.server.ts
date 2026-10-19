@@ -95,14 +95,14 @@ export function buildSiteContext(): string {
     "EDUCATION:",
     educationLines,
     "",
-    "LEARN (/learn) — FUTURE, waitlist only, no price or syllabus:",
+    "LEARN (/learn) — FUTURE, waitlist only, no price or syllabus. Points to DeliverX and SimulateCareer as live learning products.",
     learn.lead,
     "",
-    "BOOKS (/books) — catalogue of ten titles, buy links coming soon, no Amazon/Gumroad:",
+    "BOOKS (/books) — catalogue of ten titles. Build Before You Scale is on Amazon UK at https://www.amazon.co.uk/dp/B0HGG9NRTD (ASIN B0HGG9NRTD). The other nine have no Amazon/Gumroad URLs:",
     catalogue
-      .map((book, i) => `${i + 1}) ${book.title} — ${book.subtitle}. ${book.dek}${book.forthcoming ? " FORTHCOMING." : ""}`)
+      .map((book, i) => `${i + 1}) ${book.title} — ${book.subtitle}. ${book.dek}${book.forthcoming ? " FORTHCOMING." : ""}${book.buyHref ? ` BUY: ${book.buyHref}` : ""}`)
       .join("\n"),
-    `Featured: ${books.hero.title}. Book 10 is an untitled forthcoming placeholder. /book is the Let’s Build consult, not a book page.`,
+    `Featured: ${books.hero.title} — buy on Amazon UK. Book 10 is an untitled forthcoming placeholder. /book is the Let’s Build consult, not a book page.`,
     "",
     "SITE MAP: / (home — positioning + journey in brief), /work (case studies), /work/$slug, /projects (ONLY full live URL list), /think, /think/$slug, /learn (waitlist), /books (catalogue), /systems, /how-i-build, /lab, /about (dated arc), /experience, /education, /skills, /research, /patent, /now, /frameworks, /cv, /contact, /book (Let’s Build consult).",
   ].join("\n");

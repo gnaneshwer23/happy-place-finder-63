@@ -2,27 +2,30 @@ import { createFileRoute } from "@tanstack/react-router";
 import { books, catalogue, featuredBook, shelf, type BookEntry } from "@/data/books";
 import { PageHeader, Section } from "@/components/site/Page";
 import WaitlistNote from "@/components/site/WaitlistNote";
+import Cta from "@/components/site/Cta";
 import { Badge } from "@/components/ui/badge";
 
 export const Route = createFileRoute("/books")({
   head: () => ({
     meta: [
-      { title: "Books — ten titles, storefronts coming soon" },
+      { title: "Books — Build Before You Scale on Amazon UK" },
       {
         name: "description",
         content:
-          "Build Before You Scale and nine further titles from the 2026 shelf. Buy links stay empty until a real storefront URL is published.",
+          "Build Before You Scale is on Amazon UK (ASIN B0HGG9NRTD). Nine further titles from the 2026 shelf wait for a published storefront URL.",
       },
-      { property: "og:title", content: "Books — ten titles, storefronts coming soon" },
+      { property: "og:title", content: "Books — Build Before You Scale on Amazon UK" },
       {
         property: "og:description",
-        content: "A catalogue, not a shop. Manuscripts exist. Storefronts do not.",
+        content:
+          "Build Before You Scale is on Amazon UK. The rest of the 2026 shelf waits for a published storefront.",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Books — ten titles, storefronts coming soon" },
+      { name: "twitter:title", content: "Books — Build Before You Scale on Amazon UK" },
       {
         name: "twitter:description",
-        content: "A catalogue, not a shop. Manuscripts exist. Storefronts do not.",
+        content:
+          "Build Before You Scale is on Amazon UK. The rest of the 2026 shelf waits for a published storefront.",
       },
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/books.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -38,10 +41,10 @@ export const Route = createFileRoute("/books")({
   component: Books,
 });
 
-function Status({ forthcoming }: { forthcoming: boolean }) {
+function Status({ forthcoming, available }: { forthcoming: boolean; available?: boolean }) {
   return (
     <Badge variant="outline" className="rounded-none border-gold/60 uppercase tracking-[0.14em]">
-      {forthcoming ? "Forthcoming" : books.statusLabel}
+      {forthcoming ? "Forthcoming" : available ? books.publishedLabel : books.statusLabel}
     </Badge>
   );
 }
@@ -83,9 +86,15 @@ function Books() {
             </p>
           </div>
           <div className="flex flex-col justify-end gap-4">
-            <Status forthcoming={featuredBook.forthcoming} />
+            <Status forthcoming={featuredBook.forthcoming} available={Boolean(featuredBook.buyHref)} />
             <p className="text-[14px] leading-[1.7] text-muted-foreground">{books.hero.note}</p>
-            <p className="text-[13px] text-muted-foreground">{books.buyLabel}</p>
+            {featuredBook.buyHref ? (
+              <Cta href={featuredBook.buyHref} variant="gold">
+                {featuredBook.buyLabel ?? "Buy on Amazon"}
+              </Cta>
+            ) : (
+              <p className="text-[13px] text-muted-foreground">{books.buyLabel}</p>
+            )}
           </div>
         </article>
       </Section>
@@ -105,8 +114,19 @@ function Books() {
                 <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-muted-foreground">{book.dek}</p>
               </div>
               <div className="flex flex-col gap-2 md:items-end md:text-right">
-                <Status forthcoming={book.forthcoming} />
-                <p className="text-[13px] text-muted-foreground">{books.buyLabel}</p>
+                <Status forthcoming={book.forthcoming} available={Boolean(book.buyHref)} />
+                {book.buyHref ? (
+                  <a
+                    href={book.buyHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[13px] underline underline-offset-4"
+                  >
+                    {book.buyLabel ?? "Buy on Amazon"}
+                  </a>
+                ) : (
+                  <p className="text-[13px] text-muted-foreground">{books.buyLabel}</p>
+                )}
               </div>
             </li>
           ))}
@@ -115,7 +135,7 @@ function Books() {
 
       <Section>
         <WaitlistNote subject={books.waitlistSubject}>
-          Ask to be told when a storefront URL exists. Until then this page is a catalogue, not a shop.
+          Build Before You Scale is on Amazon UK. Ask to be told when the other nine have a storefront.
         </WaitlistNote>
       </Section>
     </main>

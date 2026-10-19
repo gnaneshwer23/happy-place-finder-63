@@ -46,4 +46,22 @@ export const learn = {
     line: "Teacher of Science, Ashford School, Feb 2021 – Jan 2025. Biology and chemistry, inquiry-based curriculum.",
     note: "Public LinkedIn also lists Herne Bay High School and Brompton Academy; no titles or dates were published for those two.",
   },
+  /** Two live products you can learn with now. Not the full /projects list. Kickers from live-projects data. */
+  practice: {
+    heading: "Practice environments",
+    kicker: "Learn in the products",
+    line: "Two live products you can learn with now. They are not the forthcoming course.",
+    items: [
+      {
+        title: "DeliverX",
+        href: "https://deliverx.dev/",
+        kicker: "Product · Operations",
+      },
+      {
+        title: "SimulateCareer",
+        href: "https://simulator-career.lovable.app/",
+        kicker: "Learn to Take a Product from Idea to Impact",
+      },
+    ],
+  },
 } as const;

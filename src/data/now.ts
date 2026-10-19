@@ -16,7 +16,7 @@ export const now = [
   {
     label: "Writing",
     items: [
-      "Ten titles on /books. Buy links go live when a storefront URL is published — none invented.",
+      "Build Before You Scale is on Amazon UK (ASIN B0HGG9NRTD). The other nine titles on /books wait for a published storefront.",
       "Decide Then Build framework SKU on /frameworks.",
     ],
   },
