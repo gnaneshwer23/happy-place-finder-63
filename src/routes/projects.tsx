@@ -6,20 +6,20 @@ import LiveProjectsList from "@/components/site/LiveProjectsList";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Live projects — fourteen public URLs" },
+      { title: "Live projects — fifteen public URLs" },
       {
         name: "description",
         content:
-          "Canonical list of fourteen live sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX, Vigil-MODI, and more. Status labelled honestly.",
+          "Canonical list of fifteen live sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX, Vigil-MODI, SignalForge, and more. Status labelled honestly.",
       },
-      { property: "og:title", content: "Live projects — fourteen public URLs" },
+      { property: "og:title", content: "Live projects — fifteen public URLs" },
       {
         property: "og:description",
         content:
           "The only full live-URL list. Cases stay on Work. Status labelled: live, in development, educational beta, private beta.",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Live projects — fourteen public URLs" },
+      { name: "twitter:title", content: "Live projects — fifteen public URLs" },
       {
         name: "twitter:description",
         content:
@@ -44,7 +44,7 @@ function Projects() {
     <main>
       <PageHeader
         eyebrow="Live projects"
-        title="Fourteen public URLs. Nothing else pretends to be live."
+        title="Fifteen public URLs. Nothing else pretends to be live."
         lead="This is the canonical list. Case studies sit on Work. Aksh is labelled in development. Immune Super Intelligence is educational immunology — not clinical decision support."
         ghost="LIVE"
       />

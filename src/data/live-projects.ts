@@ -140,6 +140,16 @@ export const liveProjects = [
       "Helps entrepreneurs in India navigate their startup journey — matching government and funding opportunities to each company's needs.",
     slug: undefined,
   },
+  {
+    title: "SignalForge",
+    href: "https://signalforge-4gob.vercel.app/",
+    kicker: "Pharma Intelligence Workbench",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "Evidence-grounded pharmaceutical competitive intelligence workbench for moderate-to-severe atopic dermatitis. Independent portfolio prototype.",
+    slug: undefined,
+  },
 ] as const;
 
 export type LiveProject = (typeof liveProjects)[number];
