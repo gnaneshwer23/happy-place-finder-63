@@ -14,6 +14,8 @@ export const site = {
   bookingUrl: "https://calendar.app.google/8YXHYKCohjWcWTHw7",
   github: "https://github.com/gnaneshwer23",
   linkedin: "https://www.linkedin.com/in/gnaneshwer-jadav/",
+  newsletter: "https://www.linkedin.com/newsletters/build-better-with-ai-7498301036453945345/",
+  newsletterTitle: "Build Better with AI",
   credentials: "PhD · MBA · Patent holder",
   defaultTitle: "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
   defaultDescription:

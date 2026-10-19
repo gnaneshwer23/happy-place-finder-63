@@ -95,6 +95,7 @@ export function buildSiteContext(): string {
     systemLines,
     "",
     "WRITING:",
+    `LinkedIn newsletter ${site.newsletterTitle}: ${site.newsletter}`,
     writingLines,
     "",
     "EXPERIENCE:",

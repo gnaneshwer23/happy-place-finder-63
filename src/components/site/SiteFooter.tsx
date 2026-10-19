@@ -23,6 +23,9 @@ export default function SiteFooter() {
             <a className="underline-offset-4 hover:underline" href={site.github} target="_blank" rel="noreferrer">
               GitHub
             </a>
+            <a className="underline-offset-4 hover:underline" href={site.newsletter} target="_blank" rel="noreferrer">
+              Newsletter
+            </a>
           </div>
         </div>
 

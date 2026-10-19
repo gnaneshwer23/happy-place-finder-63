@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { thinking } from "@/data/thinking";
+import { site } from "@/data/site";
 import { PageHeader } from "@/components/site/Page";
 
 export const Route = createFileRoute("/think/")({
@@ -43,7 +44,11 @@ function ThinkIndex() {
             <Link to="/frameworks" className="text-foreground underline underline-offset-4">
               How I think
             </Link>
-            . This page is the notes.
+            . This page is the notes. The LinkedIn newsletter is{" "}
+            <a href={site.newsletter} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-4">
+              {site.newsletterTitle}
+            </a>
+            .
           </p>
         }
       />
