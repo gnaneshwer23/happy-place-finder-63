@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { work } from "@/data/work";
 import Reveal from "@/components/site/Reveal";
 import Media from "@/components/site/Media";
@@ -11,13 +12,19 @@ export const Route = createFileRoute("/work/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Case study not found" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Case study not found" },
+          { name: "description", content: "This case study is not on the site." },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const { item } = loaderData;
-    const title = `${item.title} — ${item.category} case study | Gnaneshwer Jadav`;
-    const url = `https://gnaneshwerjadav.com/work/${params.slug}`;
+    const title = `${item.title} — ${item.category} case study`;
+    const url = absoluteUrl(`/work/${params.slug}`);
     const cover = item.cover;
-    const absoluteCover = `https://gnaneshwerjadav.com/og/work-${params.slug}.jpg`;
+    const absoluteCover = absoluteUrl(`/og/work-${params.slug}.jpg`);
 
     return {
       meta: [
@@ -65,7 +72,7 @@ export const Route = createFileRoute("/work/$slug")({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Work", item: "/work" },
+              { "@type": "ListItem", position: 1, name: "Work", item: absoluteUrl("/work") },
               { "@type": "ListItem", position: 2, name: item.title, item: url },
             ],
           }),

@@ -1,33 +1,33 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { PageHeader, Section } from "@/components/site/Page";
 import Cta from "@/components/site/Cta";
 
-const title = `Let’s Build — 30 minutes with ${site.name}`;
+const title = "Let’s Build — 30-minute consult";
 const description =
   "Book a 30-minute consult with Dr Gnaneshwer Jadav. Weekdays, 09:00–17:00 London. Pick a slot via Google Calendar.";
 
 export const Route = createFileRoute("/book")({
   head: () => ({
     meta: [
-      { title },
+      { title: title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/book.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/book.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Let’s Build — consult with Dr Gnaneshwer Jadav" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/book.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/book.jpg") },
       { name: "twitter:image:alt", content: "Let’s Build — consult with Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/book" },
+      { property: "og:url", content: absoluteUrl("/book") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/book" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/book") }],
   }),
   component: BookPage,
 });

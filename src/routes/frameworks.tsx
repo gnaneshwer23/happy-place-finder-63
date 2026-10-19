@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { frameworks, frameworksPage, type FrameworkLink as FrameworkHref } from "@/data/frameworks";
 import { PageHeader, Section } from "@/components/site/Page";
 import WaitlistNote from "@/components/site/WaitlistNote";
@@ -50,16 +51,16 @@ export const Route = createFileRoute("/frameworks")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "How I think — operating artefacts" },
       { name: "twitter:description", content: "Operating artefacts you can run in a real team, not slide theatre." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/frameworks.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/frameworks.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "How Gnaneshwer Jadav thinks — named loops" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/frameworks.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/frameworks.jpg") },
       { name: "twitter:image:alt", content: "How Gnaneshwer Jadav thinks — named loops" },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/frameworks" },
+      { property: "og:url", content: absoluteUrl("/frameworks") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/frameworks" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/frameworks") }],
   }),
   component: Frameworks,
 });

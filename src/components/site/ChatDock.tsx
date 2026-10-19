@@ -38,7 +38,11 @@ export default function ChatDock() {
   }, []);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+    const el = scrollRef.current;
+    if (!el) return;
+    const reduceMotion =
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ top: el.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
   }, [messages, open, showLead]);
 
   async function ask(text: string) {
@@ -88,13 +92,19 @@ export default function ChatDock() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="fixed bottom-5 right-5 z-30 inline-flex h-11 min-h-11 items-center rounded-[var(--radius)] border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_color-mix(in_oklab,var(--foreground)_12%,transparent)] transition-colors hover:bg-foreground hover:text-background"
+        aria-controls="ask-gnaneshwer-panel"
+        className="fixed bottom-5 right-5 z-30 inline-flex h-11 min-h-11 items-center rounded-[var(--radius)] border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_color-mix(in_oklab,var(--foreground)_12%,transparent)] transition-colors hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         {open ? "Close" : "Ask Gnaneshwer"}
       </button>
 
       {open ? (
-        <div className="fixed bottom-20 right-5 z-30 flex max-h-[70vh] w-[min(24rem,calc(100vw-2.5rem))] flex-col rounded-[var(--radius)] border border-rule bg-background shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--foreground)_45%,transparent)]">
+        <div
+          id="ask-gnaneshwer-panel"
+          role="dialog"
+          aria-label="Ask Gnaneshwer — site assistant"
+          className="fixed bottom-20 right-5 z-30 flex max-h-[min(70vh,36rem)] w-[min(24rem,calc(100vw-2.5rem))] flex-col rounded-[var(--radius)] border border-rule bg-background shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--foreground)_45%,transparent)]"
+        >
           <div className="border-b border-rule px-4 py-3">
             <p className="eyebrow">Ask Gnaneshwer</p>
             <p className="mt-1 text-[13px] text-muted-foreground">

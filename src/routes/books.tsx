@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { books, catalogue, featuredBook, shelf, type BookEntry } from "@/data/books";
 import { PageHeader, Section } from "@/components/site/Page";
 import WaitlistNote from "@/components/site/WaitlistNote";
@@ -27,16 +28,16 @@ export const Route = createFileRoute("/books")({
         content:
           "Build Before You Scale is on Amazon UK. The rest of the 2026 shelf waits for a published storefront.",
       },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/books.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/books.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Books by Gnaneshwer Jadav" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/books.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/books.jpg") },
       { name: "twitter:image:alt", content: "Books by Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/books" },
+      { property: "og:url", content: absoluteUrl("/books") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/books" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/books") }],
   }),
   component: Books,
 });

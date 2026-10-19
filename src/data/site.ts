@@ -25,8 +25,18 @@ export const site = {
   credentials: "PhD · MBA · Patent holder",
   defaultTitle: "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
   defaultDescription:
-    "Scientist-operator in London. I build, teach, and write at the intersection of Science, Healthcare, AI, Product and Entrepreneurship. PhD immunology. Human-governed systems.",
+    "Scientist-operator in London. I build, teach, and write across Science, Healthcare, AI, Product and Entrepreneurship — with humans still on the hook.",
 } as const;
+
+/** Absolute URL on the canonical production host (site.url). */
+export function absoluteUrl(path = "/"): string {
+  const base = site.url.replace(/\/$/, "");
+  if (!path || path === "/") return `${base}/`;
+  return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** Person sameAs — professional profiles and newsletter only. Family sites stay off this list. */
+export const personSameAs = [site.linkedin, site.github, site.newsletter] as const;
 
 /** Career arc shown in brief on Home. Full dated timeline lives on About. */
 export const journey = [

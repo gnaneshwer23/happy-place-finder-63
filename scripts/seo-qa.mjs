@@ -113,10 +113,47 @@ function routeFiles(dir = join(ROOT, 'src/routes'), acc = []) {
   return acc
 }
 
+function siteConstants() {
+  try {
+    const src = readFileSync(join(ROOT, 'src/data/site.ts'), 'utf8')
+    const grab = (key) => {
+      const m = src.match(new RegExp(`${key}:\\s*"([^"]*)"`))
+      return m ? strip(m[1]) : ''
+    }
+    return {
+      defaultTitle: grab('defaultTitle'),
+      defaultDescription: grab('defaultDescription'),
+      url: grab('url') || 'https://gnaneshwerjadav.com',
+    }
+  } catch {
+    return { defaultTitle: '', defaultDescription: '', url: 'https://gnaneshwerjadav.com' }
+  }
+}
+
+const SITE = siteConstants()
+
+function resolveExpr(src, expr) {
+  const value = strip(expr || '')
+  if (!value) return ''
+  if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'")) || (value.startsWith('`') && value.endsWith('`'))) {
+    return strip(value.slice(1, -1))
+  }
+  if (value === 'site.defaultTitle') return SITE.defaultTitle
+  if (value === 'site.defaultDescription') return SITE.defaultDescription
+  const abs = value.match(/^absoluteUrl\(\s*[`"']([^`"']+)[`"']\s*\)$/)
+  if (abs) return `${SITE.url.replace(/\/$/, '')}${abs[1].startsWith('/') ? abs[1] : `/${abs[1]}`}`
+  const constMatch = src.match(new RegExp(`(?:const|let)\\s+${value.replace(/[.*+?^$|()[\]{}\\]/g, '\\$&')}\\s*=\\s*[\`"']([^\`"']*)[\`"']`))
+  if (constMatch) return strip(constMatch[1])
+  return ''
+}
+
 function firstMeta(src, key) {
-  const re = new RegExp(`(?:name|property):\\s*"${key.replace(/[.*+?^$|()[\]{}\\]/g, '\\$&')}"\\s*,\\s*content:\\s*[\`"']([^\`"']*)`)
+  const re = new RegExp(
+    `(?:name|property):\\s*"${key.replace(/[.*+?^$|()[\]{}\\]/g, '\\$&')}"\\s*,\\s*content:\\s*([^}\\n]+)`,
+  )
   const m = src.match(re)
-  return m ? strip(m[1]) : ''
+  if (!m) return ''
+  return resolveExpr(src, m[1].replace(/,$/, '').trim())
 }
 
 function staticScan() {
@@ -125,20 +162,36 @@ function staticScan() {
     const rel = file.replace(ROOT + '/', '')
     const routeMatch = src.match(/createFileRoute\("([^"]+)"\)/)
     const path = routeMatch ? routeMatch[1] : rel
-    const titleMatch = src.match(/\{\s*title:\s*[`"']([^`"']*)/)
+    const titleMatch =
+      src.match(/\{\s*title:\s*(`(?:\\`|[^`])*`|"(?:\\"|[^"])*"|'(?:\\'|[^'])*'|[A-Za-z0-9_$.]+)\s*[,}]/) ||
+      src.match(/\{\s*title:\s*([^}\n]+)/)
+    const title = titleMatch ? resolveExpr(src, titleMatch[1].trim()) : ''
     const dynamic = path.includes('$')
-    return {
+    const ogImageRaw = firstMeta(src, 'og:image')
+    const ogImage =
+      ogImageRaw ||
+      (/og:image/.test(src) ? '(computed per page)' : '')
+    // Flag missing public/og assets when the path is a concrete /og/*.jpg string.
+    const ogPathMatch = src.match(/["'`](\/og\/[a-z0-9._-]+\.jpg)["'`]/i)
+    if (ogPathMatch && !existsSync(join(ROOT, 'public', ogPathMatch[1]))) {
+      // recorded below via issues push after object creation
+    }
+    const page = {
       path,
       file: rel,
       dynamic,
       hasHead: /head:\s*\(/.test(src),
-      title: titleMatch ? strip(titleMatch[1]) : '',
+      title,
       description: firstMeta(src, 'description'),
-      ogImage: firstMeta(src, 'og:image') || (/og:image/.test(src) ? '(computed per page)' : ''),
+      ogImage,
       twitterImage: /twitter:image/.test(src) ? 'present' : '',
       canonical: /rel:\s*"canonical"/.test(src) ? 'present' : '',
       issues: [],
     }
+    if (ogPathMatch && !existsSync(join(ROOT, 'public', ogPathMatch[1]))) {
+      page.issues.push(`share image file missing in public${ogPathMatch[1]}`)
+    }
+    return page
   })
 }
 
@@ -165,7 +218,8 @@ function validate(pages, mode) {
     if (!page.title) flag('missing title')
     else {
       if (/lovable/i.test(page.title)) page.issues.push(`placeholder title "${page.title}"`)
-      if (page.title.length < MIN_TITLE || page.title.length > MAX_TITLE)
+      // Dynamic $slug routes often include a short not-found fallback in source — skip length noise.
+      if (!isDynamicStatic && (page.title.length < MIN_TITLE || page.title.length > MAX_TITLE))
         warn(page, `title is ${page.title.length} chars (aim ${MIN_TITLE}-${MAX_TITLE})`)
       if (!isDynamicStatic) {
         const dup = seenTitle.get(page.title)
@@ -177,7 +231,7 @@ function validate(pages, mode) {
     // Description
     if (!page.description) flag('missing description')
     else {
-      if (page.description.length < MIN_DESC || page.description.length > MAX_DESC)
+      if (!isDynamicStatic && (page.description.length < MIN_DESC || page.description.length > MAX_DESC))
         warn(page, `description is ${page.description.length} chars (aim ${MIN_DESC}-${MAX_DESC})`)
       if (!isDynamicStatic) {
         const dup = seenDesc.get(page.description)

@@ -470,6 +470,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .reveal,
   .reveal-in {
     opacity: 1 !important;
@@ -482,7 +485,9 @@
   .row-hover .row-media img,
   .media-img,
   .media-skeleton,
-  .media-blur {
+  .media-blur,
+  .cta,
+  nav a {
     transition: none !important;
   }
   .media-skeleton::after {

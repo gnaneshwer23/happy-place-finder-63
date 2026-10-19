@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/site/Page";
 export const Route = createFileRoute("/think/")({
   head: () => ({
     meta: [
-      { title: "Writing — notes on deciding, then building | Gnaneshwer Jadav" },
+      { title: "Writing — notes on deciding, then building" },
       {
         name: "description",
         content:

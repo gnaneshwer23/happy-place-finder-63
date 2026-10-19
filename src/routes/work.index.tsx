@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { absoluteUrl } from "@/data/site";
 import { flagships, library, work, workDomains, type WorkDomain } from "@/data/work";
 import { PageHeader } from "@/components/site/Page";
 import Reveal from "@/components/site/Reveal";
@@ -19,17 +20,17 @@ export const Route = createFileRoute("/work/")({
       { property: "og:description", content: "HealthTech, EdTech, delivery and regulatory AI case studies." },
       { name: "twitter:title", content: "Work — case studies in regulated AI product" },
       { name: "twitter:description", content: "HealthTech, EdTech, delivery and regulatory AI case studies." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/work.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/work.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Case studies in regulated AI product work" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/work.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/work.jpg") },
       { name: "twitter:image:alt", content: "Case studies in regulated AI product work" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/work" },
+      { property: "og:url", content: absoluteUrl("/work") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/work" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/work") }],
     scripts: [
       {
         type: "application/ld+json",
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/work/")({
             "@type": "ListItem",
             position: i + 1,
             name: item.title,
-            url: `/work/${item.slug}`,
+            url: absoluteUrl(`/work/${item.slug}`),
           })),
         }),
       },

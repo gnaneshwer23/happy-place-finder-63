@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { resume } from "@/data/resume";
 import { timeline } from "@/data/timeline";
 import { personSchema } from "@/lib/schema";
@@ -19,16 +19,16 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About Dr Gnaneshwer Jadav" },
       { name: "twitter:description", content: "Scientist → builder → product leader → entrepreneur → educator." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/about.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/about.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "About Dr Gnaneshwer Jadav" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/about.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/about.jpg") },
       { name: "twitter:image:alt", content: "About Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/about" },
+      { property: "og:url", content: absoluteUrl("/about") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/about" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/about") }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(personSchema) }],
   }),
   component: About,

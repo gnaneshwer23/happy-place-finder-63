@@ -5,7 +5,7 @@ import { PageHeader, Section } from "@/components/site/Page";
 export const Route = createFileRoute("/education")({
   head: () => ({
     meta: [
-      { title: "Education — PhD immunology, healthcare MBA, postdoctoral research" },
+      { title: "Education — PhD, MBA, postdoctoral research" },
       {
         name: "description",
         content:

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { thinking } from "@/data/thinking";
 
 export const Route = createFileRoute("/think/$slug")({
@@ -9,13 +10,20 @@ export const Route = createFileRoute("/think/$slug")({
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Note not found" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Note not found" },
+          { name: "description", content: "This writing note is not on the site." },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const { piece } = loaderData;
-    const shareImage = `https://gnaneshwerjadav.com/og/think-${params.slug}.jpg`;
+    const shareImage = absoluteUrl(`/og/think-${params.slug}.jpg`);
+    const url = absoluteUrl(`/think/${params.slug}`);
     return {
       meta: [
-        { title: `${piece.title} | Gnaneshwer Jadav` },
+        { title: piece.title },
         { name: "description", content: piece.dek },
         { property: "og:title", content: piece.title },
         { property: "og:description", content: piece.dek },
@@ -28,10 +36,10 @@ export const Route = createFileRoute("/think/$slug")({
         { property: "og:image:height", content: "630" },
         { property: "og:image:alt", content: piece.title },
         { name: "twitter:image", content: shareImage },
-        { property: "og:url", content: `https://gnaneshwerjadav.com/think/${params.slug}` },
-
+        { name: "twitter:image:alt", content: piece.title },
+        { property: "og:url", content: url },
       ],
-      links: [{ rel: "canonical", href: `https://gnaneshwerjadav.com/think/${params.slug}` }],
+      links: [{ rel: "canonical", href: url }],
       scripts: [
         {
           type: "application/ld+json",
@@ -41,7 +49,8 @@ export const Route = createFileRoute("/think/$slug")({
             headline: piece.title,
             description: piece.dek,
             datePublished: piece.date,
-            author: { "@type": "Person", name: "Dr Gnaneshwer Jadav" },
+            url,
+            author: { "@type": "Person", name: "Dr Gnaneshwer Jadav", url: absoluteUrl("/") },
           }),
         },
       ],

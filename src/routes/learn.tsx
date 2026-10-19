@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { learn } from "@/data/learn";
 import { PageHeader, Section } from "@/components/site/Page";
 import WaitlistNote from "@/components/site/WaitlistNote";
@@ -21,16 +22,16 @@ export const Route = createFileRoute("/learn")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Learn — a forthcoming DrJadav course" },
       { name: "twitter:description", content: "Waitlist for a course that is not live. Terrain, not a syllabus." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/learn.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/learn.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Learn with Dr Gnaneshwer Jadav" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/learn.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/learn.jpg") },
       { name: "twitter:image:alt", content: "Learn with Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/learn" },
+      { property: "og:url", content: absoluteUrl("/learn") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/learn" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/learn") }],
   }),
   component: Learn,
 });

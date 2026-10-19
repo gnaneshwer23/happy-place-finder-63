@@ -1,40 +1,40 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { PageHeader, Section } from "@/components/site/Page";
 import LiveProjectsList from "@/components/site/LiveProjectsList";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd, StartupSathi" },
+      { title: "Live projects — fourteen public URLs" },
       {
         name: "description",
         content:
-          "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd, and StartupSathi.",
+          "Canonical list of fourteen live sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX, Vigil-MODI, and more. Status labelled honestly.",
       },
-      { property: "og:title", content: "Live projects" },
+      { property: "og:title", content: "Live projects — fourteen public URLs" },
       {
         property: "og:description",
         content:
-          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd, and StartupSathi.",
+          "The only full live-URL list. Cases stay on Work. Status labelled: live, in development, educational beta, private beta.",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Live projects" },
+      { name: "twitter:title", content: "Live projects — fourteen public URLs" },
       {
         name: "twitter:description",
         content:
-          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd, and StartupSathi.",
+          "The only full live-URL list. Cases stay on Work. Status labelled: live, in development, educational beta, private beta.",
       },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/projects.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/projects.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Live projects by Gnaneshwer Jadav" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/projects.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/projects.jpg") },
       { name: "twitter:image:alt", content: "Live projects by Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/projects" },
+      { property: "og:url", content: absoluteUrl("/projects") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/projects" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/projects") }],
   }),
   component: Projects,
 });

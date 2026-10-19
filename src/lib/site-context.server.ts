@@ -27,7 +27,10 @@ export function buildSiteContext(): string {
     .join("\n");
 
   const liveProjectLines = liveProjects
-    .map((p) => `- ${p.title} (${p.kicker}): ${p.href}${p.slug ? ` — case study /work/${p.slug}` : ""}`)
+    .map(
+      (p) =>
+        `- ${p.title} [${p.statusLabel}] (${p.kicker}): ${p.href}${p.slug ? ` — case study /work/${p.slug}` : " — no case study"}`,
+    )
     .join("\n");
 
   const systemLines = systems

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-19T14:29:50.373Z",
+  "generatedAt": "2026-10-19T16:05:25.043Z",
   "mode": "static",
   "base": "http://localhost:8080",
   "pages": [
@@ -20,8 +20,8 @@
       "file": "src/routes/book.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "",
-      "description": "",
+      "title": "Let’s Build — 30-minute consult",
+      "description": "Book a 30-minute consult with Dr Gnaneshwer Jadav. Weekdays, 09:00–17:00 London. Pick a slot via Google Calendar.",
       "ogImage": "https://gnaneshwerjadav.com/og/book.jpg",
       "twitterImage": "present",
       "canonical": "present",
@@ -80,7 +80,7 @@
       "file": "src/routes/education.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Education — PhD immunology, healthcare MBA, postdoctoral research",
+      "title": "Education — PhD, MBA, postdoctoral research",
       "description": "Pharmacy, medical biotechnology, an immunology PhD in Verona, postdoctoral research in Sweden and a healthcare MBA at Kent.",
       "ogImage": "https://gnaneshwerjadav.com/og/education.jpg",
       "twitterImage": "present",
@@ -128,8 +128,8 @@
       "file": "src/routes/index.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "",
-      "description": "",
+      "title": "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
+      "description": "Scientist-operator in London. I build, teach, and write across Science, Healthcare, AI, Product and Entrepreneurship — with humans still on the hook.",
       "ogImage": "https://gnaneshwerjadav.com/og/home.jpg",
       "twitterImage": "present",
       "canonical": "present",
@@ -188,8 +188,8 @@
       "file": "src/routes/projects.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket, Vigil-MODI",
-      "description": "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, and Vigil-MODI.",
+      "title": "Live projects — fourteen public URLs",
+      "description": "Canonical list of fourteen live sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX, Vigil-MODI, and more. Status labelled honestly.",
       "ogImage": "https://gnaneshwerjadav.com/og/projects.jpg",
       "twitterImage": "present",
       "canonical": "present",
@@ -237,7 +237,7 @@
       "dynamic": true,
       "hasHead": true,
       "title": "Note not found",
-      "description": "",
+      "description": "This writing note is not on the site.",
       "ogImage": "(computed per page)",
       "twitterImage": "present",
       "canonical": "present",
@@ -248,7 +248,7 @@
       "file": "src/routes/think.index.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Writing — notes on deciding, then building | Gnaneshwer Jadav",
+      "title": "Writing — notes on deciding, then building",
       "description": "Short notes on AI product decisions, regulated delivery, and human-governed systems. Written, not scraped.",
       "ogImage": "https://gnaneshwerjadav.com/og/think.jpg",
       "twitterImage": "present",
@@ -261,7 +261,7 @@
       "dynamic": true,
       "hasHead": true,
       "title": "Case study not found",
-      "description": "",
+      "description": "This case study is not on the site.",
       "ogImage": "(computed per page)",
       "twitterImage": "present",
       "canonical": "present",
@@ -280,50 +280,5 @@
       "issues": []
     }
   ],
-  "warnings": [
-    {
-      "path": "/book",
-      "message": "missing title (verify with a live run)"
-    },
-    {
-      "path": "/book",
-      "message": "missing description (verify with a live run)"
-    },
-    {
-      "path": "/education",
-      "message": "title is 65 chars (aim 15-60)"
-    },
-    {
-      "path": "/",
-      "message": "missing title (verify with a live run)"
-    },
-    {
-      "path": "/",
-      "message": "missing description (verify with a live run)"
-    },
-    {
-      "path": "/projects",
-      "message": "title is 92 chars (aim 15-60)"
-    },
-    {
-      "path": "/projects",
-      "message": "description is 187 chars (aim 60-160)"
-    },
-    {
-      "path": "/think/$slug",
-      "message": "title is 14 chars (aim 15-60)"
-    },
-    {
-      "path": "/think/$slug",
-      "message": "missing description (verify with a live run)"
-    },
-    {
-      "path": "/think/",
-      "message": "title is 61 chars (aim 15-60)"
-    },
-    {
-      "path": "/work/$slug",
-      "message": "missing description (verify with a live run)"
-    }
-  ]
+  "warnings": []
 }

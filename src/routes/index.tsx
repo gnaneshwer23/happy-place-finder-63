@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { frameworks } from "@/data/frameworks";
 import Media from "@/components/site/Media";
 import JourneyArc from "@/components/site/JourneyArc";
 import Cta from "@/components/site/Cta";
-import { personSchema, organizationSchema } from "@/lib/schema";
+import { personSchema, organizationSchema, websiteSchema } from "@/lib/schema";
 import heroPortrait from "@/assets/family-cricket.webp";
 
 export const Route = createFileRoute("/")({
@@ -16,20 +16,21 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: site.defaultDescription },
       { name: "twitter:title", content: site.defaultTitle },
       { name: "twitter:description", content: site.defaultDescription },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/home.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/home.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Gnaneshwer Jadav — Science, Healthcare, AI and Product" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/home.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/home.jpg") },
       { name: "twitter:image:alt", content: "Gnaneshwer Jadav — Science, Healthcare, AI and Product" },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/" },
+      { property: "og:url", content: absoluteUrl("/") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(personSchema) },
       { type: "application/ld+json", children: JSON.stringify(organizationSchema) },
+      { type: "application/ld+json", children: JSON.stringify(websiteSchema) },
     ],
   }),
   component: Home,
@@ -39,7 +40,7 @@ const pointers = [
   {
     to: "/projects" as const,
     label: "Live projects",
-    line: "Fourteen public URLs — Fluent, Immune Super Intelligence, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd, StartupSathi.",
+    line: "Fourteen public URLs on one page — status labelled honestly. Cases stay on Work.",
   },
   {
     to: "/learn" as const,

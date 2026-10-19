@@ -1,4 +1,4 @@
-import { site } from "@/data/site";
+import { absoluteUrl, personSameAs, site } from "@/data/site";
 
 const credentialParts = site.credentials
   .split("·")
@@ -12,7 +12,7 @@ const credentialParts = site.credentials
 export const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": `${site.url}/#person`,
+  "@id": absoluteUrl("/#person"),
   name: site.name,
   alternateName: site.navName,
   jobTitle: site.role,
@@ -35,20 +35,34 @@ export const personSchema = {
     name: part,
     credentialCategory: /patent/i.test(part) ? "Patent" : "degree",
   })),
-  sameAs: [site.linkedin, site.github],
+  sameAs: [...personSameAs],
 } as const;
 
-/** schema.org Organization/WebSite pairing for the personal brand. */
+/** schema.org Organization for the personal brand. */
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": `${site.url}/#organization`,
+  "@id": absoluteUrl("/#organization"),
   name: site.name,
   url: site.url,
   description: site.defaultDescription,
-  founder: { "@id": `${site.url}/#person` },
-  employee: { "@id": `${site.url}/#person` },
+  founder: { "@id": absoluteUrl("/#person") },
+  employee: { "@id": absoluteUrl("/#person") },
   areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "GB" },
-  sameAs: [site.linkedin, site.github],
+  sameAs: [...personSameAs],
+} as const;
+
+/** schema.org WebSite — pairs with Person/Organization for sitelinks and identity. */
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": absoluteUrl("/#website"),
+  name: site.name,
+  alternateName: site.navName,
+  url: site.url,
+  description: site.defaultDescription,
+  inLanguage: "en-GB",
+  publisher: { "@id": absoluteUrl("/#organization") },
+  author: { "@id": absoluteUrl("/#person") },
 } as const;

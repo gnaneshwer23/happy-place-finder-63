@@ -68,6 +68,14 @@ export default function SiteHeader() {
               ))}
               <SheetClose asChild>
                 <Link
+                  to="/contact"
+                  className="flex min-h-11 items-center border-b border-rule text-lg tracking-[-0.02em] text-muted-foreground"
+                >
+                  Contact
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Link
                   to={buildCta.to}
                   className="mt-6 inline-flex h-11 min-h-11 items-center justify-center rounded-[var(--radius)] bg-gold px-4 text-[12px] font-medium uppercase tracking-[0.12em] text-navy"
                 >
