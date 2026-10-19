@@ -37,6 +37,15 @@ function ThinkIndex() {
         eyebrow="Writing"
         title="Notes, not content marketing."
         lead="Each note comes out of a real build decision. If it is not something I have had to defend in a room, it is not here."
+        aside={
+          <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.7] text-muted-foreground">
+            Named loops live on{" "}
+            <Link to="/frameworks" className="text-foreground underline underline-offset-4">
+              How I think
+            </Link>
+            . This page is the notes.
+          </p>
+        }
       />
       <ol className="wrap py-6">
         {thinking.map((piece) => (

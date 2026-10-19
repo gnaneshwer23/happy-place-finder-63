@@ -17,7 +17,7 @@ const variants: Record<Variant, string> = {
 
 type InternalProps = {
   href?: never;
-  to: "/work" | "/projects" | "/book" | "/learn" | "/contact" | "/think" | "/about" | "/books";
+  to: "/work" | "/projects" | "/book" | "/learn" | "/contact" | "/think" | "/frameworks" | "/about" | "/books";
   children: ReactNode;
   variant?: Variant;
   className?: string;

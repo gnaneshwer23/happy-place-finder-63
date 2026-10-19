@@ -116,7 +116,7 @@ export const contactPathways = [
   },
   {
     label: "Writing",
-    line: "Build Before You Scale is on Amazon UK. The other nine wait for a storefront URL. Notes are already on Think.",
+    line: "Build Before You Scale is on Amazon UK. The other nine wait for a storefront URL. Named loops are on How I think; notes are on Writing.",
     to: "/books" as const,
     hrefLabel: "Books",
   },

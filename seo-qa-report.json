@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-19T12:45:00.088Z",
+  "generatedAt": "2026-10-19T14:29:50.373Z",
   "mode": "static",
   "base": "http://localhost:8080",
   "pages": [
@@ -32,8 +32,8 @@
       "file": "src/routes/books.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Books — ten titles, storefronts coming soon",
-      "description": "Build Before You Scale and nine further titles from the 2026 shelf. Buy links stay empty until a real storefront URL is published.",
+      "title": "Books — Build Before You Scale on Amazon UK",
+      "description": "Build Before You Scale is on Amazon UK (ASIN B0HGG9NRTD). Nine further titles from the 2026 shelf wait for a published storefront URL.",
       "ogImage": "https://gnaneshwerjadav.com/og/books.jpg",
       "twitterImage": "present",
       "canonical": "present",
@@ -104,8 +104,8 @@
       "file": "src/routes/frameworks.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Frameworks — Decide Then Build",
-      "description": "The Decide Then Build sequence: name the decision, name the constraint, build the smallest loop that changes the answer. Coming soon as a SKU.",
+      "title": "How I think — operating artefacts",
+      "description": "Named loops: Decide Then Build, start in the constraint, keep a human on the hook, practice the job. When to use, example, case. No invented downloads.",
       "ogImage": "https://gnaneshwerjadav.com/og/frameworks.jpg",
       "twitterImage": "present",
       "canonical": "present",
@@ -188,8 +188,8 @@
       "file": "src/routes/projects.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer",
-      "description": "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, and SimulateCareer.",
+      "title": "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket, Vigil-MODI",
+      "description": "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, and Vigil-MODI.",
       "ogImage": "https://gnaneshwerjadav.com/og/projects.jpg",
       "twitterImage": "present",
       "canonical": "present",
@@ -300,6 +300,14 @@
     {
       "path": "/",
       "message": "missing description (verify with a live run)"
+    },
+    {
+      "path": "/projects",
+      "message": "title is 92 chars (aim 15-60)"
+    },
+    {
+      "path": "/projects",
+      "message": "description is 187 chars (aim 60-160)"
     },
     {
       "path": "/think/$slug",

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { site } from "@/data/site";
-import { thinking } from "@/data/thinking";
+import { frameworks } from "@/data/frameworks";
 import Media from "@/components/site/Media";
 import JourneyArc from "@/components/site/JourneyArc";
 import Cta from "@/components/site/Cta";
@@ -54,10 +54,6 @@ const pointers = [
 ];
 
 function Home() {
-  const quote = thinking.find((p) => p.slug === "decide-then-build") ?? thinking[0];
-  const quoteTitle = quote?.title ?? "When building is cheap, the decision is the product.";
-  const quoteSlug = quote?.slug ?? "decide-then-build";
-
   return (
     <main>
       <section className="paper-grid relative overflow-hidden border-b border-rule">
@@ -120,6 +116,33 @@ function Home() {
         </div>
       </section>
 
+      <section className="border-b border-rule">
+        <div className="wrap py-16 md:py-20">
+          <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <p className="eyebrow">How I think</p>
+              <h2 className="mt-3 max-w-[18ch] t-h2">When building is cheap, the decision is the product.</h2>
+            </div>
+            <Link to="/frameworks" className="text-sm underline underline-offset-4">
+              Named loops
+            </Link>
+          </div>
+          <div className="gold-rule mb-10" />
+          <ul className="grid gap-px md:grid-cols-2">
+            {frameworks.map((item, i) => (
+              <li key={item.slug} className="border-t border-rule py-8 md:pr-10">
+                <Link to="/frameworks" hash={item.slug} className="group block">
+                  <p className="index-num">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 t-h3 group-hover:underline group-hover:underline-offset-4">{item.title}</h3>
+                  <p className="mt-3 max-w-[46ch] text-[15px] leading-[1.7] text-muted-foreground">{item.when}</p>
+                  <span className="mt-4 block text-[12px] uppercase tracking-[0.14em] text-gold-ink">Open →</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="wrap py-16 md:py-20">
         <p className="eyebrow">Three doors</p>
         <ul className="mt-8 grid gap-px md:grid-cols-3">
@@ -134,21 +157,6 @@ function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="border-t border-rule">
-        <div className="wrap py-16 md:py-20">
-          <p className="eyebrow">A line from Think</p>
-          <blockquote className="t-quote mt-6 max-w-[40ch]">
-            “When building is cheap, the decision is the product.”
-          </blockquote>
-          <p className="mt-6 text-[15px] text-muted-foreground">
-            {quoteTitle} —{" "}
-            <Link to="/think/$slug" params={{ slug: quoteSlug }} className="underline underline-offset-4">
-              read the note
-            </Link>
-          </p>
-        </div>
       </section>
     </main>
   );

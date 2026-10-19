@@ -14,7 +14,7 @@ interface SitemapEntry {
 const staticPaths: SitemapEntry[] = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/work", changefreq: "weekly", priority: "0.9" },
-  { path: "/think", changefreq: "weekly", priority: "0.8" },
+  { path: "/think", changefreq: "weekly", priority: "0.7" },
   { path: "/systems", changefreq: "monthly", priority: "0.7" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
   { path: "/cv", changefreq: "monthly", priority: "0.7" },
@@ -23,7 +23,7 @@ const staticPaths: SitemapEntry[] = [
   { path: "/projects", changefreq: "weekly", priority: "0.85" },
   { path: "/learn", changefreq: "monthly", priority: "0.7" },
   { path: "/books", changefreq: "monthly", priority: "0.75" },
-  { path: "/frameworks", changefreq: "monthly", priority: "0.5" },
+  { path: "/frameworks", changefreq: "weekly", priority: "0.8" },
   { path: "/how-i-build", changefreq: "monthly", priority: "0.5" },
   { path: "/lab", changefreq: "monthly", priority: "0.5" },
   { path: "/now", changefreq: "monthly", priority: "0.5" },

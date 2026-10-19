@@ -4,6 +4,7 @@ import { books, catalogue } from "@/data/books";
 import { flagships, work } from "@/data/work";
 import { liveProjects } from "@/data/live-projects";
 import { thinking } from "@/data/thinking";
+import { frameworks } from "@/data/frameworks";
 import { systems } from "@/data/systems";
 import { experience } from "@/data/experience";
 import { education } from "@/data/education";
@@ -31,6 +32,10 @@ export function buildSiteContext(): string {
 
   const systemLines = systems
     .map((s: Record<string, unknown>) => `- ${safe(s["title"])}: ${safe(s["body"])}`)
+    .join("\n");
+
+  const frameworkLines = frameworks
+    .map((f) => `- ${f.title}: when to use — ${f.when} Example: ${f.example} [${f.related.href}]`)
     .join("\n");
 
   const writingLines = thinking
@@ -83,6 +88,9 @@ export function buildSiteContext(): string {
     "ALL WORK:",
     workLines,
     "",
+    "HOW I THINK (/frameworks) — canonical Think destination. Four named loops. No Gumroad downloads. Learn → Apply → Build → Prove lives on /learn, not here.",
+    frameworkLines,
+    "",
     "OPERATING SYSTEMS / METHOD:",
     systemLines,
     "",
@@ -104,6 +112,6 @@ export function buildSiteContext(): string {
       .join("\n"),
     `Featured: ${books.hero.title} — buy on Amazon UK. Book 10 is an untitled forthcoming placeholder. /book is the Let’s Build consult, not a book page.`,
     "",
-    "SITE MAP: / (home — positioning + journey in brief), /work (case studies), /work/$slug, /projects (ONLY full live URL list), /think, /think/$slug, /learn (waitlist), /books (catalogue), /systems, /how-i-build, /lab, /about (dated arc), /experience, /education, /skills, /research, /patent, /now, /frameworks, /cv, /contact, /book (Let’s Build consult).",
+    "SITE MAP: / (home — positioning + journey in brief + How I think pointer), /work (case studies), /work/$slug, /projects (ONLY full live URL list), /frameworks (canonical Think / how I think), /think (writing notes), /think/$slug, /learn (waitlist), /books (catalogue), /systems, /how-i-build, /lab, /about (dated arc), /experience, /education, /skills, /research, /patent, /now, /cv, /contact, /book (Let’s Build consult).",
   ].join("\n");
 }

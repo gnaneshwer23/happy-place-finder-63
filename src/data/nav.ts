@@ -1,7 +1,7 @@
 export const primaryNav = [
   { to: "/work", label: "Work" },
   { to: "/projects", label: "Live" },
-  { to: "/think", label: "Think" },
+  { to: "/frameworks", label: "Think" },
   { to: "/learn", label: "Learn" },
   { to: "/books", label: "Books" },
   { to: "/about", label: "About" },
@@ -12,7 +12,7 @@ export const buildCta = { to: "/book", label: "Let’s Build" } as const;
 export const footerPrimary = [
   { to: "/work", label: "Work" },
   { to: "/projects", label: "Live projects" },
-  { to: "/think", label: "Think" },
+  { to: "/frameworks", label: "Think" },
   { to: "/learn", label: "Learn" },
   { to: "/books", label: "Books" },
   { to: "/about", label: "About" },
@@ -20,6 +20,7 @@ export const footerPrimary = [
 ] as const;
 
 export const footerQuiet = [
+  { to: "/think", label: "Notes" },
   { to: "/cv", label: "CV" },
   { to: "/experience", label: "Experience" },
   { to: "/research", label: "Research" },
