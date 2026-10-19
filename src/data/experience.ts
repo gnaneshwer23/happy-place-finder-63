@@ -44,7 +44,7 @@ export const experience: ExperienceRole[] = [
       { slug: "methodiq", title: "MethodIQ" },
       { slug: "delivery-intelligence", title: "Delivery Intelligence" },
     ],
-    note: "Fluent Institute, Immune Super Intelligence, Aksh Health, and DeliverX are live — see Live projects (/projects).",
+    note: "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, and SimulateCareer are live — see Live projects (/projects).",
   },
   {
     organisation: "AMDARI",

@@ -41,6 +41,15 @@ export const liveProjects = [
     blurb: "Delivery intelligence so status is not theatre. Maps, roles, next actions.",
     slug: "deliverx",
   },
+  {
+    title: "SimulateCareer",
+    href: "https://simulator-career.lovable.app/",
+    kicker: "Learn to Take a Product from Idea to Impact",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb: "Become the Product Manager who can turn ideas into products, businesses and outcomes.",
+    slug: undefined,
+  },
 ] as const;
 
 export type LiveProject = (typeof liveProjects)[number];

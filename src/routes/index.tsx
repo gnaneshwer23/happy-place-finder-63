@@ -44,7 +44,7 @@ const pointers = [
   {
     to: "/projects" as const,
     label: "Live projects",
-    line: "Four public sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX.",
+    line: "See live projects → the only full URL list. Not a second grid.",
   },
   {
     to: "/learn" as const,

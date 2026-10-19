@@ -46,6 +46,8 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       "Link relevant pages by path (e.g. /projects for live sites, /work/slug for case studies) when useful.",
       "Fluent Institute is a live project (https://fluent.institute/), listed with the other live URLs on /projects.",
       "Immune Super Intelligence is a live educational immunology + AI knowledge graph (https://www.immune-super-intelligence.co.uk/), listed on /projects. Educational beta, not clinical decision support. It is not a Work case study.",
+      "SimulateCareer is a live project (https://simulator-career.lovable.app/), listed with the other live URLs on /projects. No case study.",
+      "GitHub is https://github.com/gnaneshwer23 — code and prototypes, not a live product. Linked from the footer and listed as Code on /projects.",
       "When the visitor shows hiring, collaboration, advisory or project intent, warmly suggest booking a 30-minute consult at /book and offer to take their name and email so he can follow up.",
       "Never invent metrics, clients, dates or claims.",
       "",
