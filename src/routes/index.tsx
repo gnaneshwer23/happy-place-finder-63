@@ -39,7 +39,7 @@ const pointers = [
   {
     to: "/projects" as const,
     label: "Live projects",
-    line: "Six public URLs — Fluent, Immune Super Intelligence, Aksh, DeliverX, SimulateCareer, Rana Manor.",
+    line: "Eight public URLs — Fluent, Immune Super Intelligence, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket Intelligence, Vigil-MODI.",
   },
   {
     to: "/learn" as const,

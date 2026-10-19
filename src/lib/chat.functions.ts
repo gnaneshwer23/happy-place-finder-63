@@ -53,6 +53,8 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       "Immune Super Intelligence is a live educational immunology + AI knowledge graph (https://www.immune-super-intelligence.co.uk/), listed on /projects. Educational beta, not clinical decision support. It is not a Work case study.",
       "SimulateCareer is a live project (https://simulator-career.lovable.app/), listed with the other live URLs on /projects. No case study.",
       "Rana Manor B&B is a live project (https://rana-manor.base44.app/), listed with the other live URLs on /projects. No case study.",
+      "Cricket Intelligence is a live project (https://cricket-intelligence-psi.vercel.app/), listed with the other live URLs on /projects. No case study.",
+      "Vigil-MODI is a live project (https://modi-pharmacovigilance.vercel.app/), listed with the other live URLs on /projects.",
       "GitHub is https://github.com/gnaneshwer23 — code and prototypes, not a live product. Linked from the footer and listed as Code on /projects.",
       "When the visitor shows hiring, collaboration, advisory or project intent, warmly suggest booking a 30-minute consult at /book and offer to take their name and email so he can follow up.",
       "Never invent metrics, clients, dates or claims.",

@@ -60,6 +60,26 @@ export const liveProjects = [
       "Private en-suite rooms, beautiful mountain views and the warmth of a home in the heart of Kumaon.",
     slug: undefined,
   },
+  {
+    title: "Cricket Intelligence",
+    href: "https://cricket-intelligence-psi.vercel.app/",
+    kicker: "Every match has a story. Find the evidence.",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "Explore cricket history, understand match situations and investigate the numbers behind every result.",
+    slug: undefined,
+  },
+  {
+    title: "Vigil-MODI",
+    href: "https://modi-pharmacovigilance.vercel.app/",
+    kicker: "Pharmacovigilance Intelligence Platform — India",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "AI-assisted regulatory operating system for CDSCO and India’s digital health ecosystem (NDHM/ABDM).",
+    slug: "vigil-modi",
+  },
 ] as const;
 
 export type LiveProject = (typeof liveProjects)[number];
