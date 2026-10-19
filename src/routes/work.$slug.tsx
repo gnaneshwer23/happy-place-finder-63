@@ -125,6 +125,21 @@ function WorkCase() {
                 </dd>
               </div>
             ) : null}
+            {item.related ? (
+              <div className="flex gap-4 border-t border-rule pt-3">
+                <dt className="w-20 shrink-0 eyebrow">Related</dt>
+                <dd>
+                  <a
+                    href={item.related.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4"
+                  >
+                    {item.related.label}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
             {item.github ? (
               <div className="flex gap-4 border-t border-rule pt-3">
                 <dt className="w-20 shrink-0 eyebrow">Code</dt>

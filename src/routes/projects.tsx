@@ -6,24 +6,24 @@ import LiveProjectsList from "@/components/site/LiveProjectsList";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket, Vigil-MODI" },
+      { title: "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd" },
       {
         name: "description",
         content:
-          "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, and Vigil-MODI.",
+          "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, and Loopd.",
       },
       { property: "og:title", content: "Live projects" },
       {
         property: "og:description",
         content:
-          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, and Vigil-MODI.",
+          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, and Loopd.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Live projects" },
       {
         name: "twitter:description",
         content:
-          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, and Vigil-MODI.",
+          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, Rana Manor B&B, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, and Loopd.",
       },
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/projects.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -44,7 +44,7 @@ function Projects() {
     <main>
       <PageHeader
         eyebrow="Live projects"
-        title="Eight public URLs. Nothing else pretends to be live."
+        title="Thirteen public URLs. Nothing else pretends to be live."
         lead="This is the canonical list. Case studies sit on Work. Aksh is labelled in development. Immune Super Intelligence is educational immunology — not clinical decision support."
         ghost="LIVE"
       />

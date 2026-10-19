@@ -16,6 +16,12 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/gnaneshwer-jadav/",
   newsletter: "https://www.linkedin.com/newsletters/build-better-with-ai-7498301036453945345/",
   newsletterTitle: "Build Better with AI",
+  /** Family — not a live product. Canonical sentence lives on /about only. */
+  family: {
+    name: "Trayaksh Singh",
+    label: "Trayaksh",
+    href: "https://trayakshsinghjadav.com/",
+  },
   credentials: "PhD · MBA · Patent holder",
   defaultTitle: "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
   defaultDescription:

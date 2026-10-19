@@ -39,7 +39,7 @@ const pointers = [
   {
     to: "/projects" as const,
     label: "Live projects",
-    line: "Eight public URLs — Fluent, Immune Super Intelligence, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket Intelligence, Vigil-MODI.",
+    line: "Thirteen public URLs — Fluent, Immune Super Intelligence, Aksh, DeliverX, SimulateCareer, Rana Manor, Cricket Intelligence, Vigil-MODI, Nice to be Nice, DeepChat, Zuri Braids, Delivery Intelligence, Loopd.",
   },
   {
     to: "/learn" as const,
@@ -92,7 +92,17 @@ function Home() {
                 className="border border-rule"
               />
               <figcaption className="mt-3 flex items-baseline justify-between text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-                <span>Off duty — family &amp; cricket</span>
+                <span>
+                  Off duty — family &amp; cricket ·{" "}
+                  <a
+                    className="underline-offset-4 hover:underline"
+                    href={site.family.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {site.family.label}
+                  </a>
+                </span>
                 <span>LDN</span>
               </figcaption>
             </figure>

@@ -80,6 +80,56 @@ export const liveProjects = [
       "AI-assisted regulatory operating system for CDSCO and India’s digital health ecosystem (NDHM/ABDM).",
     slug: "vigil-modi",
   },
+  {
+    title: "Nice to be Nice",
+    href: "https://nicetobenice.lovable.app/",
+    kicker: "Helping children in The Gambia learn, grow and thrive",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "A small UK charity based in Kent, working with St. Paul's Nursery & Primary School, Sanyang, The Gambia.",
+    slug: undefined,
+  },
+  {
+    title: "DeepChat",
+    href: "https://deepchat-drj.lovable.app/",
+    kicker: "Your AI Companion",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "DeepChat isn't just another chatbot. It's a trusted friend, mentor, coach, and confidant rolled into one.",
+    slug: undefined,
+  },
+  {
+    title: "Zuri Braids",
+    href: "https://braids-canterbury.lovable.app/",
+    kicker: "African Hair Braiding in Canterbury",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "Authentic African braiding by master stylists — from sleek knotless to regal Fulani. Booked in minutes, worn for months.",
+    slug: undefined,
+  },
+  {
+    title: "Delivery Intelligence",
+    href: "https://chat-project-genius.lovable.app/",
+    kicker: "Project delivery · Related to DeliverX",
+    status: "SHIPPED" as const,
+    statusLabel: "Private beta",
+    blurb:
+      "Chat once. Get a complete project system — scope, stakeholders, timelines, risks, tasks and dashboards.",
+    slug: undefined,
+  },
+  {
+    title: "Loopd",
+    href: "https://loopd-ai.lovable.app/",
+    kicker: "Your Health Journey Simplified",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "Digital health twin and preventive care — transform blood tests and medical reports into clear insights without the medical jargon.",
+    slug: undefined,
+  },
 ] as const;
 
 export type LiveProject = (typeof liveProjects)[number];

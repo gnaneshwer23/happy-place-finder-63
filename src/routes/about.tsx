@@ -62,6 +62,10 @@ function About() {
               science teaching. The through-line is a habit: name the decision, name the constraint, and build the
               smallest thing that would change the answer.
             </p>
+            <p>
+              His son’s portfolio is{" "}
+              <a href={site.family.href} target="_blank" rel="noreferrer">{site.family.name}</a>.
+            </p>
           </Prose>
           <div>
             <p className="eyebrow">Elsewhere</p>

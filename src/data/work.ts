@@ -61,6 +61,8 @@ export type WorkItem = {
   note?: string;
   href?: string;
   github?: string;
+  /** One-line companion live URL (e.g. chat product under the same lane). */
+  related?: { label: string; href: string };
   badges: EvidenceBadge[];
   sections?: CaseBlock[];
   /** Thumbnail / case cover. Optional — the archive layout works without art. */
@@ -415,6 +417,10 @@ export const work: WorkItem[] = [
     outcome:
       "Public product site. No independently verified throughput metric is claimed.",
     href: "https://deliverx.dev/",
+    related: {
+      label: "Delivery Intelligence (chat)",
+      href: "https://chat-project-genius.lovable.app/",
+    },
     badges: [
       { kind: "ROLE", label: "Product" },
       { kind: "EVIDENCE", label: "Live site + local docs" },

@@ -57,6 +57,14 @@ export default function SiteFooter() {
         <span>
           © {new Date().getFullYear()} {site.name}
         </span>
+        <a
+          className="underline-offset-4 hover:underline"
+          href={site.family.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Family · {site.family.label}
+        </a>
         <span>Claims are sourced. Targets are labelled.</span>
       </div>
     </footer>
