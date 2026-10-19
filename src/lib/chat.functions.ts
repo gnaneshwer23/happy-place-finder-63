@@ -62,6 +62,7 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       "Zuri Braids is a live project (https://braids-canterbury.lovable.app/), listed with the other live URLs on /projects. No case study.",
       "Delivery Intelligence (https://chat-project-genius.lovable.app/) is a live Project delivery chat product on /projects, related to DeliverX (also linked from /work/deliverx). Private beta. Distinct from the Delivery Intelligence library case on /work/delivery-intelligence.",
       "Loopd (https://loopd-ai.lovable.app/) is a live preventive-health product with a digital health twin on /projects. No case study.",
+      "StartupSathi (https://startup-sathi.base44.app/) is a live AI-powered guidance platform for Indian founders on /projects. No case study.",
       "GitHub is https://github.com/gnaneshwer23 — code and prototypes, not a live product. Linked from the footer and listed as Code on /projects.",
       "LinkedIn is https://www.linkedin.com/in/gnaneshwer-jadav/ — professional profile, not a live product. Linked from the footer, /about, and /contact. The newsletter Build Better with AI is a different URL.",
       "Trayaksh Singh (https://trayakshsinghjadav.com/) is Gnaneshwer's son's portfolio — family, not a live product of the parent. Linked from the footer and /about; not on /projects.",

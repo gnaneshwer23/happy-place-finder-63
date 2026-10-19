@@ -130,6 +130,16 @@ export const liveProjects = [
       "Digital health twin and preventive care — transform blood tests and medical reports into clear insights without the medical jargon.",
     slug: undefined,
   },
+  {
+    title: "StartupSathi",
+    href: "https://startup-sathi.base44.app/",
+    kicker: "Smart AI-powered guidance for Indian founders",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "Helps entrepreneurs in India navigate their startup journey — matching government and funding opportunities to each company's needs.",
+    slug: undefined,
+  },
 ] as const;
 
 export type LiveProject = (typeof liveProjects)[number];
