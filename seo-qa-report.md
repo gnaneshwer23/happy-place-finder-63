@@ -1,6 +1,6 @@
 # SEO QA report
 
-- Generated: 2026-10-19T12:21:27.613Z
+- Generated: 2026-10-19T12:45:00.088Z
 - Mode: static source scan
 - Pages checked: 23
 - Pages with issues: 0

@@ -52,8 +52,10 @@ export default function ChatDock() {
       const res = await chat({
         data: { sessionId, messages: next.filter((m) => m.content).slice(-12) },
       });
-      setMessages((prev) => [...prev, { role: "assistant", content: res.reply }]);
-      if (/\/book|consult|advisory|hire|hiring|work with/i.test(trimmed + res.reply)) {
+      const reply = res.reply?.trim();
+      if (!reply) throw new Error("empty chat reply");
+      setMessages((prev) => [...prev, { role: "assistant", content: reply }]);
+      if (/\/book|consult|advisory|hire|hiring|work with/i.test(trimmed + reply)) {
         setShowLead(true);
       }
     } catch {

@@ -6,22 +6,24 @@ import LiveProjectsList from "@/components/site/LiveProjectsList";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer" },
+      { title: "Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer, Rana Manor" },
       {
         name: "description",
         content:
-          "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, and SimulateCareer.",
+          "The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, SimulateCareer, and Rana Manor B&B.",
       },
       { property: "og:title", content: "Live projects" },
       {
         property: "og:description",
-        content: "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, and SimulateCareer.",
+        content:
+          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, and Rana Manor B&B.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Live projects" },
       {
         name: "twitter:description",
-        content: "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, and SimulateCareer.",
+        content:
+          "Fluent Institute, Immune Super Intelligence, Aksh Health, DeliverX, SimulateCareer, and Rana Manor B&B.",
       },
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/projects.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -42,7 +44,7 @@ function Projects() {
     <main>
       <PageHeader
         eyebrow="Live projects"
-        title="Five public URLs. Nothing else pretends to be live."
+        title="Six public URLs. Nothing else pretends to be live."
         lead="This is the canonical list. Case studies sit on Work. Aksh is labelled in development. Immune Super Intelligence is educational immunology — not clinical decision support."
         ghost="LIVE"
       />

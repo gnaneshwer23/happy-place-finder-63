@@ -19,9 +19,7 @@ function resolveChatClient() {
     process.env["AI_GATEWAY_API_KEY"] ||
     process.env["OPENAI_API_KEY"] ||
     process.env["VERCEL_OIDC_TOKEN"];
-  if (!apiKey) {
-    throw new Error("AI_GATEWAY_API_KEY or OPENAI_API_KEY is not configured");
-  }
+  if (!apiKey) return null;
 
   const baseUrl = (process.env["OPENAI_BASE_URL"] || DEFAULT_CHAT_BASE_URL).replace(/\/$/, "");
   return {
@@ -34,10 +32,16 @@ function resolveChatClient() {
 export const sendChatMessage = createServerFn({ method: "POST" })
   .inputValidator((data) => chatSchema.parse(data))
   .handler(async ({ data }) => {
-    const { apiKey, url, model } = resolveChatClient();
+    const client = resolveChatClient();
+    if (!client) {
+      return {
+        reply:
+          "The assistant is not configured on this deployment yet. Email gnaneshwer.jadav@gmail.com and he'll reply directly.",
+      };
+    }
+    const { apiKey, url, model } = client;
 
     const { buildSiteContext } = await import("./site-context.server");
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     const systemPrompt = [
       "You are the site assistant for Dr Gnaneshwer Jadav's personal site. You speak as a helpful guide to his work — never as him in the first person.",
@@ -48,6 +52,7 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       "Fluent Institute is a live project (https://fluent.institute/), listed with the other live URLs on /projects.",
       "Immune Super Intelligence is a live educational immunology + AI knowledge graph (https://www.immune-super-intelligence.co.uk/), listed on /projects. Educational beta, not clinical decision support. It is not a Work case study.",
       "SimulateCareer is a live project (https://simulator-career.lovable.app/), listed with the other live URLs on /projects. No case study.",
+      "Rana Manor B&B is a live project (https://rana-manor.base44.app/), listed with the other live URLs on /projects. No case study.",
       "GitHub is https://github.com/gnaneshwer23 — code and prototypes, not a live product. Linked from the footer and listed as Code on /projects.",
       "When the visitor shows hiring, collaboration, advisory or project intent, warmly suggest booking a 30-minute consult at /book and offer to take their name and email so he can follow up.",
       "Never invent metrics, clients, dates or claims.",
@@ -87,12 +92,18 @@ export const sendChatMessage = createServerFn({ method: "POST" })
       "I didn't catch that — could you rephrase?";
 
     const lastUser = [...data.messages].reverse().find((m) => m.role === "user");
-    await supabaseAdmin.from("chat_messages").insert(
-      [
-        lastUser ? { session_id: data.sessionId, role: "user", content: lastUser.content } : null,
-        { session_id: data.sessionId, role: "assistant", content: reply },
-      ].filter(Boolean) as { session_id: string; role: string; content: string }[],
-    );
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.from("chat_messages").insert(
+        [
+          lastUser ? { session_id: data.sessionId, role: "user", content: lastUser.content } : null,
+          { session_id: data.sessionId, role: "assistant", content: reply },
+        ].filter(Boolean) as { session_id: string; role: string; content: string }[],
+      );
+      if (error) console.error("Chat persistence skipped:", error.message);
+    } catch (err) {
+      console.error("Chat persistence skipped:", err);
+    }
 
     return { reply };
   });

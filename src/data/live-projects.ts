@@ -50,6 +50,16 @@ export const liveProjects = [
     blurb: "Become the Product Manager who can turn ideas into products, businesses and outcomes.",
     slug: undefined,
   },
+  {
+    title: "Rana Manor B&B",
+    href: "https://rana-manor.base44.app/",
+    kicker: "Mountain View Homestay in Almora, Uttarakhand",
+    status: "SHIPPED" as const,
+    statusLabel: "Live",
+    blurb:
+      "Private en-suite rooms, beautiful mountain views and the warmth of a home in the heart of Kumaon.",
+    slug: undefined,
+  },
 ] as const;
 
 export type LiveProject = (typeof liveProjects)[number];
