@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const ctaClass =
-  "cta rounded-none shadow-none h-11 min-h-11 text-[13px] font-medium";
+  "cta rounded-[var(--radius)] shadow-none h-11 min-h-11 text-[13px] font-medium";
 
 type Variant = "solid" | "outline" | "gold";
 

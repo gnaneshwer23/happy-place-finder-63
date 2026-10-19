@@ -61,7 +61,7 @@ export function PageHeader({
   credentials?: string;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-rule">
+    <header className="paper-grid relative overflow-hidden border-b border-rule">
       {ghost ? (
         <span
           aria-hidden

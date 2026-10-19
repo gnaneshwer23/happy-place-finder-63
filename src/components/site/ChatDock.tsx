@@ -88,13 +88,13 @@ export default function ChatDock() {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="fixed bottom-5 right-5 z-30 inline-flex h-11 items-center border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_hsl(var(--foreground)/0.12)] transition-colors hover:bg-foreground hover:text-background"
+        className="fixed bottom-5 right-5 z-30 inline-flex h-11 min-h-11 items-center rounded-[var(--radius)] border border-foreground bg-background px-5 text-[12px] font-medium uppercase tracking-[0.14em] shadow-[4px_4px_0_0_color-mix(in_oklab,var(--foreground)_12%,transparent)] transition-colors hover:bg-foreground hover:text-background"
       >
         {open ? "Close" : "Ask Gnaneshwer"}
       </button>
 
       {open ? (
-        <div className="fixed bottom-20 right-5 z-30 flex max-h-[70vh] w-[min(24rem,calc(100vw-2.5rem))] flex-col border border-rule bg-background shadow-xl">
+        <div className="fixed bottom-20 right-5 z-30 flex max-h-[70vh] w-[min(24rem,calc(100vw-2.5rem))] flex-col rounded-[var(--radius)] border border-rule bg-background shadow-[0_18px_40px_-24px_color-mix(in_oklab,var(--foreground)_45%,transparent)]">
           <div className="border-b border-rule px-4 py-3">
             <p className="eyebrow">Ask Gnaneshwer</p>
             <p className="mt-1 text-[13px] text-muted-foreground">
@@ -124,7 +124,7 @@ export default function ChatDock() {
                     key={o}
                     type="button"
                     onClick={() => ask(o)}
-                    className="border border-rule px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+                    className="min-h-11 rounded-[var(--radius)] border border-rule px-3 py-2 text-[12px] text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
                   >
                     {o}
                   </button>
@@ -155,7 +155,7 @@ export default function ChatDock() {
                       value={leadName}
                       onChange={(e) => setLeadName(e.target.value)}
                       placeholder="Name"
-                      className="w-full border border-rule bg-transparent px-3 py-2 text-[14px] outline-none focus:border-foreground"
+                      className="h-11 min-h-11 w-full rounded-[var(--radius)] border border-rule bg-transparent px-3 py-2 text-[14px] outline-none focus:border-foreground"
                     />
                     <input
                       value={leadEmail}
@@ -163,12 +163,12 @@ export default function ChatDock() {
                       type="email"
                       required
                       placeholder="Email"
-                      className="w-full border border-rule bg-transparent px-3 py-2 text-[14px] outline-none focus:border-foreground"
+                      className="h-11 min-h-11 w-full rounded-[var(--radius)] border border-rule bg-transparent px-3 py-2 text-[14px] outline-none focus:border-foreground"
                     />
                     {leadError ? <p className="text-[12px] text-destructive">{leadError}</p> : null}
                     <button
                       type="submit"
-                      className="h-9 w-full bg-foreground text-[12px] font-medium uppercase tracking-[0.12em] text-background"
+                      className="h-11 min-h-11 w-full rounded-[var(--radius)] bg-foreground text-[12px] font-medium uppercase tracking-[0.12em] text-background"
                     >
                       Send details
                     </button>
@@ -195,7 +195,7 @@ export default function ChatDock() {
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="text-[12px] font-medium uppercase tracking-[0.12em] disabled:opacity-40"
+              className="inline-flex h-11 min-w-11 items-center text-[12px] font-medium uppercase tracking-[0.12em] disabled:opacity-40"
             >
               Send
             </button>

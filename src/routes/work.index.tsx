@@ -73,7 +73,7 @@ function WorkRow({
         params={{ slug: item.slug }}
         className="grid gap-5 px-2 py-10 md:grid-cols-[5rem_minmax(0,1.1fr)_minmax(0,1.2fr)_11rem] md:gap-10"
       >
-        <span className="font-heading text-[13px] tracking-[0.14em] text-gold">{item.number}</span>
+        <span className="index-num">{item.number}</span>
         <span>
           <span className="row-title block t-h2">{item.title}</span>
           <span className="mt-2 flex flex-wrap items-center gap-2 t-caption">
@@ -131,10 +131,10 @@ function WorkIndex() {
             key={d}
             type="button"
             onClick={() => setFilter(d)}
-            className={`h-11 min-w-11 border px-4 text-[12px] uppercase tracking-[0.12em] transition-colors ${
+            className={`h-11 min-w-11 rounded-[var(--radius)] border px-4 text-[12px] uppercase tracking-[0.12em] transition-colors ${
               filter === d
                 ? "border-foreground bg-foreground text-background"
-                : "border-rule text-muted-foreground hover:text-foreground"
+                : "border-rule text-muted-foreground hover:border-foreground hover:text-foreground"
             }`}
           >
             {d}

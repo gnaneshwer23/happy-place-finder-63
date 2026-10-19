@@ -95,7 +95,7 @@ function WorkCase() {
 
   return (
     <main>
-      <header className="relative overflow-hidden border-b border-rule">
+      <header className="paper-grid relative overflow-hidden border-b border-rule">
         <span aria-hidden className="ghost-word absolute inset-x-0 top-[46%] text-center text-[19vw]">
           CASE
         </span>

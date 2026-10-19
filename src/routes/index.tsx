@@ -60,7 +60,8 @@ function Home() {
 
   return (
     <main>
-      <section className="relative overflow-hidden border-b border-rule">
+      <section className="paper-grid relative overflow-hidden border-b border-rule">
+        <div aria-hidden className="hero-wash" />
         <div className="wrap relative pb-16 pt-10 md:pb-24 md:pt-14">
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
             <span>{site.location}</span>
@@ -122,12 +123,13 @@ function Home() {
       <section className="wrap py-16 md:py-20">
         <p className="eyebrow">Three doors</p>
         <ul className="mt-8 grid gap-px md:grid-cols-3">
-          {pointers.map((item) => (
+          {pointers.map((item, i) => (
             <li key={item.to} className="border-t border-rule py-8 md:pr-8">
               <Link to={item.to} className="group block">
-                <h2 className="t-h3 group-hover:underline group-hover:underline-offset-4">{item.label}</h2>
+                <p className="index-num">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="mt-3 t-h3 group-hover:underline group-hover:underline-offset-4">{item.label}</h2>
                 <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">{item.line}</p>
-                <span className="mt-4 block text-[12px] uppercase tracking-[0.14em] text-gold">Open →</span>
+                <span className="mt-4 block text-[12px] uppercase tracking-[0.14em] text-gold-ink">Open →</span>
               </Link>
             </li>
           ))}
@@ -137,7 +139,7 @@ function Home() {
       <section className="border-t border-rule">
         <div className="wrap py-16 md:py-20">
           <p className="eyebrow">A line from Think</p>
-          <blockquote className="mt-6 max-w-[40ch] font-heading text-[clamp(1.6rem,3.4vw,2.6rem)] font-medium leading-[1.15] tracking-[-0.04em]">
+          <blockquote className="t-quote mt-6 max-w-[40ch]">
             “When building is cheap, the decision is the product.”
           </blockquote>
           <p className="mt-6 text-[15px] text-muted-foreground">

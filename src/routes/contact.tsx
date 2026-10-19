@@ -68,9 +68,12 @@ function Contact() {
           <div>
             <p className="eyebrow">How to start</p>
             <dl className="mt-5 space-y-5">
-              {contactPathways.map((a) => (
+              {contactPathways.map((a, i) => (
                 <div key={a.label} className="border-t border-rule pt-4">
-                  <dt className="font-heading text-[13px] uppercase tracking-[0.14em]">{a.label}</dt>
+                  <dt className="flex items-baseline gap-3">
+                    <span className="index-num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-heading text-[13px] uppercase tracking-[0.14em]">{a.label}</span>
+                  </dt>
                   <dd className="mt-2 text-[15px] leading-[1.7] text-muted-foreground">{a.line}</dd>
                   <dd className="mt-2">
                     <Link to={a.to} className="text-sm underline underline-offset-4">

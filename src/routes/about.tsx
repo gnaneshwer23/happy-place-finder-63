@@ -93,7 +93,7 @@ function About() {
               key={entry.year + entry.title}
               className="grid gap-3 border-t border-rule py-7 md:grid-cols-[8rem_10rem_minmax(0,1fr)] md:gap-10"
             >
-              <span className="font-heading text-[13px] tracking-[0.14em] text-gold">{entry.year}</span>
+              <span className="index-num">{entry.year}</span>
               <span>
                 <span className="block font-heading text-base font-medium tracking-[-0.03em]">{entry.title}</span>
                 <span className="mt-1 block text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -115,7 +115,7 @@ function About() {
             <Link
               key={item.to}
               to={item.to}
-              className="border-t border-rule py-6 font-heading text-lg tracking-[-0.03em] transition-colors hover:text-gold"
+              className="border-t border-rule py-6 font-heading text-lg tracking-[-0.03em] transition-colors hover:text-gold-ink"
             >
               {item.label} →
             </Link>

@@ -9,7 +9,7 @@ export default function LiveProjectsList() {
       {liveProjects.map((item, i) => (
         <li key={item.href} className="border-b border-rule py-10 md:py-12">
           <div className="grid gap-6 md:grid-cols-[4.5rem_minmax(0,1.15fr)_minmax(0,1.1fr)] md:gap-10">
-            <p className="font-heading text-[13px] tracking-[0.14em] text-gold">
+            <p className="index-num">
               {String(i + 1).padStart(2, "0")}
             </p>
             <div>

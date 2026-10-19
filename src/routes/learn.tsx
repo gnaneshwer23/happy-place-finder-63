@@ -54,7 +54,7 @@ function Learn() {
         <ol className="grid grid-cols-2 gap-px md:grid-cols-4">
           {learn.loop.map((step, i) => (
             <li key={step.id} className="border-t border-rule py-8 md:pr-6">
-              <p className="font-heading text-[11px] uppercase tracking-[0.18em] text-gold">
+              <p className="index-num">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <p className="mt-2 font-heading text-xl tracking-[-0.03em]">{step.label}</p>

@@ -63,7 +63,7 @@ function Frameworks() {
         <ol>
           {beats.map((beat, i) => (
             <li key={beat.label} className="grid gap-4 border-t border-rule py-10 md:grid-cols-[6rem_minmax(0,1fr)] md:gap-12">
-              <span className="font-heading text-[13px] tracking-[0.14em] text-gold">
+              <span className="index-num">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span>

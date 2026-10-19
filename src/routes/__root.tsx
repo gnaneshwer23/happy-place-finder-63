@@ -20,20 +20,22 @@ import Cta from "@/components/site/Cta";
 function NotFoundComponent() {
   return (
     <main>
-      <div className="wrap py-20 md:py-28">
-        <p className="eyebrow">404</p>
-        <h1 className="mt-5 max-w-[14ch] t-h1">This page is not on the site.</h1>
-        <p className="mt-6 max-w-[42ch] t-lead text-muted-foreground">
-          The URL may have moved, or it never existed here. Try Work, Live projects, or Books.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Cta to="/work">Work</Cta>
-          <Cta to="/projects" variant="outline">
-            Live projects
-          </Cta>
-          <Cta to="/books" variant="outline">
-            Books
-          </Cta>
+      <div className="paper-grid border-b border-rule">
+        <div className="wrap py-20 md:py-28">
+          <p className="index-num">404</p>
+          <h1 className="mt-5 max-w-[14ch] t-h1">This page is not on the site.</h1>
+          <p className="mt-6 max-w-[42ch] t-lead text-muted-foreground">
+            The URL may have moved, or it never existed here. Try Work, Live projects, or Books.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Cta to="/work">Work</Cta>
+            <Cta to="/projects" variant="outline">
+              Live projects
+            </Cta>
+            <Cta to="/books" variant="outline">
+              Books
+            </Cta>
+          </div>
         </div>
       </div>
     </main>
@@ -49,7 +51,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   return (
     <main>
-      <div className="wrap py-20 md:py-28">
+      <div className="paper-grid border-b border-rule">
+        <div className="wrap py-20 md:py-28">
         <p className="eyebrow">Error</p>
         <h1 className="mt-5 t-h2">This page did not load.</h1>
         <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.7] text-muted-foreground">
@@ -69,6 +72,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           <Cta to="/work" variant="outline">
             Work
           </Cta>
+        </div>
         </div>
       </div>
     </main>
@@ -103,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap",
       },
     ],
   }),

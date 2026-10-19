@@ -39,9 +39,10 @@ function Now() {
       />
       <Section>
         <div className="grid gap-px md:grid-cols-2">
-          {now.map((block) => (
+          {now.map((block, i) => (
             <div key={block.label} className="border-t border-rule py-9 md:pr-12">
-              <h2 className="font-heading text-base uppercase tracking-[0.12em]">{block.label}</h2>
+              <p className="index-num">{String(i + 1).padStart(2, "0")}</p>
+              <h2 className="mt-2 font-heading text-base uppercase tracking-[0.12em]">{block.label}</h2>
               <ul className="mt-4 space-y-3 text-[15px] leading-[1.75] text-muted-foreground">
                 {block.items.map((item) => (
                   <li key={item}>{item}</li>

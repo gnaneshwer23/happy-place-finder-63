@@ -49,15 +49,15 @@ function BookPage() {
             </h2>
             <ul className="space-y-4 text-[15px] leading-[1.7] text-muted-foreground">
               <li className="flex gap-3">
-                <span className="text-gold">1.</span>
+                <span className="index-num">01</span>
                 <span>Choose a 30-minute weekday slot in London time.</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-gold">2.</span>
+                <span className="index-num">02</span>
                 <span>Add your name, email, and the decision or constraint you want to work through.</span>
               </li>
               <li className="flex gap-3">
-                <span className="text-gold">3.</span>
+                <span className="index-num">03</span>
                 <span>You’ll receive a calendar invite with a Google Meet link straight away.</span>
               </li>
             </ul>
@@ -71,7 +71,7 @@ function BookPage() {
             </p>
           </div>
 
-          <div className="flex flex-col justify-center border border-rule bg-secondary/30 p-6 sm:p-10">
+          <div className="flex flex-col justify-center rounded-[var(--radius)] border border-rule bg-wash/35 p-6 sm:p-10">
             <p className="eyebrow">Google Calendar</p>
             <h3 className="mt-3 t-h3">Pick your slot</h3>
             <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">

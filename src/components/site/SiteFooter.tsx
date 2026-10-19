@@ -8,6 +8,7 @@ export default function SiteFooter() {
     <footer className="mt-24 border-t border-rule">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div>
+          <div className="gold-rule mb-6" />
           <p className="font-heading text-lg tracking-[-0.03em]">{site.name}</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
             {site.location} · {site.credentials}

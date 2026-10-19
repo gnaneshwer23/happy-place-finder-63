@@ -40,7 +40,7 @@ function ThinkIndex() {
       />
       <ol className="wrap py-6">
         {thinking.map((piece) => (
-          <li key={piece.slug} className="border-b border-rule py-10">
+          <li key={piece.slug} className="border-b border-rule py-10 row-hover">
             <Link
               to="/think/$slug"
               params={{ slug: piece.slug }}
