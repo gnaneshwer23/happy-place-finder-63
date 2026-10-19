@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { books } from "@/data/books";
+import { createFileRoute } from "@tanstack/react-router";
+import { books, catalogue, featuredBook, shelf, type BookEntry } from "@/data/books";
 import { PageHeader, Section } from "@/components/site/Page";
 import WaitlistNote from "@/components/site/WaitlistNote";
 import { Badge } from "@/components/ui/badge";
@@ -7,22 +7,22 @@ import { Badge } from "@/components/ui/badge";
 export const Route = createFileRoute("/books")({
   head: () => ({
     meta: [
-      { title: "Books — Product Book 2026, coming soon" },
+      { title: "Books — ten titles, storefronts coming soon" },
       {
         name: "description",
         content:
-          "Build Before You Scale and the Product Book 2026 manuscripts. Buy links go live when a URL is published — none invented here.",
+          "Build Before You Scale and nine further titles from the 2026 shelf. Buy links stay empty until a real storefront URL is published.",
       },
-      { property: "og:title", content: "Books — Product Book 2026, coming soon" },
+      { property: "og:title", content: "Books — ten titles, storefronts coming soon" },
       {
         property: "og:description",
-        content: "Manuscripts exist. Storefronts do not. Coming soon — no Amazon or Gumroad URLs.",
+        content: "A catalogue, not a shop. Manuscripts exist. Storefronts do not.",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Books — Product Book 2026, coming soon" },
+      { name: "twitter:title", content: "Books — ten titles, storefronts coming soon" },
       {
         name: "twitter:description",
-        content: "Manuscripts exist. Storefronts do not. Coming soon — no Amazon or Gumroad URLs.",
+        content: "A catalogue, not a shop. Manuscripts exist. Storefronts do not.",
       },
       { property: "og:image", content: "https://gnaneshwerjadav.com/og/books.jpg" },
       { property: "og:image:width", content: "1200" },
@@ -38,6 +38,23 @@ export const Route = createFileRoute("/books")({
   component: Books,
 });
 
+function Status({ forthcoming }: { forthcoming: boolean }) {
+  return (
+    <Badge variant="outline" className="rounded-none border-gold/60 uppercase tracking-[0.14em]">
+      {forthcoming ? "Forthcoming" : books.statusLabel}
+    </Badge>
+  );
+}
+
+function BookMeta({ book, index }: { book: BookEntry; index: number }) {
+  return (
+    <p className="eyebrow">
+      {String(index + 1).padStart(2, "0")}
+      {book.forthcoming ? " · Forthcoming" : ""}
+    </p>
+  );
+}
+
 function Books() {
   return (
     <main>
@@ -47,35 +64,58 @@ function Books() {
         lead={books.lead}
         ghost="BOOKS"
         aside={
-          <Badge variant="outline" className="mt-6 rounded-none border-gold/60 uppercase tracking-[0.14em]">
-            {books.statusLabel}
-          </Badge>
+          <p className="mt-6 text-[14px] leading-[1.7] text-muted-foreground">
+            {catalogue.length} titles on the shelf. Consults live on a different path — Let’s Build.
+          </p>
         }
       />
 
-      <Section title="On the desk" kicker="Working title">
-        <article className="grid gap-8 border-t border-rule py-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16">
+      <Section title={featuredBook.title} kicker="Featured">
+        <article
+          id={featuredBook.slug}
+          className="scroll-mt-28 grid gap-8 border-t border-rule py-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] md:gap-16"
+        >
           <div>
-            <p className="eyebrow">Hero manuscript</p>
-            <h2 className="mt-3 t-h2">{books.hero.title}</h2>
-            <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">{books.hero.dek}</p>
+            <BookMeta book={featuredBook} index={0} />
+            <p className="mt-3 text-[15px] text-muted-foreground">{featuredBook.subtitle}</p>
+            <p className="mt-4 max-w-[52ch] text-[1.0625rem] leading-[1.7] text-muted-foreground">
+              {featuredBook.dek}
+            </p>
           </div>
-          <p className="self-end text-[14px] leading-[1.7] text-muted-foreground">{books.hero.note}</p>
+          <div className="flex flex-col justify-end gap-4">
+            <Status forthcoming={featuredBook.forthcoming} />
+            <p className="text-[14px] leading-[1.7] text-muted-foreground">{books.hero.note}</p>
+            <p className="text-[13px] text-muted-foreground">{books.buyLabel}</p>
+          </div>
         </article>
-        <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.7] text-muted-foreground">{books.shelfNote}</p>
+      </Section>
+
+      <Section title="The rest of the shelf" kicker={`${shelf.length} further titles`}>
+        <ol className="divide-y divide-rule border-y border-rule">
+          {shelf.map((book, i) => (
+            <li
+              key={book.slug}
+              id={book.slug}
+              className="grid scroll-mt-28 gap-4 py-9 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] md:items-start md:gap-12"
+            >
+              <div className="min-w-0">
+                <BookMeta book={book} index={i + 1} />
+                <h3 className="mt-2 t-h3">{book.title}</h3>
+                <p className="mt-1.5 text-[13px] text-muted-foreground">{book.subtitle}</p>
+                <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-muted-foreground">{book.dek}</p>
+              </div>
+              <div className="flex flex-col gap-2 md:items-end md:text-right">
+                <Status forthcoming={book.forthcoming} />
+                <p className="text-[13px] text-muted-foreground">{books.buyLabel}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </Section>
 
       <Section>
         <WaitlistNote subject={books.waitlistSubject}>
-          Ask to be told when a storefront URL exists. Until then, the argument is already in{" "}
-          <Link to="/think" className="text-foreground underline underline-offset-4">
-            Think
-          </Link>{" "}
-          and the operating sequence is on{" "}
-          <Link to="/frameworks" className="text-foreground underline underline-offset-4">
-            Frameworks
-          </Link>
-          .
+          Ask to be told when a storefront URL exists. Until then this page is a catalogue, not a shop.
         </WaitlistNote>
       </Section>
     </main>

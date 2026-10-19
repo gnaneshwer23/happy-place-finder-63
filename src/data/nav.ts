@@ -3,6 +3,7 @@ export const primaryNav = [
   { to: "/projects", label: "Live" },
   { to: "/think", label: "Think" },
   { to: "/learn", label: "Learn" },
+  { to: "/books", label: "Books" },
   { to: "/about", label: "About" },
 ] as const;
 

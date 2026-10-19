@@ -82,7 +82,7 @@
   --secondary: oklch(0.94 0.012 88);
   --secondary-foreground: oklch(0.22 0.045 255);
   --muted: oklch(0.94 0.012 88);
-  --muted-foreground: oklch(0.46 0.02 255);
+  --muted-foreground: oklch(0.38 0.025 255);
   --accent: oklch(0.72 0.12 82);
   --accent-foreground: oklch(0.22 0.045 255);
   --destructive: oklch(0.48 0.16 25);
@@ -182,6 +182,9 @@
   width: 100%;
   max-width: 76rem;
   padding-inline: 1.5rem;
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
 }
 
 @utility gold-rule {

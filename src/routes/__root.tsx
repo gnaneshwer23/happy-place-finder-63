@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
+  type ErrorComponentProps,
   useRouter,
   HeadContent,
   Scripts,
@@ -11,33 +11,36 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { site } from "@/data/site";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import ChatDock from "@/components/site/ChatDock";
+import Cta from "@/components/site/Cta";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <main>
+      <div className="wrap py-20 md:py-28">
+        <p className="eyebrow">404</p>
+        <h1 className="mt-5 max-w-[14ch] t-h1">This page is not on the site.</h1>
+        <p className="mt-6 max-w-[42ch] t-lead text-muted-foreground">
+          The URL may have moved, or it never existed here. Try Work, Live projects, or Books.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Cta to="/work">Work</Cta>
+          <Cta to="/projects" variant="outline">
+            Live projects
+          </Cta>
+          <Cta to="/books" variant="outline">
+            Books
+          </Cta>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -45,33 +48,30 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+    <main>
+      <div className="wrap py-20 md:py-28">
+        <p className="eyebrow">Error</p>
+        <h1 className="mt-5 t-h2">This page did not load.</h1>
+        <p className="mt-6 max-w-[42ch] text-[15px] leading-[1.7] text-muted-foreground">
+          Something went wrong on our end. Try again, or go back to Work.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-10 flex flex-wrap gap-3">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="cta h-11 border border-foreground bg-foreground px-5 text-background"
           >
             Try again
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+          <Cta to="/work" variant="outline">
+            Work
+          </Cta>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -80,11 +80,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Gnaneshwer Jadav — AI Product & Programme Leader" },
+      { title: site.defaultTitle },
       {
         name: "description",
-        content:
-          "AI Product & Programme Leader building regulated, human-governed AI products across HealthTech and EdTech. London.",
+        content: site.defaultDescription,
       },
       { name: "author", content: "Dr Gnaneshwer Jadav" },
       { name: "google-site-verification", content: "sUs1MkJHX-QCnuSez_h7Jxu9K4TI7308Sb7hB9tQi2M" },

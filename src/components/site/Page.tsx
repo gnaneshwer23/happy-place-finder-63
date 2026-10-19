@@ -92,9 +92,8 @@ export function PageHeader({
             </div>
           </Reveal>
 
-          <div className="mt-12 flex items-center justify-between border-t border-rule pt-4 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            <span>Scroll down ↓</span>
-            <span>2026</span>
+          <div className="mt-12 border-t border-rule pt-4">
+            <div className="gold-rule" />
           </div>
         </div>
       </div>

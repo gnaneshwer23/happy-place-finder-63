@@ -19,7 +19,7 @@ export default function SiteHeader() {
           <span className="truncate">{site.navName}</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label="Primary" className="hidden items-center gap-4 lg:flex xl:gap-6">
           {primaryNav.map((item) => (
             <Link
               key={item.to}

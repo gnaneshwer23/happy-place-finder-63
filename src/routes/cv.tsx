@@ -108,7 +108,7 @@ function Cv() {
 
       <Section title="Provenance">
         <p className="max-w-[70ch] text-[15px] leading-[1.75] text-muted-foreground">{resume.provenance}</p>
-        <ul className="mt-6 max-w-[70ch] space-y-3 text-[14px] leading-[1.7] text-muted-foreground/85">
+        <ul className="mt-6 max-w-[70ch] space-y-3 text-[14px] leading-[1.7] text-muted-foreground">
           {resume.notes.map((note) => (
             <li key={note} className="border-t border-rule pt-3">
               {note}

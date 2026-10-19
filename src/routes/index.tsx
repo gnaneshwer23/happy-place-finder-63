@@ -37,24 +37,26 @@ export const Route = createFileRoute("/")({
 
 const pointers = [
   {
-    to: "/work" as const,
-    label: "Work",
-    line: "Case studies — problem, approach, system, outcome. Not a second live-URL list.",
-  },
-  {
     to: "/projects" as const,
     label: "Live projects",
-    line: "See live projects → the only full URL list. Not a second grid.",
+    line: "Five public URLs — Fluent, Immune Super Intelligence, Aksh, DeliverX, SimulateCareer.",
   },
   {
     to: "/learn" as const,
     label: "Learn",
-    line: "A course is coming. Waitlist only — no fake syllabus, price, or start date.",
+    line: "A course is coming. Waitlist only — no syllabus, price, or start date.",
+  },
+  {
+    to: "/books" as const,
+    label: "Books",
+    line: "Ten titles on the shelf. Buy links when a storefront URL exists.",
   },
 ];
 
 function Home() {
   const quote = thinking.find((p) => p.slug === "decide-then-build") ?? thinking[0];
+  const quoteTitle = quote?.title ?? "When building is cheap, the decision is the product.";
+  const quoteSlug = quote?.slug ?? "decide-then-build";
 
   return (
     <main>
@@ -70,13 +72,9 @@ function Home() {
               <p className="eyebrow">Dr. Gnaneshwer Jadav</p>
               <h1 className="mt-5 max-w-[18ch] t-h1">{site.hero}</h1>
               <p className="mt-6 max-w-xl t-lead text-muted-foreground">{site.tagline}</p>
-              <p className="mt-4 max-w-xl text-[15px] leading-[1.7] text-muted-foreground">{site.supporting}</p>
 
               <div className="mt-10 flex flex-wrap gap-3">
                 <Cta to="/work">Work</Cta>
-                <Cta to="/projects" variant="outline">
-                  Live projects
-                </Cta>
                 <Cta to="/book" variant="gold">
                   Let’s Build
                 </Cta>
@@ -143,8 +141,8 @@ function Home() {
             “When building is cheap, the decision is the product.”
           </blockquote>
           <p className="mt-6 text-[15px] text-muted-foreground">
-            {quote.title} —{" "}
-            <Link to="/think/$slug" params={{ slug: quote.slug }} className="underline underline-offset-4">
+            {quoteTitle} —{" "}
+            <Link to="/think/$slug" params={{ slug: quoteSlug }} className="underline underline-offset-4">
               read the note
             </Link>
           </p>

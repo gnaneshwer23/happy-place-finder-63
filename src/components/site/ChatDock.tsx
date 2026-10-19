@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
 import { site } from "@/data/site";
@@ -19,8 +18,7 @@ export default function ChatDock() {
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
-      content:
-        "Ask me anything about Gnaneshwer's work — products, method, research, or how to work with him.",
+      content: "Ask about the work, the books, or how to start. I answer from this site — FACT vs CONCEPT.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -98,7 +96,7 @@ export default function ChatDock() {
           <div className="border-b border-rule px-4 py-3">
             <p className="eyebrow">Ask Gnaneshwer</p>
             <p className="mt-1 text-[13px] text-muted-foreground">
-              Grounded in this site. Not Gnaneshwer himself.
+              FACT vs CONCEPT. Grounded in this site — not Gnaneshwer himself.
             </p>
           </div>
 

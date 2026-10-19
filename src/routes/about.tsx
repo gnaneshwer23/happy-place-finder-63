@@ -102,7 +102,7 @@ function About() {
               </span>
               <span className="text-[15px] leading-[1.7] text-muted-foreground">
                 {entry.body}
-                <span className="mt-1 block text-[13px] text-muted-foreground/80">{entry.place}</span>
+                <span className="mt-1 block text-[13px] text-muted-foreground">{entry.place}</span>
               </span>
             </li>
           ))}

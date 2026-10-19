@@ -1,6 +1,6 @@
 import { site, audiences, focusAreas, journey } from "@/data/site";
 import { learn } from "@/data/learn";
-import { books } from "@/data/books";
+import { books, catalogue } from "@/data/books";
 import { flagships, work } from "@/data/work";
 import { liveProjects } from "@/data/live-projects";
 import { thinking } from "@/data/thinking";
@@ -95,9 +95,12 @@ export function buildSiteContext(): string {
     "LEARN (/learn) — FUTURE, waitlist only, no price or syllabus:",
     learn.lead,
     "",
-    "BOOKS (/books) — coming soon, no Amazon/Gumroad:",
-    `${books.hero.title}: ${books.hero.dek} ${books.hero.note}`,
+    "BOOKS (/books) — catalogue of ten titles, buy links coming soon, no Amazon/Gumroad:",
+    catalogue
+      .map((book, i) => `${i + 1}) ${book.title} — ${book.subtitle}. ${book.dek}${book.forthcoming ? " FORTHCOMING." : ""}`)
+      .join("\n"),
+    `Featured: ${books.hero.title}. Book 10 is an untitled forthcoming placeholder. /book is the Let’s Build consult, not a book page.`,
     "",
-    "SITE MAP: / (home — positioning + journey in brief), /work (case studies), /work/$slug, /projects (ONLY full live URL list), /think, /think/$slug, /learn (waitlist), /books (coming soon), /systems, /how-i-build, /lab, /about (dated arc), /experience, /education, /skills, /research, /patent, /now, /frameworks, /cv, /contact, /book (Let’s Build consult).",
+    "SITE MAP: / (home — positioning + journey in brief), /work (case studies), /work/$slug, /projects (ONLY full live URL list), /think, /think/$slug, /learn (waitlist), /books (catalogue), /systems, /how-i-build, /lab, /about (dated arc), /experience, /education, /skills, /research, /patent, /now, /frameworks, /cv, /contact, /book (Let’s Build consult).",
   ].join("\n");
 }

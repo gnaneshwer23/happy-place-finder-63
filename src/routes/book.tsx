@@ -85,16 +85,16 @@ function BookPage() {
                 Browse the work
               </Cta>
             </div>
-            <p className="mt-6 text-[13px] text-muted-foreground">
-              Writing and courses have their own pages —{" "}
+            <p className="mt-6 text-[13px] leading-[1.7] text-muted-foreground">
+              This page is the consult. The ten titles live on{" "}
               <Link to="/books" className="underline underline-offset-4">
-                books
-              </Link>{" "}
-              and{" "}
-              <Link to="/learn" className="underline underline-offset-4">
-                learn
+                Books
               </Link>
-              — and stay waitlist until they exist.
+              ; the course waitlist is on{" "}
+              <Link to="/learn" className="underline underline-offset-4">
+                Learn
+              </Link>
+              .
             </p>
           </div>
         </div>

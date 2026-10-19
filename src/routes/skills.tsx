@@ -60,7 +60,7 @@ function Skills() {
             </div>
           ))}
         </div>
-        <p className="mt-10 max-w-[62ch] text-[13px] leading-relaxed text-muted-foreground/80">{skillsProvenance}</p>
+        <p className="mt-10 max-w-[62ch] text-[13px] leading-relaxed text-muted-foreground">{skillsProvenance}</p>
       </Section>
     </main>
   );

@@ -47,7 +47,7 @@ function Research() {
                 <span className="block text-[1.0625rem] font-medium leading-[1.5]">{pub.title}</span>
                 <span className="mt-2 block text-[15px] leading-[1.7] text-muted-foreground">{pub.venue}</span>
                 {pub.note ? (
-                  <span className="mt-2 block text-[13px] text-muted-foreground/80">{pub.note}</span>
+                  <span className="mt-2 block text-[13px] text-muted-foreground">{pub.note}</span>
                 ) : null}
               </span>
             </li>

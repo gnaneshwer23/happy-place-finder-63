@@ -68,8 +68,8 @@ function Experience() {
                     ))}
                   </ul>
                 ) : null}
-                {role.note ? <p className="mt-4 text-[13px] text-muted-foreground/80">{role.note}</p> : null}
-                <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
+                {role.note ? <p className="mt-4 text-[13px] leading-[1.6] text-muted-foreground">{role.note}</p> : null}
+                <p className="mt-3 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
                   Source: {role.source}
                 </p>
               </div>

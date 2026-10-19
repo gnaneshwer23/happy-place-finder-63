@@ -16,7 +16,7 @@ export const now = [
   {
     label: "Writing",
     items: [
-      "Product Book 2026 manuscripts. Gumroad links go live when published — none invented.",
+      "Ten titles on /books. Buy links go live when a storefront URL is published — none invented.",
       "Decide Then Build framework SKU on /frameworks.",
     ],
   },

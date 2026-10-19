@@ -53,7 +53,7 @@ function Education() {
               </div>
               <div>
                 <p className="max-w-[62ch] text-[1.0625rem] leading-[1.75] text-muted-foreground">{item.body}</p>
-                <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
+                <p className="mt-3 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
                   Source: {item.source}
                 </p>
               </div>

@@ -1,6 +1,6 @@
 # SEO QA report
 
-- Generated: 2026-10-18T17:51:05.074Z
+- Generated: 2026-10-19T12:21:27.613Z
 - Mode: static source scan
 - Pages checked: 23
 - Pages with issues: 0
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- | --- |
 | /about | About Dr Gnaneshwer Jadav — scientist to educator | The dated arc: pharmacy and immunology, then 0→1 product, teaching, and independent programme work in London. | https://gnaneshwerjadav.com/og/about.jpg | none |
 | /book | — | — | https://gnaneshwerjadav.com/og/book.jpg | none |
-| /books | Books — Product Book 2026, coming soon | Build Before You Scale and the Product Book 2026 manuscripts. Buy links go live when a URL is published — none invented here. | https://gnaneshwerjadav.com/og/books.jpg | none |
+| /books | Books — ten titles, storefronts coming soon | Build Before You Scale and nine further titles from the 2026 shelf. Buy links stay empty until a real storefront URL is published. | https://gnaneshwerjadav.com/og/books.jpg | none |
 | /contact | Contact — start with the decision, not the brief | Email, LinkedIn, or a 30-minute consult. Best fit: HealthTech and EdTech teams shipping AI into regulated, human-governed workflows. | https://gnaneshwerjadav.com/og/contact.jpg | none |
 | /course | Course alias — waitlist lives on Learn | This path redirects to /learn. A DrJadav course is not live; join the waitlist there. No price or start date. | https://gnaneshwerjadav.com/og/course.jpg | none |
 | /cv | Web CV — Dr Gnaneshwer Jadav, AI product & programme leader | A sourced web CV: headline, current focus, roles, education, focus areas and selected work, with provenance notes. | https://gnaneshwerjadav.com/og/cv.jpg | none |
@@ -25,7 +25,7 @@
 | /learn | Learn — a forthcoming DrJadav course | A course is coming: science, healthcare tech, AI, product, project, entrepreneurship. Waitlist only — no price, date, or LMS yet. | https://gnaneshwerjadav.com/og/learn.jpg | none |
 | /now | Now — what is being built, shipped and deliberately not done | A current snapshot: what is in development, what is shipping, what is being written, and what is out of scope. | https://gnaneshwerjadav.com/og/now.jpg | none |
 | /patent | Patent — AI-based healthcare management system (UK/EU) | A granted UK/EU patent for a federated, privacy-preserving architecture for healthcare data and clinical decision support. | https://gnaneshwerjadav.com/og/patent.jpg | none |
-| /projects | Live projects — Fluent, ISI, Aksh, DeliverX | The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), and DeliverX. | https://gnaneshwerjadav.com/og/projects.jpg | none |
+| /projects | Live projects — Fluent, ISI, Aksh, DeliverX, SimulateCareer | The only full list of live URLs: Fluent Institute, Immune Super Intelligence, Aksh Health (in development), DeliverX, and SimulateCareer. | https://gnaneshwerjadav.com/og/projects.jpg | none |
 | /research | Research — immunology publications and conference work | Peer-reviewed immunology and haematology work, listed conservatively: only titles that are independently checkable. | https://gnaneshwerjadav.com/og/research.jpg | none |
 | /skills | Skills — capabilities and practised techniques | Product, programme, AI and clinical capabilities, plus the techniques actually practised in build work. Listed, never scored. | https://gnaneshwerjadav.com/og/skills.jpg | none |
 | /systems | Systems — the operating patterns behind the work | Decide Then Build, MODI, on-prem clinical AI, delivery intelligence and simulation-first learning — the reusable patterns. | https://gnaneshwerjadav.com/og/systems.jpg | none |
