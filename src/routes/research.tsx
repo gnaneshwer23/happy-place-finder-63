@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { publications, publicationNotes } from "@/data/publications";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -16,16 +17,16 @@ export const Route = createFileRoute("/research")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Research — immunology publications" },
       { name: "twitter:description", content: "Peer-reviewed immunology and haematology work." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/research.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/research.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Immunology research publications" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/research.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/research.jpg") },
       { name: "twitter:image:alt", content: "Immunology research publications" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/research" },
+      { property: "og:url", content: absoluteUrl("/research") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/research" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/research") }],
   }),
   component: Research,
 });

@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { labPractices } from "@/data/systems";
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { PageHeader, Section } from "@/components/site/Page";
 
 export const Route = createFileRoute("/lab")({
@@ -17,16 +17,16 @@ export const Route = createFileRoute("/lab")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Lab — experiments and prototypes" },
       { name: "twitter:description", content: "AI as accelerator, not oracle. Public experiments and prototypes." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/lab.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/lab.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Lab experiments and prototypes" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/lab.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/lab.jpg") },
       { name: "twitter:image:alt", content: "Lab experiments and prototypes" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/lab" },
+      { property: "og:url", content: absoluteUrl("/lab") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/lab" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/lab") }],
   }),
   component: Lab,
 });

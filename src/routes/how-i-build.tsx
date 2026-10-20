@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { howIBuild } from "@/data/systems";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -16,16 +17,16 @@ export const Route = createFileRoute("/how-i-build")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "How I build" },
       { name: "twitter:description", content: "Four working rules for regulated AI product delivery." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/how-i-build.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/how-i-build.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "How Gnaneshwer Jadav builds product" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/how-i-build.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/how-i-build.jpg") },
       { name: "twitter:image:alt", content: "How Gnaneshwer Jadav builds product" },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/how-i-build" },
+      { property: "og:url", content: absoluteUrl("/how-i-build") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/how-i-build" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/how-i-build") }],
   }),
   component: HowIBuild,
 });

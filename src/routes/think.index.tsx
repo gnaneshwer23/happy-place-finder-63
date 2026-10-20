@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { thinking } from "@/data/thinking";
-import { site } from "@/data/site";
+import { absoluteUrl, site } from "@/data/site";
 import { PageHeader } from "@/components/site/Page";
 
 export const Route = createFileRoute("/think/")({
@@ -17,16 +17,16 @@ export const Route = createFileRoute("/think/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Writing — notes on deciding, then building" },
       { name: "twitter:description", content: "Notes on AI product decisions and regulated delivery." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/think.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/think.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Writing on AI product decisions" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/think.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/think.jpg") },
       { name: "twitter:image:alt", content: "Writing on AI product decisions" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/think" },
+      { property: "og:url", content: absoluteUrl("/think") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/think" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/think") }],
   }),
   component: ThinkIndex,
 });

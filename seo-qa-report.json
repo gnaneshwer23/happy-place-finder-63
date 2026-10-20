@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-19T16:05:25.043Z",
+  "generatedAt": "2026-10-20T00:07:35.044Z",
   "mode": "static",
   "base": "http://localhost:8080",
   "pages": [
@@ -10,7 +10,7 @@
       "hasHead": true,
       "title": "About Dr Gnaneshwer Jadav — scientist to educator",
       "description": "The dated arc: pharmacy and immunology, then 0→1 product, teaching, and independent programme work in London.",
-      "ogImage": "https://gnaneshwerjadav.com/og/about.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/about.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -22,7 +22,7 @@
       "hasHead": true,
       "title": "Let’s Build — 30-minute consult",
       "description": "Book a 30-minute consult with Dr Gnaneshwer Jadav. Weekdays, 09:00–17:00 London. Pick a slot via Google Calendar.",
-      "ogImage": "https://gnaneshwerjadav.com/og/book.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/book.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -34,7 +34,7 @@
       "hasHead": true,
       "title": "Books — Build Before You Scale on Amazon UK",
       "description": "Build Before You Scale is on Amazon UK (ASIN B0HGG9NRTD). Nine further titles from the 2026 shelf wait for a published storefront URL.",
-      "ogImage": "https://gnaneshwerjadav.com/og/books.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/books.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -46,7 +46,7 @@
       "hasHead": true,
       "title": "Contact — start with the decision, not the brief",
       "description": "Email, LinkedIn, or a 30-minute consult. Best fit: HealthTech and EdTech teams shipping AI into regulated, human-governed workflows.",
-      "ogImage": "https://gnaneshwerjadav.com/og/contact.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/contact.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -58,7 +58,7 @@
       "hasHead": true,
       "title": "Course alias — waitlist lives on Learn",
       "description": "This path redirects to /learn. A DrJadav course is not live; join the waitlist there. No price or start date.",
-      "ogImage": "https://gnaneshwerjadav.com/og/course.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/course.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -70,7 +70,7 @@
       "hasHead": true,
       "title": "Web CV — Dr Gnaneshwer Jadav, AI product & programme leader",
       "description": "A sourced web CV: headline, current focus, roles, education, focus areas and selected work, with provenance notes.",
-      "ogImage": "https://gnaneshwerjadav.com/og/cv.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/cv.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -82,7 +82,7 @@
       "hasHead": true,
       "title": "Education — PhD, MBA, postdoctoral research",
       "description": "Pharmacy, medical biotechnology, an immunology PhD in Verona, postdoctoral research in Sweden and a healthcare MBA at Kent.",
-      "ogImage": "https://gnaneshwerjadav.com/og/education.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/education.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -94,7 +94,7 @@
       "hasHead": true,
       "title": "Experience — roles, ventures and the products beneath them",
       "description": "Reverse-chronological roles across HealthTech ventures, consulting and teaching, with the products that sat under each one.",
-      "ogImage": "https://gnaneshwerjadav.com/og/experience.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/experience.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -106,7 +106,7 @@
       "hasHead": true,
       "title": "How I think — operating artefacts",
       "description": "Named loops: Decide Then Build, start in the constraint, keep a human on the hook, practice the job. When to use, example, case. No invented downloads.",
-      "ogImage": "https://gnaneshwerjadav.com/og/frameworks.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/frameworks.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -118,7 +118,7 @@
       "hasHead": true,
       "title": "How I build — constraint first, human on the hook",
       "description": "Four working rules: start in the constraint, decide then make one artefact, keep a human accountable, measure only what you can defend.",
-      "ogImage": "https://gnaneshwerjadav.com/og/how-i-build.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/how-i-build.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -128,9 +128,9 @@
       "file": "src/routes/index.tsx",
       "dynamic": false,
       "hasHead": true,
-      "title": "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
-      "description": "Scientist-operator in London. I build, teach, and write across Science, Healthcare, AI, Product and Entrepreneurship — with humans still on the hook.",
-      "ogImage": "https://gnaneshwerjadav.com/og/home.jpg",
+      "title": "Dr Gnaneshwer Jadav — Science, Healthcare, AI & Product",
+      "description": "Dr Gnaneshwer Jadav in London. Science, Healthcare, AI, Product and Entrepreneurship — built with humans still on the hook.",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/home.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -142,7 +142,7 @@
       "hasHead": true,
       "title": "Lab — experiments, prototypes and learning in public",
       "description": "How AI gets used day to day: synthesis, PRDs, prototypes and agent patterns — with humans in the loop and repos labelled honestly.",
-      "ogImage": "https://gnaneshwerjadav.com/og/lab.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/lab.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -154,7 +154,7 @@
       "hasHead": true,
       "title": "Learn — a forthcoming DrJadav course",
       "description": "A course is coming: science, healthcare tech, AI, product, project, entrepreneurship. Waitlist only — no price, date, or LMS yet.",
-      "ogImage": "https://gnaneshwerjadav.com/og/learn.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/learn.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -166,7 +166,7 @@
       "hasHead": true,
       "title": "Now — what is being built, shipped and deliberately not done",
       "description": "A current snapshot: what is in development, what is shipping, what is being written, and what is out of scope.",
-      "ogImage": "https://gnaneshwerjadav.com/og/now.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/now.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -178,7 +178,7 @@
       "hasHead": true,
       "title": "Patent — AI-based healthcare management system (UK/EU)",
       "description": "A granted UK/EU patent for a federated, privacy-preserving architecture for healthcare data and clinical decision support.",
-      "ogImage": "https://gnaneshwerjadav.com/og/patent.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/patent.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -189,8 +189,8 @@
       "dynamic": false,
       "hasHead": true,
       "title": "Live projects — fifteen public URLs",
-      "description": "Canonical list of fifteen live sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX, Vigil-MODI, SignalForge, and more. Status labelled honestly.",
-      "ogImage": "https://gnaneshwerjadav.com/og/projects.jpg",
+      "description": "Fifteen live URLs by Dr Gnaneshwer Jadav: Fluent, Immune Super Intelligence, Aksh, DeliverX, Vigil-MODI, SignalForge, and more — status labelled honestly.",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/projects.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -202,7 +202,7 @@
       "hasHead": true,
       "title": "Research — immunology publications and conference work",
       "description": "Peer-reviewed immunology and haematology work, listed conservatively: only titles that are independently checkable.",
-      "ogImage": "https://gnaneshwerjadav.com/og/research.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/research.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -214,7 +214,7 @@
       "hasHead": true,
       "title": "Skills — capabilities and practised techniques",
       "description": "Product, programme, AI and clinical capabilities, plus the techniques actually practised in build work. Listed, never scored.",
-      "ogImage": "https://gnaneshwerjadav.com/og/skills.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/skills.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -226,7 +226,7 @@
       "hasHead": true,
       "title": "Systems — the operating patterns behind the work",
       "description": "Decide Then Build, MODI, on-prem clinical AI, delivery intelligence and simulation-first learning — the reusable patterns.",
-      "ogImage": "https://gnaneshwerjadav.com/og/systems.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/systems.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -250,7 +250,7 @@
       "hasHead": true,
       "title": "Writing — notes on deciding, then building",
       "description": "Short notes on AI product decisions, regulated delivery, and human-governed systems. Written, not scraped.",
-      "ogImage": "https://gnaneshwerjadav.com/og/think.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/think.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []
@@ -274,7 +274,7 @@
       "hasHead": true,
       "title": "Work — case studies in regulated AI product",
       "description": "Case studies across HealthTech, EdTech, delivery and regulatory AI: problem, approach, system, outcome — with claims labelled.",
-      "ogImage": "https://gnaneshwerjadav.com/og/work.jpg",
+      "ogImage": "https://www.gnaneshwerjadav.com/og/work.jpg",
       "twitterImage": "present",
       "canonical": "present",
       "issues": []

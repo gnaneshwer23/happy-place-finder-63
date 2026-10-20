@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { site, contactPathways } from "@/data/site";
+import { absoluteUrl, site, contactPathways } from "@/data/site";
 import { PageHeader, Section } from "@/components/site/Page";
 import Cta from "@/components/site/Cta";
 
@@ -17,16 +17,16 @@ export const Route = createFileRoute("/contact")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contact Dr Gnaneshwer Jadav" },
       { name: "twitter:description", content: "Email, LinkedIn, or a 30-minute consult — London." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/contact.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/contact.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Contact Dr Gnaneshwer Jadav" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/contact.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/contact.jpg") },
       { name: "twitter:image:alt", content: "Contact Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/contact" },
+      { property: "og:url", content: absoluteUrl("/contact") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/contact" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/contact") }],
   }),
   component: Contact,
 });

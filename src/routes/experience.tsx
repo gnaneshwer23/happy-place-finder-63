@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { experience } from "@/data/experience";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -16,16 +17,16 @@ export const Route = createFileRoute("/experience")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Experience — roles and ventures" },
       { name: "twitter:description", content: "Roles across HealthTech ventures, consulting and teaching." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/experience.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/experience.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Experience across ventures and consulting" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/experience.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/experience.jpg") },
       { name: "twitter:image:alt", content: "Experience across ventures and consulting" },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/experience" },
+      { property: "og:url", content: absoluteUrl("/experience") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/experience" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/experience") }],
   }),
   component: Experience,
 });

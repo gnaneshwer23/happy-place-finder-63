@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { systems } from "@/data/systems";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -16,16 +17,16 @@ export const Route = createFileRoute("/systems")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Systems — operating patterns" },
       { name: "twitter:description", content: "The reusable patterns behind regulated AI product work." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/systems.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/systems.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Operating systems and patterns" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/systems.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/systems.jpg") },
       { name: "twitter:image:alt", content: "Operating systems and patterns" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/systems" },
+      { property: "og:url", content: absoluteUrl("/systems") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/systems" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/systems") }],
   }),
   component: Systems,
 });

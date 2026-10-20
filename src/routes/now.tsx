@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { now } from "@/data/now";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -15,16 +16,16 @@ export const Route = createFileRoute("/now")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Now — current focus" },
       { name: "twitter:description", content: "What is being built, shipped, written and deliberately not done." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/now.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/now.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "What Gnaneshwer Jadav is working on now" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/now.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/now.jpg") },
       { name: "twitter:image:alt", content: "What Gnaneshwer Jadav is working on now" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/now" },
+      { property: "og:url", content: absoluteUrl("/now") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/now" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/now") }],
   }),
   component: Now,
 });

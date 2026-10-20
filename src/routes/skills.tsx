@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { skillMatrix, skillGroups, skillsProvenance } from "@/data/skills";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -16,16 +17,16 @@ export const Route = createFileRoute("/skills")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Skills — capabilities and practised techniques" },
       { name: "twitter:description", content: "Listed capabilities and practised techniques. No progress bars." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/skills.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/skills.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Capabilities and practised techniques" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/skills.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/skills.jpg") },
       { name: "twitter:image:alt", content: "Capabilities and practised techniques" },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/skills" },
+      { property: "og:url", content: absoluteUrl("/skills") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/skills" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/skills") }],
   }),
   component: Skills,
 });

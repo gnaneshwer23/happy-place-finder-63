@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 
 /** Quiet alias — the canonical Learn page is /learn. */
 export const Route = createFileRoute("/course")({
@@ -18,13 +19,13 @@ export const Route = createFileRoute("/course")({
         property: "og:description",
         content: "Redirects to the Learn waitlist. No live academy, prices, or dates.",
       },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/course.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/course.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/course.jpg" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/course" },
+      { name: "twitter:image", content: absoluteUrl("/og/course.jpg") },
+      { property: "og:url", content: absoluteUrl("/course") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/learn" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/learn") }],
   }),
   component: function CourseAlias() {
     return null;

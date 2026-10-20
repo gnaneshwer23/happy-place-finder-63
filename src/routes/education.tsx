@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { absoluteUrl } from "@/data/site";
 import { education } from "@/data/education";
 import { PageHeader, Section } from "@/components/site/Page";
 
@@ -16,16 +17,16 @@ export const Route = createFileRoute("/education")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Education — PhD, MBA and postdoctoral research" },
       { name: "twitter:description", content: "The academic record behind the product work." },
-      { property: "og:image", content: "https://gnaneshwerjadav.com/og/education.jpg" },
+      { property: "og:image", content: absoluteUrl("/og/education.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Education and academic record" },
-      { name: "twitter:image", content: "https://gnaneshwerjadav.com/og/education.jpg" },
+      { name: "twitter:image", content: absoluteUrl("/og/education.jpg") },
       { name: "twitter:image:alt", content: "Education and academic record" },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "https://gnaneshwerjadav.com/education" },
+      { property: "og:url", content: absoluteUrl("/education") },
     ],
-    links: [{ rel: "canonical", href: "https://gnaneshwerjadav.com/education" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/education") }],
   }),
   component: Education,
 });

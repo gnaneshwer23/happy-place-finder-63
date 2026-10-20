@@ -10,7 +10,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "Canonical list of fifteen live sites: Fluent, Immune Super Intelligence, Aksh (in development), DeliverX, Vigil-MODI, SignalForge, and more. Status labelled honestly.",
+          "Fifteen live URLs by Dr Gnaneshwer Jadav: Fluent, Immune Super Intelligence, Aksh, DeliverX, Vigil-MODI, SignalForge, and more — status labelled honestly.",
       },
       { property: "og:title", content: "Live projects — fifteen public URLs" },
       {
@@ -28,9 +28,9 @@ export const Route = createFileRoute("/projects")({
       { property: "og:image", content: absoluteUrl("/og/projects.jpg") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Live projects by Gnaneshwer Jadav" },
+      { property: "og:image:alt", content: "Live projects by Dr Gnaneshwer Jadav" },
       { name: "twitter:image", content: absoluteUrl("/og/projects.jpg") },
-      { name: "twitter:image:alt", content: "Live projects by Gnaneshwer Jadav" },
+      { name: "twitter:image:alt", content: "Live projects by Dr Gnaneshwer Jadav" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: absoluteUrl("/projects") },
     ],

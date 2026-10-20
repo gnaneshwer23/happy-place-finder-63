@@ -10,7 +10,8 @@ export const site = {
     "From immunology labs to regulated digital platforms — HealthTech, EdTech, and AI systems that have to work in the real world, with a human still on the hook.",
   location: "London",
   email: "gnaneshwer.jadav@gmail.com",
-  url: "https://gnaneshwerjadav.com",
+  /** Canonical production host (apex 308 → www on Vercel). */
+  url: "https://www.gnaneshwerjadav.com",
   bookingUrl: "https://calendar.app.google/8YXHYKCohjWcWTHw7",
   github: "https://github.com/gnaneshwer23",
   linkedin: "https://www.linkedin.com/in/gnaneshwer-jadav/",
@@ -23,9 +24,9 @@ export const site = {
     href: "https://trayakshsinghjadav.com/",
   },
   credentials: "PhD · MBA · Patent holder",
-  defaultTitle: "Gnaneshwer Jadav — Science, Healthcare, AI & Product",
+  defaultTitle: "Dr Gnaneshwer Jadav — Science, Healthcare, AI & Product",
   defaultDescription:
-    "Scientist-operator in London. I build, teach, and write across Science, Healthcare, AI, Product and Entrepreneurship — with humans still on the hook.",
+    "Dr Gnaneshwer Jadav in London. Science, Healthcare, AI, Product and Entrepreneurship — built with humans still on the hook.",
 } as const;
 
 /** Absolute URL on the canonical production host (site.url). */

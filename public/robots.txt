@@ -13,4 +13,6 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://gnaneshwerjadav.com/sitemap.xml
+# Canonical host: www.gnaneshwerjadav.com
+# Google Search Console: property for https://www.gnaneshwerjadav.com/
+Sitemap: https://www.gnaneshwerjadav.com/sitemap.xml

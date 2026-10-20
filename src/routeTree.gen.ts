@@ -26,6 +26,7 @@ import { Route as NowRouteImport } from './routes/now'
 import { Route as PatentRouteImport } from './routes/patent'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as SystemsRouteImport } from './routes/systems'
@@ -119,6 +120,11 @@ const ResearchRoute = ResearchRouteImport.update({
   path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skills': typeof SkillsRoute
   '/systems': typeof SystemsRoute
@@ -199,6 +206,7 @@ export interface FileRoutesByTo {
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skills': typeof SkillsRoute
   '/systems': typeof SystemsRoute
@@ -226,6 +234,7 @@ export interface FileRoutesById {
   '/patent': typeof PatentRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skills': typeof SkillsRoute
   '/systems': typeof SystemsRoute
@@ -254,6 +263,7 @@ export interface FileRouteTypes {
     | '/patent'
     | '/projects'
     | '/research'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/skills'
     | '/systems'
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/patent'
     | '/projects'
     | '/research'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/skills'
     | '/systems'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/patent'
     | '/projects'
     | '/research'
+    | '/robots.txt'
     | '/sitemap.xml'
     | '/skills'
     | '/systems'
@@ -333,6 +345,7 @@ export interface RootRouteChildren {
   PatentRoute: typeof PatentRoute
   ProjectsRoute: typeof ProjectsRoute
   ResearchRoute: typeof ResearchRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkillsRoute: typeof SkillsRoute
   SystemsRoute: typeof SystemsRoute
@@ -463,6 +476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -533,6 +553,7 @@ const rootRouteChildren: RootRouteChildren = {
   PatentRoute: PatentRoute,
   ProjectsRoute: ProjectsRoute,
   ResearchRoute: ResearchRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkillsRoute: SkillsRoute,
   SystemsRoute: SystemsRoute,

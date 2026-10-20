@@ -6,7 +6,7 @@
  * (plus a self-referencing canonical) and writes a report listing every page.
  *
  *   node scripts/seo-qa.mjs                          # live crawl of the dev server
- *   node scripts/seo-qa.mjs https://gnaneshwerjadav.com
+ *   node scripts/seo-qa.mjs https://www.gnaneshwerjadav.com
  *   node scripts/seo-qa.mjs --static                 # source-only check (no server)
  *
  * Exit code 1 on any failure, so it blocks the build/publish step.
@@ -123,10 +123,10 @@ function siteConstants() {
     return {
       defaultTitle: grab('defaultTitle'),
       defaultDescription: grab('defaultDescription'),
-      url: grab('url') || 'https://gnaneshwerjadav.com',
+      url: grab('url') || 'https://www.gnaneshwerjadav.com',
     }
   } catch {
-    return { defaultTitle: '', defaultDescription: '', url: 'https://gnaneshwerjadav.com' }
+    return { defaultTitle: '', defaultDescription: '', url: 'https://www.gnaneshwerjadav.com' }
   }
 }
 

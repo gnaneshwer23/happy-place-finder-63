@@ -1,18 +1,10 @@
 # Dr Gnaneshwer Jadav
 
-https://gnaneshwerjadav.com/
+**Production site**: https://www.gnaneshwerjadav.com/
 
-This project was built with [Lovable](https://lovable.dev).
+This repository is the source for that site. Prefer the `www` host as the canonical URL (apex redirects to www on Vercel).
 
-**Live app**: https://happy-place-finder-63.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/f15f7634-12b4-4e9d-9403-a4ef6ba01ddb).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+This project was built with [Lovable](https://lovable.dev). Continue in the [Lovable editor](https://lovable.dev/projects/f15f7634-12b4-4e9d-9403-a4ef6ba01ddb) if you use that workflow — do not treat preview hosts (`*.vercel.app`, `*.lovable.app`) as the public site.
 
 ## Development
 
